@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PS5 14.10 — Complete Research Dossier</title>
+<style>
+:root{
+  --bg:#080b09;
+  --bg2:#0d110e;
+  --panel:#111712;
+  --panel2:#161e17;
+  --panel3:#1b241c;
+  --line:rgba(216,255,220,.10);
+  --line2:rgba(216,255,220,.18);
+  --text:#e8f0e7;
+  --muted:#8b998d;
+  --dim:#657067;
+  --lime:#c9f56a;
+  --lime-soft:rgba(201,245,106,.12);
+  --cyan:#74e4d1;
+  --cyan-soft:rgba(116,228,209,.12);
+  --amber:#ffc857;
+  --amber-soft:rgba(255,200,87,.12);
+  --red:#ff7272;
+  --red-soft:rgba(255,114,114,.12);
+  --blue:#83b9ff;
+  --blue-soft:rgba(131,185,255,.12);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:"Segoe UI Variable Display","Segoe UI",Inter,system-ui,-apple-system,sans-serif;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);
+  font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(900px 500px at 18% -5%,rgba(201,245,106,.075),transparent 60%),
+    radial-gradient(700px 460px at 100% 0%,rgba(116,228,209,.045),transparent 62%),
+    linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+  background-size:auto,auto,56px 56px,56px 56px;
+  background-attachment:fixed;
+}
+::selection{background:var(--lime);color:#10150d}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+button{cursor:pointer}
+code,.mono{font-family:var(--mono);font-size:.92em}
+.app{display:grid;grid-template-columns:274px minmax(0,1fr);min-height:100vh}
+.rail{
+  position:sticky;top:0;height:100vh;overflow:auto;padding:24px 18px 20px;
+  border-right:1px solid var(--line);background:rgba(8,11,9,.82);
+  backdrop-filter:blur(18px);z-index:20;
+}
+.rail::-webkit-scrollbar{width:5px}
+.rail::-webkit-scrollbar-thumb{background:#2b352c;border-radius:20px}
+.brand{display:flex;gap:12px;align-items:center;padding:0 6px 22px;border-bottom:1px solid var(--line)}
+.brand-mark{
+  width:42px;height:42px;border-radius:12px;flex:0 0 auto;
+  display:grid;place-items:center;background:var(--lime);color:#0b0e08;
+  font:800 15px/1 var(--mono);letter-spacing:-.06em;box-shadow:0 0 28px rgba(201,245,106,.2)
+}
+.brand small{display:block;color:var(--dim);font:600 9px/1.4 var(--mono);letter-spacing:.14em}
+.brand strong{display:block;font-size:13px;letter-spacing:.02em;line-height:1.35}
+.rail-status{
+  margin:18px 4px 14px;display:flex;align-items:center;gap:8px;
+  font:700 10px/1 var(--mono);letter-spacing:.12em;color:var(--red)
+}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}
+.nav-label{font:700 9px/1 var(--mono);letter-spacing:.16em;color:var(--dim);margin:18px 8px 8px}
+nav{display:flex;flex-direction:column;gap:3px}
+.nav-link{
+  display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:8px;
+  padding:8px 9px;border-radius:9px;color:var(--muted);border:1px solid transparent;
+  font-size:12px;transition:.16s ease;
+}
+.nav-link span:first-child{font:600 9px/1 var(--mono);color:var(--dim)}
+.nav-link span:last-child{font:600 9px/1 var(--mono);color:var(--dim)}
+.nav-link:hover{color:var(--text);background:rgba(255,255,255,.035)}
+.nav-link.active{color:var(--lime);background:var(--lime-soft);border-color:rgba(201,245,106,.18)}
+.nav-link.active span{color:var(--lime)}
+.rail-progress{margin:24px 4px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02)}
+.rail-progress .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px}
+.rail-progress strong{font:700 22px/1 var(--mono);color:var(--lime)}
+.rail-progress small{font:600 9px/1 var(--mono);color:var(--dim);letter-spacing:.1em}
+.bar{height:5px;border-radius:20px;background:#232b24;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--lime),var(--cyan));border-radius:20px}
+.rail-foot{margin:18px 7px 0;color:var(--dim);font:500 9px/1.65 var(--mono)}
+.rail-foot b{color:var(--muted);font-weight:600}
+main{min-width:0;padding:0 34px 90px}
+.topbar{
+  position:sticky;top:0;z-index:18;display:flex;align-items:center;gap:14px;
+  padding:14px 0 13px;margin-bottom:18px;background:rgba(8,11,9,.76);
+  backdrop-filter:blur(16px);border-bottom:1px solid var(--line)
+}
+.crumb{font:600 9px/1 var(--mono);letter-spacing:.12em;color:var(--dim);white-space:nowrap}
+.crumb b{color:var(--muted)}
+.search-wrap{position:relative;flex:1;max-width:440px;margin-left:auto}
+.search-wrap svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.45}
+#filterInput{
+  width:100%;padding:9px 12px 9px 34px;border:1px solid var(--line);border-radius:9px;
+  color:var(--text);background:#0d120e;outline:none;font:500 11px/1 var(--mono)
+}
+#filterInput:focus{border-color:rgba(201,245,106,.4);box-shadow:0 0 0 3px rgba(201,245,106,.06)}
+.top-btn{
+  padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:transparent;
+  color:var(--muted);font:600 10px/1 var(--mono);letter-spacing:.05em
+}
+.top-btn:hover{color:var(--text);border-color:var(--line2)}
+.view{display:none;animation:fade .28s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.hero{
+  position:relative;overflow:hidden;padding:38px 38px 34px;border:1px solid var(--line);
+  border-radius:26px;background:
+    radial-gradient(600px 280px at 88% 0%,rgba(201,245,106,.11),transparent 65%),
+    linear-gradient(135deg,#131a13 0%,#0f140f 58%,#0c100c 100%);
+  box-shadow:0 24px 80px rgba(0,0,0,.28)
+}
+.hero:after{
+  content:"14.10";position:absolute;right:-8px;bottom:-48px;font:900 190px/1 var(--mono);
+  letter-spacing:-.08em;color:rgba(231,255,226,.035);pointer-events:none
+}
+.kicker{display:flex;gap:14px;align-items:center;color:var(--lime);font:700 9px/1 var(--mono);letter-spacing:.17em;margin-bottom:20px}
+.kicker span+span{color:var(--dim)}
+.hero h1{position:relative;z-index:1;margin:0;max-width:800px;font-size:clamp(34px,5vw,62px);line-height:.98;letter-spacing:-.045em;font-weight:650}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero p{position:relative;z-index:1;max-width:660px;color:var(--muted);font-size:14px;margin:20px 0 0}
+.hero-tags{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:7px;margin-top:24px}
+.tag{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border-radius:999px;
+  border:1px solid var(--line);background:rgba(255,255,255,.025);color:var(--muted);
+  font:600 9px/1 var(--mono);letter-spacing:.04em;white-space:nowrap
+}
+.tag.green{color:var(--lime);border-color:rgba(201,245,106,.22);background:var(--lime-soft)}
+.tag.cyan{color:var(--cyan);border-color:rgba(116,228,209,.22);background:var(--cyan-soft)}
+.tag.amber{color:var(--amber);border-color:rgba(255,200,87,.22);background:var(--amber-soft)}
+.tag.red{color:var(--red);border-color:rgba(255,114,114,.22);background:var(--red-soft)}
+.tag.blue{color:var(--blue);border-color:rgba(131,185,255,.22);background:var(--blue-soft)}
+.truth-banner{
+  display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:1px;margin-top:14px;
+  border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--line)
+}
+.truth-main{padding:18px;background:#111611}
+.truth-main small{display:block;color:var(--red);font:700 9px/1 var(--mono);letter-spacing:.12em;margin-bottom:7px}
+.truth-main strong{display:block;font-size:15px;line-height:1.25}
+.truth-main span{display:block;color:var(--muted);font-size:11px;margin-top:6px}
+.truth-cell{padding:16px;background:#0f140f}
+.truth-cell small{display:block;font:700 8px/1 var(--mono);letter-spacing:.1em;color:var(--dim);margin-bottom:9px}
+.truth-cell strong{font:700 10px/1 var(--mono);letter-spacing:.04em}
+.truth-cell.done strong{color:var(--lime)}
+.truth-cell.partial strong{color:var(--amber)}
+.truth-cell.no strong{color:var(--red)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:36px 2px 15px}
+.section-head h2{margin:0;font-size:18px;letter-spacing:-.02em;font-weight:650}
+.section-head .eyebrow{display:block;color:var(--dim);font:700 9px/1 var(--mono);letter-spacing:.14em;margin-bottom:6px}
+.section-head p{margin:0;color:var(--muted);font-size:11px;max-width:520px}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{
+  padding:18px;border:1px solid var(--line);border-radius:var(--radius);
+  background:linear-gradient(160deg,rgba(255,255,255,.032),rgba(255,255,255,.012));
+  min-width:0
+}
+.card:hover{border-color:var(--line2)}
+.card h3{margin:0 0 8px;font-size:13px;line-height:1.3;font-weight:650}
+.card p{margin:0;color:var(--muted);font-size:11.5px}
+.card .mini{font:600 8px/1 var(--mono);letter-spacing:.12em;color:var(--dim);margin-bottom:9px}
+.stat{padding:18px;border:1px solid var(--line);border-radius:16px;background:#101510}
+.stat strong{display:block;font:700 27px/1 var(--mono);letter-spacing:-.04em;color:var(--text);margin-bottom:7px}
+.stat span{display:block;font:600 8px/1.4 var(--mono);letter-spacing:.1em;color:var(--dim)}
+.stat.green strong{color:var(--lime)}
+.stat.amber strong{color:var(--amber)}
+.stat.red strong{color:var(--red)}
+.stat.cyan strong{color:var(--cyan)}
+.list{display:flex;flex-direction:column;gap:7px;margin:12px 0 0;padding:0;list-style:none}
+.list li{position:relative;padding-left:17px;color:var(--muted);font-size:11.5px;line-height:1.45}
+.list li:before{content:"";position:absolute;left:0;top:6px;width:5px;height:5px;border-radius:50%;background:var(--dim)}
+.list.green li:before{background:var(--lime)}
+.list.red li:before{background:var(--red)}
+.list.amber li:before{background:var(--amber)}
+.note{
+  padding:14px 16px;border:1px solid rgba(201,245,106,.16);border-left:3px solid var(--lime);
+  border-radius:10px;background:rgba(201,245,106,.045);color:var(--muted);font-size:11.5px
+}
+.note b{color:var(--text)}
+.note.red{border-color:rgba(255,114,114,.18);border-left-color:var(--red);background:rgba(255,114,114,.04)}
+.note.amber{border-color:rgba(255,200,87,.18);border-left-color:var(--amber);background:rgba(255,200,87,.04)}
+.conflict{
+  display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;
+  padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02)
+}
+.conflict .side{min-width:0}
+.conflict .side small{display:block;font:700 8px/1 var(--mono);letter-spacing:.1em;color:var(--dim);margin-bottom:5px}
+.conflict .side strong{display:block;font:600 10px/1.45 var(--mono);color:var(--text);overflow-wrap:anywhere}
+.conflict .vs{font:800 9px/1 var(--mono);color:var(--red);border:1px solid rgba(255,114,114,.2);background:var(--red-soft);padding:6px;border-radius:7px}
+.footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;color:var(--dim);font:500 9px/1.6 var(--mono)}
+.hidden{display:none!important}
+.search-empty{display:none;padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line2);border-radius:16px;margin-top:18px;font:600 11px/1.5 var(--mono)}
+.timeline{position:relative;margin:8px 0 0 7px;padding-left:28px;border-left:1px solid var(--line2)}
+.t-item{position:relative;padding:0 0 22px 0;break-inside:avoid}
+.t-item:before{content:"";position:absolute;left:-33px;top:4px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--dim)}
+.t-item.done:before{border-color:var(--lime);background:var(--lime);box-shadow:0 0 12px rgba(201,245,106,.4)}
+.t-item.partial:before{border-color:var(--amber);background:var(--amber)}
+.t-item.dead:before{border-color:var(--red);background:var(--red)}
+.t-item.plan:before{border-color:var(--cyan);background:var(--cyan)}
+.t-meta{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-bottom:5px}
+.t-date{font:700 9px/1 var(--mono);letter-spacing:.08em;color:var(--dim)}
+.t-item h3{margin:0 0 4px;font-size:13px;font-weight:650}
+.t-item p{margin:0;color:var(--muted);font-size:11.5px;max-width:920px}
+.t-item .mono{color:#b9c9b9}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}
+.chip{
+  padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:transparent;
+  color:var(--muted);font:600 9px/1 var(--mono);letter-spacing:.04em
+}
+.chip.on{color:var(--lime);border-color:rgba(201,245,106,.3);background:var(--lime-soft)}
+.chip:hover{color:var(--text)}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.12)}
+table.data{width:100%;border-collapse:collapse;font-size:10.5px}
+table.data th{
+  position:sticky;top:0;text-align:left;padding:10px 11px;background:#151c16;color:var(--dim);
+  font:700 8px/1.2 var(--mono);letter-spacing:.1em;border-bottom:1px solid var(--line2);white-space:nowrap
+}
+table.data td{padding:9px 11px;border-bottom:1px solid var(--line);color:var(--muted);vertical-align:top}
+table.data tr:last-child td{border-bottom:0}
+table.data tr:hover td{background:rgba(255,255,255,.022)}
+table.data td.mono,table.data td .mono{color:#c9d8c9;font-size:9.5px;overflow-wrap:anywhere}
+table.data td:first-child{color:var(--text);font-weight:600}
+.status-pill{display:inline-block;padding:3px 6px;border-radius:5px;font:700 8px/1.2 var(--mono);letter-spacing:.04em;white-space:nowrap}
+.s-done{color:var(--lime);background:var(--lime-soft)}
+.s-partial{color:var(--amber);background:var(--amber-soft)}
+.s-no{color:var(--red);background:var(--red-soft)}
+.s-info{color:var(--cyan);background:var(--cyan-soft)}
+.s-dead{color:#ff9a9a;background:rgba(255,114,114,.09)}
+.taskbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 18px}
+.taskbar .grow{flex:1}
+.task-progress{display:flex;align-items:center;gap:12px;min-width:250px;padding:10px 13px;border:1px solid var(--line);border-radius:12px;background:#101510}
+.task-progress strong{font:700 18px/1 var(--mono);color:var(--lime)}
+.task-progress .bar{flex:1;min-width:90px}
+.task-progress small{font:600 8px/1 var(--mono);color:var(--dim)}
+.task-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.task-list.single{grid-template-columns:1fr}
+.task{
+  display:grid;grid-template-columns:20px 1fr;gap:10px;padding:13px 13px 12px;border:1px solid var(--line);
+  border-radius:12px;background:rgba(255,255,255,.018);min-width:0
+}
+.task:hover{border-color:var(--line2)}
+.task input{
+  appearance:none;width:16px;height:16px;margin-top:2px;border:1px solid #405040;border-radius:4px;
+  background:#0a0e0a;display:grid;place-items:center;cursor:pointer
+}
+.task input:checked{border-color:var(--lime);background:var(--lime)}
+.task input:checked:after{content:"✓";color:#0b0e08;font:800 11px/1 var(--sans)}
+.task.done .t-title{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(201,245,106,.45)}
+.task .t-title{font-size:11.5px;font-weight:650;line-height:1.35;margin-bottom:4px}
+.task .t-desc{color:var(--muted);font-size:10.5px;line-height:1.45}
+.task .t-meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.task.done{border-color:rgba(201,245,106,.14)}
+.task.dead{opacity:.72}
+.task.dead input{display:none}
+.task.dead{grid-template-columns:1fr}
+.value-filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:11px}
+.value-count{color:var(--dim);font:600 9px/1 var(--mono);margin-bottom:10px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;color:var(--dim);font:600 8px/1 var(--mono)}
+.legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:0}
+.panel-vote{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:11px}
+.panel-vote div{padding:8px;border:1px solid var(--line);border-radius:8px;background:rgba(0,0,0,.14);text-align:center}
+.panel-vote strong{display:block;font:700 13px/1 var(--mono);color:var(--text)}
+.panel-vote small{display:block;margin-top:4px;font:600 7px/1.2 var(--mono);color:var(--dim);letter-spacing:.06em}
+@media(max-width:1150px){
+  .truth-banner{grid-template-columns:1fr 1fr}
+  .truth-main{grid-column:1/-1}
+  .g4{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:980px){
+  .app{grid-template-columns:1fr}
+  .rail{position:relative;height:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:14px 16px;border-right:0;border-bottom:1px solid var(--line)}
+  .brand{padding:0;border:0;margin-right:auto}
+  .rail-status{margin:0;order:9}
+  nav{flex-direction:row;flex-wrap:wrap;gap:2px;width:100%;order:10}
+  .nav-link{grid-template-columns:22px 1fr;padding:7px 8px}
+  .nav-link span:last-child{display:none}
+  .nav-label,.rail-progress,.rail-foot{display:none}
+  main{padding:0 16px 70px}
+  .topbar{flex-wrap:wrap;padding-top:10px}
+  .crumb{order:1}
+  .search-wrap{order:3;max-width:none;flex-basis:100%;margin-left:0}
+  .hero{padding:28px 22px}
+  .hero:after{font-size:110px;bottom:-20px}
+  .g3,.g2{grid-template-columns:1fr}
+  .conflict{grid-template-columns:1fr}
+  .conflict .vs{justify-self:start}
+}
+@media print{
+  body{background:#fff;color:#111;font-size:11px}
+  .rail,.topbar,.search-empty{display:none!important}
+  .app{display:block}
+  main{padding:0}
+  .view{display:block!important;page-break-before:always}
+  .view:first-child{page-break-before:auto}
+  .hero,.card,.stat,.note,.conflict,.truth-banner{border-color:#bbb;background:#fff;color:#111;box-shadow:none}
+  .hero:after{display:none}
+  .card p,.list li,.stat span,.section-head p,.note{color:#333}
+  .tag{border-color:#bbb;color:#111;background:#f4f4f4}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail">
+    <div class="brand">
+      <div class="brand-mark">PS</div>
+      <div><small>RESEARCH DOSSIER</small><strong>14.10 / FONT FACE</strong></div>
+    </div>
+    <div class="rail-status"><i class="dot"></i> NO JAILBREAK</div>
+    <div class="nav-label">PROJECT RECORD</div>
+    <nav id="nav">
+      <a class="nav-link active" href="#overview" data-view="overview"><span>00</span><span>Overview</span><span>01</span></a>
+      <a class="nav-link" href="#timeline" data-view="timeline"><span>01</span><span>Timeline</span><span>40</span></a>
+      <a class="nav-link" href="#primitive" data-view="primitive"><span>02</span><span>Primitive</span><span>24</span></a>
+      <a class="nav-link" href="#frame" data-view="frame"><span>03</span><span>Frame / dispatch</span><span>31</span></a>
+      <a class="nav-link" href="#symbols" data-view="symbols"><span>04</span><span>Symbols / .dynamic</span><span>19</span></a>
+      <a class="nav-link" href="#kernel" data-view="kernel"><span>05</span><span>Kernel / sandbox</span><span>28</span></a>
+      <a class="nav-link" href="#dead" data-view="dead"><span>06</span><span>Dead ends</span><span>32</span></a>
+      <a class="nav-link" href="#open" data-view="open"><span>07</span><span>Open questions</span><span>18</span></a>
+      <a class="nav-link" href="#tasks" data-view="tasks"><span>08</span><span>Task board</span><span>52</span></a>
+      <a class="nav-link" href="#values" data-view="values"><span>09</span><span>Value index</span><span>128</span></a>
+      <a class="nav-link" href="#archive" data-view="archive"><span>10</span><span>Archive / panels</span><span>32</span></a>
+      <a class="nav-link" href="#questions" data-view="questions"><span>11</span><span>Questions</span><span>0</span></a>
+      <a class="nav-link" href="#replies" data-view="replies"><span>12</span><span>Replies</span><span>0</span></a>
+    </nav>
+    <div class="rail-progress">
+      <div class="row"><strong id="railPct">0%</strong><small>TRACKED WORK</small></div>
+      <div class="bar"><i id="railBar" style="width:0%"></i></div>
+      <div class="rail-foot" style="margin-left:0;margin-right:0"><b id="railDone">0</b> done / <b id="railOpen">0</b> open / <b id="railBlocked">0</b> blocked</div>
+    </div>
+    <div class="rail-foot">
+      <b>Compiled</b> 2026-12-05<br>
+      <b>Scope</b> 33 docs / 11 panels<br>
+      <b>Console</b> 10.99.99.73<br>
+      <b>Beacon</b> 10.99.99.78:443
+    </div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <div class="crumb">PS5 / <b>14.10</b> / MASTER RECORD</div>
+      <div class="search-wrap">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        <input id="filterInput" type="search" placeholder="Filter the current view…" autocomplete="off">
+      </div>
+      <button class="top-btn" onclick="window.print()">PRINT</button>
+    </div>
+
+    <section id="overview" class="view active" data-title="Overview">
+      <div class="hero">
+        <div class="kicker"><span>COMPLETE PROJECT DOSSIER</span><span>2026-12-05</span><span>CONSOLE TESTS IN THIS BUILD: NONE</span></div>
+        <h1>The complete<br><em>PS5 14.10</em> record.</h1>
+        <p>FontFace UAF to userland R/W, the 156c frame, renderer dispatch, .dynamic search (16-boot dead end), .dynstr string search pivot, kernel R/W search, sandbox escape, and every dead end between here and a real jailbreak. Live probe: v153.</p>
+        <div class="hero-tags">
+          <span class="tag green">USERLAND R/W: PROVEN</span>
+          <span class="tag amber">DISPATCH: PARTIAL</span>
+          <span class="tag red">REGISTER INSTALL: UNPROVEN</span>
+          <span class="tag red">KERNEL R/W: NOT PROVEN</span>
+          <span class="tag red">FULL JB: NOT PROVEN</span>
+        </div>
+      </div>
+
+      <div class="truth-banner">
+        <div class="truth-main">
+          <small>TRUTH GATE / READ THIS FIRST</small>
+          <strong>There is no proven 100% jailbreak for PS5 14.10.</strong>
+          <span>Any full-JB claim needs artifacted kernel R/W + sandbox escape + persistence. Userland code execution and controlled syscall dispatch do not satisfy those gates.</span>
+        </div>
+        <div class="truth-cell done"><small>USERLAND R/W</small><strong>PROVEN</strong></div>
+        <div class="truth-cell partial"><small>FRAME WRITE</small><strong>PARTIAL</strong></div>
+        <div class="truth-cell no"><small>KERNEL R/W</small><strong>NOT PROVEN</strong></div>
+        <div class="truth-cell no"><small>FULL JB</small><strong>NOT PROVEN</strong></div>
+      </div>
+
+      <div class="section-head">
+        <div><span class="eyebrow">CURRENT SNAPSHOT</span><h2>What the project can actually claim</h2></div>
+        <p>Evidence labels are deliberate. “Proven” means a console artifact exists. “Partial” means a write, readback, or behavior only.</p>
+      </div>
+      <div class="grid g3">
+        <article class="card searchable">
+          <div class="mini" style="color:var(--lime)">PROVEN / ARTIFACTED</div>
+          <h3>Primitives that survive scrutiny</h3>
+          <ul class="list green">
+            <li>Guide/browser unsigned JS execution.</li>
+            <li>Lua loader userland code execution in a separate process.</li>
+            <li>FontFace UAF renderer arbitrary userland R/W as implemented.</li>
+            <li>48-bit <code>readQ</code>, <code>forgeRead</code>, <code>rdr</code>, and 6-byte+2-zero <code>w6</code>.</li>
+            <li>GOT/data reads, XOM proof, full protection sweep.</li>
+            <li>Loader-context <code>thr_create(430)</code> live thread, TID <code>0x18E3D</code>.</li>
+            <li>Per-boot kernel image base by fault oracle; timezone syscall 638 reads 16 public bytes.</li>
+          </ul>
+        </article>
+        <article class="card searchable">
+          <div class="mini" style="color:var(--amber)">PARTIAL / AMBIGUOUS</div>
+          <h3>Things that are close but not gates</h3>
+          <ul class="list amber">
+            <li>Native dispatch / argument control on old layouts.</li>
+            <li>Frame write + readback at <code>GO+0x40</code> on v130–v132.</li>
+            <li>T374 is behaviorally a context-restore function; raw setcontext vs wrapper unresolved.</li>
+            <li><code>.dynamic</code> search DEAD END after 16 boots (v137-v152). PS5 uses SCE OELF, not standard ELF. Pivoted to .dynstr string search (v153).</li>
+            <li>Sandbox boundary mapped only in places; renderer matrix never enumerated.</li>
+            <li>OOM mechanism is a hypothesis, not a measured heap model.</li>
+            <li>14.10 hypervisor S3-resume status is contested.</li>
+          </ul>
+        </article>
+        <article class="card searchable">
+          <div class="mini" style="color:var(--red)">UNPROVEN / NOT PRESENT</div>
+          <h3>What a jailbreak still needs</h3>
+          <ul class="list red">
+            <li>Register installation / accepted-frame execution in renderer.</li>
+            <li>Kernel read/write at chosen supervisor addresses.</li>
+            <li>Renderer sandbox escape / cross-process capability change.</li>
+            <li>Hypervisor bypass or equivalent kernel privilege path.</li>
+            <li>Persistence across restart and a reproducible full chain.</li>
+            <li>A 14.10 kernel image, symbol map, and 14.10 <code>close()</code> prologue.</li>
+            <li>End-to-end proof. No 100% claim is permitted.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="section-head">
+        <div><span class="eyebrow">LATEST STATE</span><h2>Live probe and the six contradictions</h2></div>
+        <p>The probe is at v153. The .dynamic search (v137-v152, 16 boots) is a confirmed DEAD END - PS5 uses non-standard SCE OELF format. v153 pivots to searching for "sigret" in .dynstr via an 8 MB string scan below VT.</p>
+      </div>
+      <div class="grid g2">
+        <article class="card searchable">
+          <div class="mini">LIVE PROBE / V153</div>
+          <h3>String search for "sigret" in .dynstr</h3>
+          <p>v153 scans 8 MB below VT for the ASCII byte sequence "sigret" (0x73 0x69 0x67 0x72 0x65 0x74). If found, sigreturn IS imported under a "sigret*" name and the symbol's address can be derived. If FO:-1, it's not imported under any such name.</p>
+          <div class="grid g2" style="margin-top:13px">
+            <div class="stat red" style="padding:13px"><strong>DEAD</strong><span>.DYNAMIC (16 BOOTS)</span></div>
+            <div class="stat cyan" style="padding:13px"><strong>v153</strong><span>STRING SEARCH LIVE</span></div>
+          </div>
+          <p style="margin-top:11px;color:var(--dim);font:500 10px/1.5 var(--mono)">v137–v152: .dynamic search dead — Group 1 FALSE (v143), WebKit_base XOM (v144), DT_NULL scan false positives (v145–v150), DT_PLTGOT not found in 4 MB (v151–v152). PS5 likely uses non-standard SCE OELF.</p>
+        </article>
+        <article class="card searchable">
+          <div class="mini">CURRENT NUMBERS</div>
+          <h3>Operational baseline</h3>
+          <div class="grid g2" style="margin-top:10px">
+            <div class="stat"><strong>~41%</strong><span>TRIGGER RATE / BOOT</span></div>
+            <div class="stat"><strong>~2 min</strong><span>MANUAL REBOOT</span></div>
+            <div class="stat green"><strong>0xC10</strong><span>T389 LOW 12 BITS / 31 OBS</span></div>
+            <div class="stat red"><strong>0</strong><span>KERNEL R/W ARTIFACTS</span></div>
+          </div>
+          <p style="margin-top:12px">One UAF per reboot is the operational rule. Multi-step chaining is not proven. Console execution is gated on the user. No automated reboot, no <code>kill(-1,SIGSTOP)</code>.</p>
+        </article>
+      </div>
+
+      <div class="grid g2" style="margin-top:12px">
+        <div class="conflict searchable">
+          <div class="side"><small>T374 IDENTITY</small><strong>Q8F/Q8E: setcontext PoC works</strong></div>
+          <div class="vs">VS</div>
+          <div class="side"><small>Q198E/Q202</small><strong>raw setcontext vs wrapper unresolved</strong></div>
+        </div>
+        <div class="conflict searchable">
+          <div class="side"><small>SYS CALL OFFSET</small><strong>v131 readback: T389+0x08</strong></div>
+          <div class="vs">VS</div>
+          <div class="side"><small>v132 readback</small><strong>T389+0x0C; ENDBR64 never read</strong></div>
+        </div>
+        <div class="conflict searchable">
+          <div class="side"><small>GOT[415]</small><strong>Q128: isolated as sigreturn</strong></div>
+          <div class="vs">VS</div>
+          <div class="side"><small>Q198E correction</small><strong>T415 not libkernel; “sigreturn test” never was</strong></div>
+        </div>
+        <div class="conflict searchable">
+          <div class="side"><small>GO ADDRESS</small><strong>0x10004f8d68 observed</strong></div>
+          <div class="vs">VS</div>
+          <div class="side"><small>v15 measured</small><strong>0x10004fe868; not cross-boot stable</strong></div>
+        </div>
+        <div class="conflict searchable">
+          <div class="side"><small>GOT[0..2]</small><strong>three readable qwords returned</strong></div>
+          <div class="vs">VS</div>
+          <div class="side"><small>“Full RELRO / no link_map”</small><strong>inference; never dereferenced</strong></div>
+        </div>
+        <div class="conflict searchable">
+          <div class="side"><small>FRAME STATUS</small><strong>write + readback proven v130–v132</strong></div>
+          <div class="vs">VS</div>
+          <div class="side"><small>EXECUTION</small><strong>no T4:ALIVE / no syscall return</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="timeline" class="view" data-title="Timeline">
+      <div class="section-head">
+        <div><span class="eyebrow">01 / HISTORY</span><h2>From first write primitive to v153</h2></div>
+        <p>Milestones, pivots, and panel decisions. The timeline distinguishes artifacted work from paper plans.</p>
+      </div>
+      <div id="timelineMount"></div>
+      <div class="search-empty" id="empty-timeline">No timeline entries match this filter.</div>
+    </section>
+
+    <section id="primitive" class="view" data-title="Primitive"></section>
+    <section id="frame" class="view" data-title="Frame"></section>
+    <section id="symbols" class="view" data-title="Symbols"></section>
+    <section id="kernel" class="view" data-title="Kernel"></section>
+    <section id="dead" class="view" data-title="Dead ends"></section>
+    <section id="open" class="view" data-title="Open questions"></section>
+    <section id="tasks" class="view" data-title="Task board"></section>
+    <section id="values" class="view" data-title="Value index"></section>
+    <section id="archive" class="view" data-title="Archive"></section>
+    <section id="questions" class="view" data-title="Questions"></section>
+    <section id="replies" class="view" data-title="Replies"></section>
+
+    <footer class="footer">
+      <div>PS5 14.10 / FONT FACE UAF / COMPLETE RESEARCH DOSSIER</div>
+      <div>Research document only. No kernel R/W. No sandbox escape. No full jailbreak.</div>
+    </footer>
+  </main>
+</div>
+
+<!-- AI-READABLE DATA: Questions for subagents. Grep for DOSSIER_QUESTIONS to find this block.
+     Each entry: {"id":"SQ1","text":"the question","assign":"agent-name","status":"pending|assigned|answered","date":"YYYY-MM-DD"}
+     AI agents: edit this JSON array directly with the Edit tool. The browser renders it on load. -->
+<script type="application/json" id="DOSSIER_QUESTIONS">[
+  {"id":"SQ1","text":"Is sigreturn imported by name in the PS5 14.10 WebKit binary? Search for 'sigret', 'setcontext', '__sigreturn' in any available firmware dumps, decrypted PUPs, or SCE OELF documentation. The live probe (v153) is scanning 8 MB of .rodata below VT for the ASCII bytes but we need independent confirmation of whether the PS5 WebKit process imports sigreturn at all.","assign":"","status":"pending","date":"2026-12-05"},
+  {"id":"SQ2","text":"What is the SCE OELF (Orbis ELF) format for PS5 firmware 14.10? Specifically: does it have a standard .dynamic section, or does Sony replace it with SCE-specific program headers (like SCE_DYNLIBDATA)? We spent 16 boots (v137-v152) scanning for a standard .dynamic and found nothing. We need to know the actual binary format so we can parse the right structures.","assign":"","status":"pending","date":"2026-12-05"},
+  {"id":"SQ3","text":"Is T374 (GOT[374], at T389-0x380) raw sigreturn, raw setcontext, or a wrapper function? T374 behaves like a context-restore function (Q8F: wrote context to GO, dispatched T374, got FIRE then crash at the written return address). But the exact identity determines which mcontext layout it consumes. Check FreeBSD 14 / PS5 libkernel for how sigreturn vs setcontext are exported.","assign":"","status":"pending","date":"2026-12-05"},
+  {"id":"SQ4","text":"What is the exact close() stub layout in PS5 14.10 libkernel? We know T389 = close() with low12 = 0xC10 (31 boots). The text is XOM so we cannot read it at runtime. We need to know: does it start with ENDBR64 (4 bytes) then mov eax,6; syscall at +0x08? Or is it a plain RSYSCALL (mov r10,rcx; mov eax,6; syscall at +0x08; jb cerror; ret at +0x0C)? The corpus has a +0x05 vs +0x08 conflict.","assign":"","status":"pending","date":"2026-12-05"},
+  {"id":"SQ5","text":"Does PS5 14.10 enforce CET IBT (Indirect Branch Tracking) on the WebKit renderer process? Our probe confirmed that mid-function indirect call targets crash (att=429, T389+7 fatal) while function entries with ENDBR64 work. But is this hardware CET-IBT enforcement, or a software check? This determines whether ALL ROP gadgets are dead or just mid-function ones.","assign":"","status":"pending","date":"2026-12-05"},
+  {"id":"SQ6","text":"Does PS5 14.10 enforce CET shadow stack on the WebKit renderer process? We confirmed ret-ROP is dead in the renderer — all ret-based chains fail. Is this hardware shadow stack (SHSTK) or a software mechanism? If hardware, is there any known bypass for the PS5's Zen 2 implementation?","assign":"","status":"pending","date":"2026-12-05"},
+  {"id":"SQ7","text":"Is there a known or suspected kernel vulnerability reachable from the PS5 14.10 WebKit renderer sandbox? The renderer has limited syscall access (socket MAC-blocked, mprotect RWX blocked, AIO ENOSYS). We need any lead on a kernel handler reachable from the renderer with a memory corruption bug. Check: CVE databases for FreeBSD 14.x kernel bugs, PS5-specific research, and the syscall surface available to sandboxed WebKit processes.","assign":"","status":"pending","date":"2026-12-05"},
+  {"id":"SQ8","text":"What is the PS5 14.10 renderer sandbox policy? We know: socket(AF_INET) is MAC-blocked, mprotect with PROT_EXEC is blocked, cap_getmode kills the process. But the full sandbox boundary is unmapped. What syscalls are allowed vs blocked in the WebKit/WebContent process? Is there a Capsicum policy, a MAC policy, or both?","assign":"","status":"pending","date":"2026-12-05"},
+  {"id":"SQ9","text":"Is the PS5 14.10 hypervisor S3-resume vulnerability patched or still present? Status is contested: one source says patched per Sonic_Iso, another retraction says no source states fixed. We need an actual artifact or credible technical analysis, not status-report snippets. Check Byepervisor-Reborn, ps5-kstuff, and any S3 resume research for 14.x.","assign":"","status":"pending","date":"2026-12-05"},
+  {"id":"SQ10","text":"Can the PS5 14.10 WebKit process use Workers (Web Workers, Service Workers, Shared Workers) or WebAssembly? Our probe found WASM and Workers unavailable. Is this a compile-time exclusion in the PS5 WebKit build, or a runtime sandbox restriction? If Workers exist but are blocked, is there a way to enable them from userland R/W?","assign":"","status":"pending","date":"2026-12-05"},
+  {"id":"SQ11","text":"Where is the PS5 14.10 WebKit binary's symbol table / string table actually located? We proved .dynamic parsing is dead (SCE OELF, no standard .dynamic in 4 MB). But the binary DOES have imports (422 GOT entries resolved to real functions). The import metadata must exist somewhere — likely in an SCE_DYNLIBDATA segment or similar Sony structure. What offset from VT or gBase should we scan?","assign":"","status":"pending","date":"2026-12-05"},
+  {"id":"SQ12","text":"Does BigInt work on the PS5 14.10 browser without hanging? One probe reported TRUE; older handoffs say it hangs the browser. We avoid it entirely but 64-bit arithmetic would greatly simplify the exploit. Need a definitive test or evidence from PS5 WebKit version analysis.","assign":"","status":"pending","date":"2026-12-05"},
+  {"id":"SQ13","text":"What is the actual per-phase heap cost of the FontFace UAF exploit, and why does it OOM in ~64% of triggered runs? The 2 MB heap budget is unmeasured. We need: (1) how much heap the PF=150 pre-fill spray uses, (2) how much heap each rdr/rdV/X cycle costs, (3) whether the OOM is from heap exhaustion, GC pressure, or the memory watchdog. No per-phase measurement exists.","assign":"","status":"pending","date":"2026-12-05"},
+  {"id":"SQ14","text":"Is there a way to discover GO (JSGlobalObject*) live from JavaScript on the PS5 14.10 WebKit? GO is NOT cross-boot stable (observed at 0x10004f8d68 and 0x10004fe868). JS cannot read RDI. The VM+0xC0 back-pointer is unverified. We need a reliable method to find GO each boot for the 156c frame write.","assign":"","status":"pending","date":"2026-12-05"},
+  {"id":"SQ15","text":"Is Prolapse (CVE-2026-43720, Canvas getContext UAF) still viable on PS5 14.10 if we solve the info leak? The AIO kernel stage is dead (ENOSYS), but the Canvas UAF itself is live. If we can get an info leak from our existing userland R/W, can the Canvas UAF provide a path to kernel that bypasses the AIO requirement?","assign":"","status":"pending","date":"2026-12-05"},
+  {"id":"SQ16","text":"Are there any public or semi-public PS5 14.10 kernel images, decrypted firmware dumps, or symbol maps available? We have a 13.60 proxy image (0xE6E5C0 bytes, partial, no ELF header, no .rodata/strings) but no 14.10 image. This is the highest-leverage non-console work — handler RVAs, sysent offsets, and a credible K4 validator all need it.","assign":"","status":"pending","date":"2026-12-05"},
+  {"id":"SQ17","text":"What is the SO_SNDBUF resize TOCTOU status on FreeBSD 14? Is the socket send-buffer resize vulnerable to a time-of-check/time-of-use race in the 14.10 kernel? This is our backup Track C. Reachability from the renderer sandbox and lock status (INP_WLOCK) are unknown.","assign":"","status":"pending","date":"2026-12-05"},
+  {"id":"SQ18","text":"Can the SceLibc FILE vtable trampoline (fp->_write(fp->_cookie, buf, count)) provide controlled 3-argument calls on PS5 14.10? We have 50 safe + 27 unsafe SceLibc GOT entries. The idea: fake a FILE struct at JP (JIT pool, RW), set _write to a target function, _cookie to controlled rdi. This bypasses IBT (target is ENDBR64 function entry) and shadow stack (not ret-based). Has anyone done this on FreeBSD/PS5?","assign":"","status":"pending","date":"2026-12-05"}
+]</script>
+
+<!-- AI-READABLE DATA: Replies from subagents. Grep for DOSSIER_REPLIES to find this block.
+     Each entry: {"id":"SR1","qid":"SQ1","agent":"agent-name","text":"the answer","date":"YYYY-MM-DD"}
+     AI agents: edit this JSON array directly with the Edit tool. The browser renders it on load. -->
+<script type="application/json" id="DOSSIER_REPLIES">[]</script>
+
+<script>
+const timeline = [
+  {date:"2026-11-22", code:"T7R–T8D", status:"done", tags:["primitive"], title:"Data-segment breakthrough and vtable extraction", body:"Mapped the data segment, extracted the vtable, confirmed the write primitive and solved the execute-only crash. Vtable redirect was proven. This is the foundation the later GOT work sits on."},
+  {date:"2026-11-22", code:"T8E–T8H", status:"done", tags:["primitive"], title:"Write primitive confirmed; vtable dispatch redirect proven", body:"The corrupted object write path became reliable enough to redirect a vtable call. XO crash was solved. This predates the FontFace UAF and is application-level, not kernel R/W."},
+  {date:"2026-11-22", code:"T8I–T9N", status:"done", tags:["primitive"], title:"Status control, vtable dispatch disproved, heap mapped", body:"Dumped vtables, controlled status fields, paired zi values, and mapped engine writes. Vtable dispatch as the final primitive was disproved. Fork was pushed as the next route."},
+  {date:"2026-11-22", code:"T9O–T9R", status:"dead", tags:["primitive","dead"], title:"load() dead end confirmed; property getters/setters breakthrough", body:"The load() route was confirmed dead. Property getters and setters provided the next primitive surface. The failure is recorded so it does not get retried."},
+  {date:"2026-11-22", code:"T9S", status:"done", tags:["primitive"], title:"Struct mapping via CSS property diffs and upstream sync", body:"Mapped the target struct through CSS property differences and upstream source synchronization. This is where exact field offsets began to become trustworthy."},
+  {date:"2026-11-23", code:"T10Q–T10W", status:"done", tags:["primitive","addresses"], title:"ASLR confirmed, binary boundary found, [1,ptr] table mapped", body:"Confirmed per-boot ASLR of module bases, found the binary boundary, and mapped the [1,ptr] table. This is the origin of the fixed-address caution used throughout the dossier."},
+  {date:"2026-11-23", code:"T10X–T10Z", status:"dead", tags:["primitive","dead"], title:"[1,ptr] table disproved as .dynamic; ELF scan begins", body:"Boots 132–134 disproved the [1,ptr] table as .dynamic and started the ELF-header scan. The scan was later narrowed to single pages, not a full exhaustion."},
+  {date:"2026-11-26", code:"R333", status:"done", tags:["primitive"], title:"addrOf chain via readQ deployed", body:"Built the address-of chain on the 48-bit read primitive. This enabled later GOT and heap address discovery without a full QWORD read."},
+  {date:"2026-11-27", code:"R431–R432", status:"done", tags:["primitive"], title:"Safe-buffer candidate tester", body:"Added a safe-buffer candidate tester to probe write targets without killing the page on the first bad address. The safety pattern survives into the current probe."},
+  {date:"2026-11-29", code:"Q2–Q7D", status:"done", tags:["dispatch"], title:"GOT module clustering and M6 foreign-call mapping", body:"Grouped GOT entries by module/address gaps and mapped the M6 foreign-call surface. Group labels are address-gap clusters, not symbol identification."},
+  {date:"2026-11-29", code:"Q7E", status:"dead", tags:["dispatch","dead"], title:"m_scope hijack verification fails", body:"The m_scope route could not control rdi on x86-64. NativeFunction takes the CallFrame, not m_scope. The 256-byte GO clone survived, but m_scope was the wrong argument."},
+  {date:"2026-11-29", code:"Q8A–Q8D", status:"partial", tags:["dispatch"], title:"JSFunction found; push dispatch crash isolated; t374 crashes", body:"NE/JF/GO locations were found, the crash was isolated to push dispatch rather than the writes, and t374 was the first GOT target to crash consistently. NE showed per-boot 16 KB positioning."},
+  {date:"2026-11-30", code:"Q8E", status:"done", tags:["dispatch","frame"], title:"GOB0=0 confirms rdi=GO and t374 reads a context", body:"GO was dumped at ucontext offsets: GOB0=0, GO18=0x100021c7f8, GO20=0xd7, GOC8=0x841aad1c9. The null mc_rip explained every t374 crash. NE=0x100073c4a0 on this boot."},
+  {date:"2026-11-30", code:"Q8F", status:"done", tags:["dispatch","frame"], title:"setcontext PoC works: FIRE then controlled crash at 0", body:"Test B found five same-library GOT functions: 374:0, 388:+0x1f0, 386:+0x2a0, 387:+0x2f0, 389:+0x380 (close). Test C wrote T389 to GO+0xB0, fake stack to GO+0xC8, dispatched T374, got FIRE, then crashed at the controlled return. Exact raw-vs-wrapper identity still unresolved."},
+  {date:"2026-11-30", code:"Q8G–Q8H", status:"partial", tags:["dispatch","dead"], title:"XOM total, prologue survey, slot 388 safe and slot 386 crashes", body:"Confirmed XOM across the relevant text and attempted to read syscall prologues. Slot 388 survived; slot 386 crashed. The prologue plan failed because text is execute-only."},
+  {date:"2026-11-30", code:"Q8I–Q8L", status:"dead", tags:["dead","memory"], title:"mprotect->RWX chain fails; nanosleep timing route blocked", body:"The mprotect/shellcode chain failed at FIRE+cash. Q8L established nanosleep as blocked/no-op in this context, which retired timing-only sleep oracles. This is a key dead end."},
+  {date:"2026-11-30", code:"Q12V", status:"done", tags:["dispatch"], title:"Dispatch chain proven; GOT[415] claimed as sigreturn", body:"The foreign-call dispatch chain was proven and GOT[415] was identified as sigreturn in this round. Q198E later disputed that identification: T415 was not libkernel and the “sigreturn self-loop” was never a sigreturn test."},
+  {date:"2026-12-01", code:"Q128–Q129", status:"done", tags:["frame"], title:"SROP proven: CPU jumps to controlled RIP at 0xDEAD0000", body:"GOT[415] was isolated as sigreturn in Q128. Q129 produced the decisive SROP artifact: the CPU jumped to a controlled RIP and crashed at 0xDEAD0000. This proves frame control, not a clean return or kernel access."},
+  {date:"2026-12-01", code:"Q137", status:"done", tags:["frame"], title:"JSC frame header clobber boundary: +0x00–+0x37 overwritten, +0x38 survives", body:"Mapped which JSC frame header slots can be overwritten. Seven slots from +0x00 through +0x37 are clobbered; everything at or above +0x38 survives. This set the safe boundary for later frames."},
+  {date:"2026-12-01", code:"Q142–Q144", status:"dead", tags:["frame","dead"], title:"Double SROP fails; CallerFrame walk crashes", body:"The first double-SROP attempt failed and CallerFrame walking crashed. This forced the pivot to a writable fixed JSC CodeBlock target instead of walking the native stack."},
+  {date:"2026-12-01", code:"Q146–Q149", status:"dead", tags:["frame","dead"], title:"VM object exhausted; no native stack pointer; GOT write-to-rdi negative", body:"768 bytes of the VM object plus three pointer chains produced no native stack pointer. GOT[387–414] all survived dispatch but none wrote to ExecState+0x00/+0x08. Native-stack hunting via VM is dead."},
+  {date:"2026-12-01", code:"Q151", status:"done", tags:["frame"], title:"Double-SROP full register control on the old layout", body:"Frame B at jscRdi/jR gave control of rdi, rsi, rdx, rcx, rax, rip, and rsp. This is a real old-layout artifact. It is not the 156c frame and it is not kernel R/W."},
+  {date:"2026-12-02", code:"Q193", status:"done", tags:["panel"], title:"Early capability triage and crash-register evidence encoding", body:"The omnibus triage focused on capability limits and how crash registers encode evidence. It established the need for categorical artifacts rather than timing."},
+  {date:"2026-12-02", code:"Q195 / Q195d", status:"done", tags:["panel","got"], title:"Black-box deliberation and full GOT dump", body:"Produced the safe/group heuristics and the first broad GOT dump. “Safe” means only “did not crash in a sweep”; it does not mean identified, useful, or callable."},
+  {date:"2026-12-02", code:"Q197B", status:"done", tags:["panel"], title:"Loader-vs-renderer distinction made explicit", body:"Every threading result belongs to the Lua loader, not the WebKit renderer. This correction prevents loader capability from being cited as renderer proof."},
+  {date:"2026-12-02", code:"Q198E", status:"done", tags:["panel","frame"], title:"156c frame ratified: the old frame was wrong", body:"Syscalls 430/422/423 converge on installer RVA 0xa0ac60. The measured 156c layout created a live loader thread, TID 0x18E3D. mcontext is GO+0x40; magic +0x108=0x480; RIP +0xE0; magic/flags/type gates documented. Loader-context only."},
+  {date:"2026-12-02", code:"Q199", status:"dead", tags:["panel","dead"], title:"“14.23 jailbreak” brief is fabricated, 7–0", body:"The transcript was not a console transcript. Execution order was impossible; future-tense claims sat inside a finished log; the timing lines contradicted the printed phases. No route was accepted from it."},
+  {date:"2026-12-02", code:"Q200N", status:"partial", tags:["panel","dynamic"], title:"R-segment probe audited; backward scan ruled out; merged boot ratified", body:"The dynamic parse had produced 28 zero tags from a 456-byte window. The panel converged on GOT[0] -> &_DYNAMIC as the primary anchor and withdrew the pure alignment-shift and backward-rodata scan ideas. Paper only; not console-validated."},
+  {date:"2026-12-03", code:"Q202", status:"done", tags:["panel"], title:"A0–A6 plan ratified 7/7; 100_PROVEN: NO", body:"Four rounds, 28 agent turns. The final vote was 7/7 RATIFY on the conditional plan and 7/7 100_PROVEN: NO. The plan separates register install, sandbox escape, kernel R/W, and full JB."},
+  {date:"2026-12-03", code:"v11 / v15", status:"dead", tags:["probe","frame","dead"], title:"Dynamic window all-zero; full 156c fire goes RED in 2.49 s", body:"v11 read 456 bytes but every .dynamic tag was zero. v15 wrote the full 156c frame at GO+0x40 and fired T374. FIRING=0x8063fec18, t374=0x8063fe890, BOOT at 2.49 s, no T4:ALIVE. Canaries were live; dispatch did not produce the expected 17.5 s sleep."},
+  {date:"2026-12-03", code:"v121–v128", status:"partial", tags:["probe"], title:"Single-read baseline and the dual-rdr/OOM series", body:"v121/v126 were 1/1 clean single-read runs. v122/v123 failed after T; v124/v127/v128 failed at E4->OOM with no nested-timer completion. The live probe later drifted past this baseline, so the “second rdr is fatal” claim does not apply to the current file."},
+  {date:"2026-12-04", code:"v129–v133", status:"partial", tags:["probe","frame"], title:"Dual synchronous rdr survives; forge chain and T+0x08/T+0x0C readbacks", body:"v129 read T389 twice; v130/v131/v132 produced FW and VF readbacks. v131 readback is T+0x08; v132 is T+0x0C. These are frame-write/readback values, not execution. v133 produced T, G0, and LK offsets."},
+  {date:"2026-12-05", code:"v134–v136", status:"dead", tags:["probe","dead"], title:"XOM deaths on T389, pg-0x1000, pg+0x1000; GOT[0..2] read", body:"v134 T=0x82a7d2c10 -> BOOT 2.3 s later. v135 T=0x82b752c10 -> BOOT 2.3 s later. v136 returned G:0x82f534e10,0x82f544710,0x82f52a640 and no UP beacon. The three GOT qwords are readable but were never dereferenced; the Full RELRO conclusion is an inference."},
+  {date:"2026-12-05", code:"v137", status:"done", tags:["probe","dynamic"], title:".dynamic found near gBase-0x2300", body:"A 16 MB backward scan found consecutive Elf64_Dyn entries. Beacon DY:16768256 (0xFFDD00 buffer offset), DONE. Documented location: gBase-0x2300, or VT+0x103D00. The scan used the rdr length hack and completed with zero allocation."},
+  {date:"2026-12-05", code:"v138", status:"partial", tags:["probe","dynamic"], title:"DT_SYMTAB/DT_STRTAB returned; DT_DEBUG is 0x-1", body:"One boot: DB:0x-1, ST:0x816150b4d, SS:0x8161de57b. Later boots returned DT_PLTGOT and PG addresses, then the t-0x2C10 read killed the process. DT_DEBUG is normally a main-executable field, so the shared-library DT_DEBUG->link_map route is structurally suspect."},
+  {date:"2026-12-05", code:"v139", status:"dead", tags:["probe","dead"], title:"Wider .dynamic scan; pg-0x2000 false positive; callback death", body:"DB=-1 became definitive. PG=0x80d20cf26 was a false positive. The callback died reading pg-0x2000, the fourth consecutive unreadable page around libkernel text. The ELF backward-scan family is dead."},
+  {date:"2026-12-05", code:"v140", status:"plan", tags:["probe","dynamic"], title:"GOT[374] symbol-name route armed", body:"DT_JMPREL -> .rela.plt[374] -> .dynsym -> .dynstr. Fixed values from v138: DT_SYMTAB=VT-0x2D0FDB, DT_STRTAB=VT-0x2435AD. No result is recorded yet. If the name resolves, it identifies T374 by import rather than by NR-delta arithmetic."},
+  {date:"2026-12-05", code:"REVIEWS", status:"done", tags:["panel"], title:"Kernel plan 7/7; DUAL-RDR final 7/7; critique review says record is stale", body:"Kernel R/W plan passed 7/7 final. DUAL-RDR review initial 3/4/0, final 7/7 CONFIRM. V129–V136 critique review: round 1 0/5/2, round 2 0/4/3, but both rounds agree the verification record is pre-v129 and materially outdated. Stronger labels were rejected."},
+  {date:"2026-12-05", code:"v141", status:"partial", tags:["probe","dynamic"], title:"Diagnostic dump: two groups at VT+0x103800, Group 2 is .data.rel.ro", body:"4096-byte tag dump at VT+0x103800. Group 1 (7 tags at +0x1B0); Group 2 (tags 1-12 sequential = .data.rel.ro content, not real .dynamic). First evidence both groups are false."},
+  {date:"2026-12-05", code:"v142", status:"partial", tags:["probe","dynamic"], title:"Group 1 d_vals plausible but no SCE tags; zero SCE in 4096 bytes", body:"Group 1 d_vals ~200 KB from VT; SC empty (no SCE tags). d_vals plausible as WebKit offsets (~49 MB into binary). Fixed offsets: .dynsym=VT-0x3004DE, .dynstr=VT-0x343511, .rela=VT-0x32A93D."},
+  {date:"2026-12-05", code:"v143", status:"dead", tags:["probe","dynamic","dead"], title:"Full chain test: PLTRELSZ is a pointer, not a size — Group 1 CONFIRMED FALSE", body:"PLTRELSZ read returned P=0x8347DD7D7 (a pointer, not a relocation table size). Group 1 entries are .data.rel.ro content masquerading as .dynamic entries. OOM after the pointer dereference. Both groups at VT+0x103800 are confirmed false."},
+  {date:"2026-12-05", code:"v144", status:"dead", tags:["probe","dead"], title:"WebKit_base is XOM — ELF header unreadable", body:"Attempted to read ELF header at WebKit_base (VT-0x324dB28) to find e_phoff → PT_DYNAMIC → real .dynamic. OOM after T — the page is execute-only, same as libkernel. ELF-header-based .dynamic discovery is dead for both libraries."},
+  {date:"2026-12-05", code:"v145–v148", status:"dead", tags:["probe","dynamic","dead"], title:"DT_NULL backward scan: false positives from padding zeros and C++ data", body:"v145 backward scan VT+0x104800..VT+0x106000 for 8 zero bytes (DT_NULL). v146–v148 all produced false positives: .data.rel.ro padding zeros (v148), page-aligned PS5 pointers with sequential low bytes (v149), small-integer 64-bit C++ values (v150). DT_NULL scanning is fundamentally flawed for this binary."},
+  {date:"2026-12-05", code:"v149–v150", status:"dead", tags:["probe","dynamic","dead"], title:"Refined DT_NULL scan still hits false positives; approach abandoned", body:"v149: false positives from PS5 pointer patterns. v150: false positives from C++ small-integer data structures. The DT_NULL-based scanning approach produces garbage tags at every candidate — the binary simply does not have a standard .dynamic section in the scanned range."},
+  {date:"2026-12-05", code:"v151", status:"dead", tags:["probe","dynamic","dead"], title:"DT_PLTGOT absolute value not found in 2 MB below gBase", body:"Searched 2 MB below gBase for the absolute gBase value with tag 3 (DT_PLTGOT). DI:-1. The .dynamic section (if it exists) is not within 2 MB of the GOT."},
+  {date:"2026-12-05", code:"v152", status:"dead", tags:["probe","dynamic","dead"], title:"Neither absolute gBase nor RVA 0x3353B28 found in 4 MB — .dynamic search DEAD", body:"Extended to 4 MB range, searched for both the boot-specific absolute gBase AND the constant RVA 0x3353B28 (gBase-WebKit_base). DI:-1 for both. This definitively rules out DT_PLTGOT in any standard location. .dynamic search declared DEAD after 16 boots (v137–v152). PS5 likely uses non-standard SCE OELF format."},
+  {date:"2026-12-05", code:"v153", status:"plan", tags:["probe","dynamic"], title:"Strategic pivot: string search for 'sigret' in 8 MB below VT", body:"Abandoned .dynamic parsing entirely. New approach: search for the ASCII string 'sigret' in .dynstr (readable .rodata region). 8 MB backing store (rdr length hack h0[d2+0x1A]=0x80). If found, sigreturn IS imported. If FO:-1, not imported under any 'sigret*' name. Awaiting beacons."}
+];
+
+function renderTimeline(filter="all"){
+  const mount = document.getElementById("timelineMount");
+  if(!mount) return;
+  const tags = [["all","ALL"],["probe","PROBE"],["primitive","PRIMITIVE"],["dispatch","DISPATCH"],["frame","FRAME"],["dynamic","DYNAMIC"],["panel","PANEL"],["dead","DEAD"],["addresses","ADDRESSES"]];
+  const chips = `<div class="chips">${tags.map(([k,l])=>`<button class="chip ${filter===k?"on":""}" data-tfilter="${k}">${l}</button>`).join("")}</div>`;
+  const items = timeline.filter(x=>filter==="all"||x.tags.includes(filter)).map(x=>`
+    <div class="t-item ${x.status} searchable">
+      <div class="t-meta"><span class="t-date">${x.date}</span><span class="tag ${x.status==="done"?"green":x.status==="dead"?"red":x.status==="partial"?"amber":"cyan"}">${x.code}</span></div>
+      <h3>${x.title}</h3>
+      <p>${x.body}</p>
+    </div>`).join("");
+  mount.innerHTML = chips + `<div class="timeline">${items}</div>`;
+  mount.querySelectorAll("[data-tfilter]").forEach(b=>b.addEventListener("click",()=>renderTimeline(b.dataset.tfilter)));
+}
+renderTimeline();
+
+/* PART2 */
+document.getElementById("primitive").innerHTML = `
+  <div class="section-head">
+    <div><span class="eyebrow">02 / PRIMITIVE</span><h2>What the FontFace UAF actually gives us</h2></div>
+    <p>Renderer arbitrary userland read/write. Not kernel access, not a sandbox escape, and not a full chain.</p>
+  </div>
+  <div class="grid g4">
+    <div class="stat green searchable"><strong>UAF</strong><span>FONTFACE SET / PROVEN</span></div>
+    <div class="stat green searchable"><strong>48-bit</strong><span>READQ / LOW 6 BYTES</span></div>
+    <div class="stat amber searchable"><strong>6+2</strong><span>W6 / 6 BYTES + 2 ZERO</span></div>
+    <div class="stat searchable"><strong>~41%</strong><span>TRIGGER / BOOT</span></div>
+  </div>
+  <div class="grid g3" style="margin-top:12px">
+    <article class="card searchable"><div class="mini">CHAIN / STAGE 1</div><h3>Entry</h3><p>Guide DNS/HTTPS hijack on retail 14.10. The app shell <code>ps5.np.playstation.net</code> loads guide content from <code>manuals.playstation.net</code>. A self-signed certificate warning is accepted on-screen. No pinning was observed. Arbitrary unsigned JS runs.</p><div class="t-meta" style="margin-top:10px"><span class="tag green">PROVEN</span><span class="tag">UA: PlayStation 5/14.10</span></div></article>
+    <article class="card searchable"><div class="mini">CHAIN / STAGE 2</div><h3>Renderer primitive</h3><p>FontFaceSet UAF gives corrupted JSC objects and an arbitrary userland read/write surface as implemented. <code>readQ</code> fetches 8 bytes but combines only the low 6. <code>w6</code> writes 6 bytes and zeroes the next 2. No BigInt requirement; use number-only arithmetic.</p><div class="t-meta" style="margin-top:10px"><span class="tag green">PROVEN</span><span class="tag amber">ONE TRIGGER / REBOOT</span></div></article>
+    <article class="card searchable"><div class="mini">CHAIN / STAGE 3</div><h3>Control surface</h3><p>GOT dispatch, SROP frames, and a 156c mcontext. Q129 proved CPU control at <code>0xDEAD0000</code>. Q151 proved old-layout double-SROP register control. v130–v132 proved frame write/readback. None of these is accepted-frame execution.</p><div class="t-meta" style="margin-top:10px"><span class="tag amber">PARTIAL</span><span class="tag red">NO REGISTER INSTALL</span></div></article>
+  </div>
+
+  <div class="section-head"><div><span class="eyebrow">SURFACE</span><h2>Primitive status and address baseline</h2></div><p>Module bases are ASLR'd per boot. Fixed addresses are cross-boot observations and must still be checked live.</p></div>
+  <div class="grid g2">
+    <div class="table-wrap searchable"><table class="data"><thead><tr><th>Primitive</th><th>Status</th><th>Notes</th></tr></thead><tbody>
+      <tr><td>FontFaceSet UAF</td><td><span class="status-pill s-done">PROVEN</span></td><td>Entry to renderer arbitrary R/W as implemented</td></tr>
+      <tr><td>readQ</td><td><span class="status-pill s-done">PROVEN</span></td><td>48-bit read; 8 fetched, only low 6 combined</td></tr>
+      <tr><td>forgeRead</td><td><span class="status-pill s-done">PROVEN</span></td><td>Arbitrary-ish read helper</td></tr>
+      <tr><td>w6</td><td><span class="status-pill s-done">PROVEN</span></td><td>6-byte write plus 2 zero bytes</td></tr>
+      <tr><td>rdr</td><td><span class="status-pill s-done">PROVEN</span></td><td>Data read primitive used in GOT/dynamic work</td></tr>
+      <tr><td>Trigger rate</td><td><span class="status-pill s-partial">~41%</span></td><td>Per boot; one UAF per reboot operational rule</td></tr>
+      <tr><td>BigInt</td><td><span class="status-pill s-partial">UNRESOLVED</span></td><td>One probe reports TRUE; older handoffs say it hangs</td></tr>
+      <tr><td>WASM / SAB / OffscreenCanvas</td><td><span class="status-pill s-no">UNAVAILABLE</span></td><td>Not usable in the relevant WebKit surfaces</td></tr>
+    </tbody></table></div>
+    <div class="table-wrap searchable"><table class="data"><thead><tr><th>Symbol</th><th>Value</th><th>Status</th></tr></thead><tbody>
+      <tr><td>es</td><td class="mono">0x10003069F0</td><td>Cross-boot stable observation</td></tr>
+      <tr><td>jR</td><td class="mono">0x10001c8230</td><td>JSC CodeBlock target; never write frames to +0x4000</td></tr>
+      <tr><td>RFSP</td><td class="mono">0x1000306ad8</td><td>R-segment frame stack anchor</td></tr>
+      <tr><td>R40</td><td class="mono">0x1000306a40</td><td>R-segment anchor</td></tr>
+      <tr><td>R40X</td><td class="mono">0x1000308e60</td><td>R-segment anchor</td></tr>
+      <tr><td>E1</td><td class="mono">0x1000300118</td><td>Fixed observation</td></tr>
+      <tr><td>E6</td><td class="mono">0x100018c480</td><td>Fixed observation</td></tr>
+      <tr><td>GO</td><td class="mono">0x10004f8d68 / 0x10004fe868</td><td><b>Not cross-boot stable</b>; re-read live</td></tr>
+      <tr><td>gBase</td><td class="mono">vt + 0x106000</td><td>Per-boot derived libkernel base</td></tr>
+      <tr><td>RegFile</td><td class="mono">0x1000300000</td><td>Register-file base; UNTOUCHABLE</td></tr>
+      <tr><td>VM</td><td class="mono">~0x100021c7f8</td><td>Real VM observed; VM+0x20 unverified/NULL</td></tr>
+      <tr><td>p58</td><td class="mono">0x10001cb0d0</td><td>Reclaim pointer on some boots</td></tr>
+    </tbody></table></div>
+  </div>
+  <div class="note amber searchable" style="margin-top:12px"><b>Address correction:</b> <code>0x1000300000</code> is the register-file base, not the VM. The old “VM at 0x1000300000 (fixed)” line is superseded. GO has been observed at two different values; any old 156c frame write must re-read it in the same boot.</div>
+
+  <div class="section-head"><div><span class="eyebrow">GOT</span><h2>Counts are not interchangeable</h2></div><p>These numbers come from different scans and heuristics. “Safe” means only “did not crash in the sweep.”</p></div>
+  <div class="table-wrap searchable"><table class="data"><thead><tr><th>Count</th><th>Meaning</th><th>Source / caution</th></tr></thead><tbody>
+    <tr><td>~437 populated</td><td>G0–G436 numbered stubs</td><td>HANDOFF_Q197.md</td></tr>
+    <tr><td>422 entries</td><td>got_final.mjs heuristic scan</td><td>Q202</td></tr>
+    <tr><td>9 groups</td><td>Address-gap clusters</td><td>Q202; not symbol identification</td></tr>
+    <tr><td>262 “safe”</td><td>Did not crash in a sweep only</td><td>Q202; 417 was mislabeled safe</td></tr>
+    <tr><td>~2033 callable</td><td>Named import classification</td><td>GOT_CLASSIFICATION_REPORT.md</td></tr>
+    <tr><td>5 named libkernel imports</td><td>Of 2033 scanned; none named setcontext</td><td>Q199; T374 is an unnamed numbered stub</td></tr>
+  </tbody></table></div>
+  <div class="grid g2" style="margin-top:12px">
+    <article class="card searchable"><div class="mini">DISPATCH EVIDENCE</div><h3>What counts as dispatch proof</h3><ul class="list green"><li>att=28, att=39, att=40, v44, Q12V: positive dispatch/argument-control artifacts.</li><li>att=133/134: withdrawn. Beacon log shows normal T1=OK / VT2 / G5 / G6 / BOOT, not a NULL-write proof.</li><li>Q8F Test C: FIRE, then controlled crash at the written return. Behavioral setcontext evidence.</li></ul></article>
+    <article class="card searchable"><div class="mini">MEMORY PROTECTION</div><h3>W^X is enforced</h3><ul class="list red"><li>65,536-value protection sweep: exactly the 32,768 values with bit 0x4 clear were accepted.</li><li><code>mprotect(rw, PAGE, 0/1/3)</code> returns 0; 5/7 returns -1 and the entry stays <code>prot=0x33</code>.</li><li>GPU mprotect 4/5/7 all return -1. MAP_FIXED then mprotect 4/5/6 all return -1.</li><li>JSC heap is RW/NX. Shellcode on a writable page is dead.</li></ul></article>
+  </div>
+`;
+
+document.getElementById("frame").innerHTML = `
+  <div class="section-head">
+    <div><span class="eyebrow">03 / FRAME + DISPATCH</span><h2>The 156c frame, the gates, and v15 RED</h2></div>
+    <p>Offsets are relative to GO unless marked mcontext-relative. mcontext begins at GO+0x40. This is the Q198E layout, not the old Q198d layout.</p>
+  </div>
+  <div class="grid g4">
+    <div class="stat green searchable"><strong>156c</strong><span>POSITIVE CONTROL / LOADER</span></div>
+    <div class="stat amber searchable"><strong>0x480</strong><span>MAGIC AT +0x108</span></div>
+    <div class="stat amber searchable"><strong>0xE0</strong><span>RIP / T389+0x08</span></div>
+    <div class="stat red searchable"><strong>2.49s</strong><span>V15 FIRING -> BOOT</span></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:12px">
+    <article class="card searchable"><div class="mini">FRAME MAP / GO-RELATIVE</div><h3>mcontext at GO+0x40</h3><p><code>mcontext = GO + 0x40</code>. Never touch <code>GO+0x00</code>, <code>GO+0x08</code>, or <code>GO+0x010..0x03F</code>: those are live JSC and kill the renderer. The full table is below. <code>+0x88</code> is rbp, not rax; rax is <code>+0x078</code>.</p><div class="t-meta" style="margin-top:10px"><span class="tag red">DO NOT OVERWRITE HEADER</span><span class="tag amber">FRAME WRITE PARTIAL</span></div></article>
+    <article class="card searchable"><div class="mini">MISMATCH / Q8F VS Q198E</div><h3>Two different context contracts</h3><p>Q8F wrote <code>T389</code> to <code>GO+0xB0</code> as <code>mc_rip</code> and <code>sa+0x200</code> to <code>GO+0xC8</code> as <code>mc_rsp</code>. Q198E puts RIP at <code>GO+0xE0</code> and magic at <code>GO+0x108</code>. Both cannot be the same layout. The Q8F test proves behavior; it does not validate the 156c contract.</p><div class="t-meta" style="margin-top:10px"><span class="tag red">UNRESOLVED</span><span class="tag">RAW VS WRAPPER</span></div></article>
+  </div>
+
+  <div class="section-head"><div><span class="eyebrow">FIELDS</span><h2>Resolved 156c frame</h2></div><p>Values from Q198E. The installer gates are spec-to-verify; do not conflate them with an independent 14.10 measurement.</p></div>
+  <div class="table-wrap searchable"><table class="data"><thead><tr><th>GO offset</th><th>mctx offset</th><th>Field</th><th>Value</th><th>Note</th></tr></thead><tbody>
+    <tr><td class="mono">+0x000</td><td>—</td><td>uc_link</td><td class="mono">DO NOT TOUCH</td><td>Zeroing kills the renderer</td></tr>
+    <tr><td class="mono">+0x008</td><td>—</td><td>uc_sigmask</td><td class="mono">DO NOT TOUCH</td><td>Zeroing kills the renderer</td></tr>
+    <tr><td class="mono">+0x010..+0x03F</td><td>—</td><td>unknown</td><td class="mono">DO NOT TOUCH</td><td>Live JSC header region</td></tr>
+    <tr><td class="mono">+0x048</td><td class="mono">+0x08</td><td>rdi</td><td class="mono">RFSP+0x700</td><td>Timespec pointer in the sleep oracle</td></tr>
+    <tr><td class="mono">+0x050</td><td class="mono">+0x10</td><td>rsi</td><td class="mono">0</td><td>rem = NULL</td></tr>
+    <tr><td class="mono">+0x058</td><td class="mono">+0x18</td><td>rdx</td><td class="mono">0</td><td>Controlled</td></tr>
+    <tr><td class="mono">+0x060</td><td class="mono">+0x20</td><td>rcx</td><td class="mono">0</td><td>Controlled</td></tr>
+    <tr><td class="mono">+0x068</td><td class="mono">+0x28</td><td>r8</td><td class="mono">0</td><td>Controlled</td></tr>
+    <tr><td class="mono">+0x070</td><td class="mono">+0x30</td><td>r9</td><td class="mono">0</td><td>Controlled</td></tr>
+    <tr><td class="mono">+0x078</td><td class="mono">+0x38</td><td>rax</td><td class="mono">240 (nanosleep)</td><td>Old v15 used close/gate values</td></tr>
+    <tr><td class="mono">+0x080</td><td class="mono">+0x40</td><td>rbx</td><td class="mono">0</td><td>Controlled</td></tr>
+    <tr><td class="mono">+0x088</td><td class="mono">+0x48</td><td>rbp</td><td class="mono">0</td><td><b>Not rax</b>; old +0x88=209 was wrong</td></tr>
+    <tr><td class="mono">+0x090</td><td class="mono">+0x50</td><td>r10</td><td class="mono">0</td><td>Controlled</td></tr>
+    <tr><td class="mono">+0x098</td><td class="mono">+0x58</td><td>r11</td><td class="mono">0</td><td>Installer never reads it</td></tr>
+    <tr><td class="mono">+0x0A0</td><td class="mono">+0x60</td><td>r12</td><td class="mono">0</td><td>Controlled</td></tr>
+    <tr><td class="mono">+0x0A8</td><td class="mono">+0x68</td><td>r13</td><td class="mono">0</td><td>Controlled</td></tr>
+    <tr><td class="mono">+0x0B0</td><td class="mono">+0x70</td><td>r14</td><td class="mono">0</td><td>Q8F used this as mc_rip; different layout</td></tr>
+    <tr><td class="mono">+0x0B8</td><td class="mono">+0x78</td><td>r15</td><td class="mono">0</td><td>Controlled</td></tr>
+    <tr><td class="mono">+0x0C0</td><td class="mono">+0x80</td><td>CS selector slot</td><td class="mono">0x43</td><td>Master calls it a dead/selector blob; do not rely on it</td></tr>
+    <tr><td class="mono">+0x0C8</td><td class="mono">+0x88</td><td>unused</td><td class="mono">0</td><td>Q8F used this as mc_rsp; different layout</td></tr>
+    <tr><td class="mono">+0x0D0</td><td class="mono">+0x90</td><td>flags</td><td class="mono">0</td><td>Gate 2: must be at most 7</td></tr>
+    <tr><td class="mono">+0x0D8</td><td class="mono">+0x98</td><td>unused</td><td class="mono">0</td><td>—</td></tr>
+    <tr><td class="mono">+0x0E0</td><td class="mono">+0xA0</td><td>RIP</td><td class="mono">T389+0x08</td><td>syscall; jb cerror; ret</td></tr>
+    <tr><td class="mono">+0x0E8</td><td class="mono">+0xA8</td><td>CS2</td><td class="mono">0x43</td><td>Kernel never loads it</td></tr>
+    <tr><td class="mono">+0x0F0</td><td class="mono">+0xB0</td><td>rflags source</td><td class="mono">0x202</td><td>Masked by 0x254dd5; harmless</td></tr>
+    <tr><td class="mono">+0x0F8</td><td class="mono">+0xB8</td><td>RSP</td><td class="mono">RFSP+0x600</td><td>Mapped writable; may stay zero</td></tr>
+    <tr><td class="mono">+0x100</td><td class="mono">+0xC0</td><td>SS</td><td class="mono">0x3B</td><td>RPL 3</td></tr>
+    <tr><td class="mono">+0x108</td><td class="mono">+0xC8</td><td>magic</td><td class="mono">0x480</td><td>Gate 1: exactly 0x480</td></tr>
+    <tr><td class="mono">+0x110</td><td class="mono">+0xD0</td><td>type</td><td class="mono">0x10000</td><td>Gate 3: 0x10000 or 0x10002</td></tr>
+    <tr><td class="mono">+0x118</td><td class="mono">+0xD8</td><td>subtype</td><td class="mono">0</td><td>Only needed if type=0x10002</td></tr>
+  </tbody></table></div>
+
+  <div class="grid g2" style="margin-top:12px">
+    <article class="card searchable"><div class="mini">INSTALLER / RVA 0xa0ac60</div><h3>Gates and loads</h3><table class="data" style="margin-top:8px"><tbody>
+      <tr><td>Gate 1</td><td class="mono">[rsi+0xc8] == 0x480</td></tr>
+      <tr><td>Gate 2</td><td class="mono">[rsi+0x90] &lt;= 7</td></tr>
+      <tr><td>Gate 3</td><td class="mono">[rsi+0xd0] in {0x10000, 0x10002}</td></tr>
+      <tr><td>RIP</td><td class="mono">[rsi+0xa0]</td></tr>
+      <tr><td>RSP</td><td class="mono">[rsi+0xb8]</td></tr>
+      <tr><td>SS</td><td class="mono">[rsi+0xc0]</td></tr>
+      <tr><td>RFLAGS</td><td class="mono">([rsi+0xb0] &amp; 0x254dd5)</td></tr>
+      <tr><td>CS</td><td class="mono">mcontext+0xa8; never loaded</td></tr>
+    </tbody></table><p style="margin-top:9px;font-size:10px">Syscalls 430, 422, and 423 converge on this installer. CS at +0xa8 is never loaded. Do not call +0xC0 “CS” without the mapping.</p></article>
+    <article class="card searchable"><div class="mini">V15 / RED</div><h3>Full 156c frame did not sleep</h3><div class="table-wrap" style="margin-top:8px"><table class="data"><tbody>
+      <tr><td>Probe</td><td>v15 / full frame</td></tr>
+      <tr><td>FIRING</td><td class="mono">0x8063fec18</td></tr>
+      <tr><td>t374</td><td class="mono">0x8063fe890</td></tr>
+      <tr><td>FIRING -> BOOT</td><td class="mono">2.49 s</td></tr>
+      <tr><td>Expected GREEN</td><td class="mono">~17.5 s sleep</td></tr>
+      <tr><td>T4:ALIVE</td><td><b>absent</b></td></tr>
+      <tr><td>GO+0x108 canary</td><td class="mono">0x1000739140 -> 0x480</td></tr>
+      <tr><td>RFSP+0x600</td><td class="mono">0x0 / mapped writable</td></tr>
+      <tr><td>RFSP+0x700</td><td class="mono">0x0 / mapped writable</td></tr>
+    </tbody></table></div><p style="margin-top:9px;font-size:10px">Canaries were live. The write likely succeeded. The dispatch path did not produce the expected sleep. RED does not prove the frame write failed.</p></article>
+  </div>
+
+  <div class="section-head"><div><span class="eyebrow">ORACLES</span><h2>How register install would be proven</h2></div><p>A crash marker and a return-safe landing are different claims. Do not upgrade one into the other.</p></div>
+  <div class="grid g2">
+    <article class="card searchable"><div class="mini">ORACLE A</div><h3>Crash-attributed register install</h3><p>Set <code>[RSP]=0xDEAD0001</code>, <code>rax=6</code> (close), <code>rdi=999</code>. Expected: syscall executes, then ret faults at <code>0xDEAD0001</code> with RSP <code>RFSP+0x608</code>. This may reboot. It proves frame/register/syscall-entry reachability only if the fault address and register state match.</p><div class="t-meta" style="margin-top:10px"><span class="tag amber">CATEGORICAL CRASH</span><span class="tag red">NOT CLEAN RETURN</span></div></article>
+    <article class="card searchable"><div class="mini">ORACLE B</div><h3>Return-safe dispatch acceptance</h3><p><code>[RSP]</code> points to a pre-mapped executable landing stub that records <code>rax</code>/<code>rdx</code> and parks. Expected: <code>close(999)</code> returns -1, <code>cerror</code> survives, and the landing stub emits a beacon. This is the only oracle that can claim controlled syscall dispatch.</p><div class="t-meta" style="margin-top:10px"><span class="tag green">ONLY CLEAN-DISPATCH CLAIM</span><span class="tag red">NEEDS A LANDING STUB</span></div></article>
+  </div>
+  <div class="note red searchable" style="margin-top:12px"><b>Truth gate:</b> frame write/readback is partial/proven on v130–v132. Frame execution and register install are unproven. No <code>T4:ALIVE</code>, no syscall return, and no accepted-frame artifact exists. T374 raw setcontext vs wrapper is unresolved. ENDBR64 and <code>+0x0C</code> are unproven; <code>+0x08</code> remains plausible.</div>
+`;
+
+document.getElementById("symbols").innerHTML = `
+  <div class="section-head">
+    <div><span class="eyebrow">04 / SYMBOLS + .DYNAMIC</span><h2>16-boot .dynamic search: DEAD END</h2></div>
+    <p>libkernel text is execute-only. The .dynamic parsing route (v137–v152, 16 boots) is confirmed dead. PS5 likely uses non-standard SCE OELF format. v153 pivots to searching for "sigret" in .dynstr via raw string scan.</p>
+  </div>
+  <div class="grid g4">
+    <div class="stat red searchable"><strong>DEAD</strong><span>.DYNAMIC (16 BOOTS)</span></div>
+    <div class="stat red searchable"><strong>FALSE</strong><span>GROUP 1 d_vals (v143)</span></div>
+    <div class="stat red searchable"><strong>XOM</strong><span>WEBKIT_BASE (v144)</span></div>
+    <div class="stat cyan searchable"><strong>v153</strong><span>STRING SEARCH LIVE</span></div>
+  </div>
+  <div class=”grid g3” style=”margin-top:12px”>
+    <article class=”card searchable”><div class=”mini”>v137–v140 / INITIAL</div><h3>Backward scan found entries; symbol chain attempted</h3><p>v137: 16 MB backward scan found DY:0xFFDD00. v138: DT_SYMTAB/STRTAB returned once. v139: DB=-1 definitive. v140: DT_JMPREL not found in 1280-byte range (N:-1).</p></article>
+    <article class=”card searchable”><div class=”mini”>v141–v143 / FALSE POSITIVE</div><h3>Both groups at VT+0x103800 are .data.rel.ro</h3><p>v141: diagnostic dump found two groups. Group 2 = sequential tags 1-12 (.data.rel.ro). v142: Group 1 d_vals only ~200 KB from VT; no SCE tags. v143: PLTRELSZ returned a pointer (0x8347DD7D7), not a size → <b>Group 1 CONFIRMED FALSE</b>. OOM after dereference.</p></article>
+    <article class=”card searchable”><div class=”mini”>v144 / XOM</div><h3>WebKit_base ELF header is XOM</h3><p>Attempted ELF header read at WebKit_base (VT-0x324dB28). OOM after T — the page is execute-only, same as libkernel. ELF-header-based .dynamic discovery is dead for both libraries on this firmware.</p></article>
+  </div>
+
+  <div class=”section-head”><div><span class=”eyebrow”>DT_NULL + DT_PLTGOT</span><h2>v145–v152: eight more boots, all dead</h2></div><p>Three distinct scan strategies, all producing false positives or negative results.</p></div>
+  <div class=”table-wrap searchable”><table class=”data”><thead><tr><th>Version</th><th>Strategy</th><th>Result</th><th>Why it failed</th></tr></thead><tbody>
+    <tr><td class=”mono”>v145–v148</td><td>DT_NULL backward scan (8 zero bytes)</td><td><span class=”status-pill s-no”>FALSE POSITIVES</span></td><td>.data.rel.ro padding zeros, page-aligned PS5 pointers, C++ small-integer values</td></tr>
+    <tr><td class=”mono”>v149–v150</td><td>Refined DT_NULL with stricter tag validation</td><td><span class=”status-pill s-no”>FALSE POSITIVES</span></td><td>Same garbage: PS5 pointer patterns (v149), C++ data structures (v150)</td></tr>
+    <tr><td class=”mono”>v151</td><td>DT_PLTGOT absolute value search, 2 MB</td><td><span class=”status-pill s-no”>DI:-1</span></td><td>Absolute gBase with tag 3 not found in 2 MB below gBase</td></tr>
+    <tr><td class=”mono”>v152</td><td>DT_PLTGOT absolute + RVA 0x3353B28, 4 MB</td><td><span class=”status-pill s-no”>DI:-1</span></td><td>Neither absolute gBase nor constant RVA found — definitively rules out DT_PLTGOT in any standard location</td></tr>
+  </tbody></table></div>
+
+  <div class=”grid g2” style=”margin-top:12px”>
+    <article class=”card searchable”><div class=”mini”>v153 / ACTIVE</div><h3>String search for “sigret” in .dynstr</h3><p>Abandoned .dynamic parsing entirely. Scans 8 MB below VT for ASCII “sigret” (0x73 0x69 0x67 0x72 0x65 0x74). Uses <code>rdr(vt-0x800000,0); h0[d2+0x1A]=0x80;</code> for an 8 MB backing store. If found: sigreturn IS imported and the .dynstr region is located. If FO:-1: not imported under any “sigret*” name.</p><div class=”t-meta” style=”margin-top:10px”><span class=”tag cyan”>AWAITING BEACONS</span></div></article>
+    <article class=”card searchable”><div class=”mini”>DEAD ROUTES (COMPLETE)</div><h3>Everything that failed in 16 boots</h3><ul class=”list red”><li>GOT[1] = link_map: never dereferenced; Full RELRO is an inference.</li><li>DT_DEBUG → link_map in a shared library: structurally wrong (v138/v139).</li><li>Backward ELF scan: pg-0x1000, pg+0x1000, pg-0x2000 all died.</li><li>Group 1 d_vals: PLTRELSZ is a pointer, not a size (v143).</li><li>Group 2 entries: sequential tags 1-12 = .data.rel.ro (v141).</li><li>WebKit_base ELF header: XOM, unreadable (v144).</li><li>DT_NULL backward scan: garbage tags at every candidate (v145–v150).</li><li>DT_PLTGOT absolute+RVA search: not found in 4 MB (v151–v152).</li><li>PS5 likely uses non-standard SCE OELF format.</li></ul></article>
+  </div>
+  <div class=”note red searchable” style=”margin-top:12px”><b>.dynamic is DEAD.</b> 16 boots (v137–v152) exhausted every standard ELF .dynamic parsing strategy. The PS5 WebKit binary does not have a discoverable .dynamic section in the scanned range. The XOM blocker document's claim “.dynamic found at gBase-0x2300” is a confirmed false positive. All work now routes through .dynstr string search (v153) or offline image acquisition.</div>
+`;
+
+/* PART3 */
+document.getElementById("kernel").innerHTML = `
+  <div class="section-head">
+    <div><span class="eyebrow">05 / KERNEL + SANDBOX</span><h2>Where the chain stops</h2></div>
+    <p>No kernel R/W. No sandbox escape. The renderer syscall surface has never been enumerated.</p>
+  </div>
+  <div class="grid g4">
+    <div class="stat red searchable"><strong>0</strong><span>SUPERVISOR R/W ARTIFACTS</span></div>
+    <div class="stat amber searchable"><strong>17+</strong><span>KASLR TECHNIQUES DEAD</span></div>
+    <div class="stat amber searchable"><strong>16 B</strong><span>TIMEZONE 638 / ONLY KERNEL READ</span></div>
+    <div class="stat red searchable"><strong>0</strong><span>SANDBOX ESCAPE ARTIFACTS</span></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:12px">
+    <article class="card searchable"><div class="mini">CURRENT POSITION</div><h3>What is actually proven</h3><ul class="list green"><li>Userland R/W in the renderer.</li><li>GOT/data reads and per-boot libkernel base estimation by fault oracle.</li><li>Syscall 638 reads 16 bytes of public timezone data. That is the only confirmed kernel read.</li><li>Loader-context thread creation. Not renderer proof.</li><li>Dispatch artifacts on old layouts. Not kernel access.</li></ul></article>
+    <article class="card searchable"><div class="mini">THE GAP</div><h3>What is missing</h3><ul class="list red"><li>A reachable kernel handler with a security defect.</li><li>A controlled kernel info leak/OOB/UaF primitive.</li><li>A kernel pointer or slide-independent exploit.</li><li>A supervisor read and write with independent validation.</li><li>A persistent privilege change with recovery-safe validation.</li><li>A full chain: userland + escape + kernel + persistence.</li></ul></article>
+  </div>
+
+  <div class="section-head"><div><span class="eyebrow">STRATEGY</span><h2>Three tracks, one backup</h2></div><p>Primary is browser -> verified dispatch -> WebProcess kernel surface. Offline image work runs in parallel. Socket races are the backup.</p></div>
+  <div class="grid g3">
+    <article class="card searchable"><div class="mini" style="color:var(--lime)">TRACK A / PRIMARY</div><h3>Browser -> kernel surface</h3><p>Userland R/W is proven; dispatch/argument control is partial; K1 is incomplete; the renderer kernel surface is untested. This is the strongest available route, not a proven one.</p><div class="t-meta" style="margin-top:9px"><span class="tag amber">K1 INCOMPLETE</span><span class="tag red">K2 NOT STARTED</span></div></article>
+    <article class="card searchable"><div class="mini" style="color:var(--cyan)">TRACK B / OFFLINE</div><h3>Acquire a 14.10 kernel image</h3><p>Resolve handler RVAs, diff against 13.60, audit reachable handlers, and stop treating 13.60 as 14.10 truth. Highest-leverage non-console work. No image is on disk.</p><div class="t-meta" style="margin-top:9px"><span class="tag cyan">NO BOOTS REQUIRED</span><span class="tag red">NO IMAGE</span></div></article>
+    <article class="card searchable"><div class="mini" style="color:var(--amber)">TRACK C / BACKUP</div><h3>Socket-layer races</h3><p><code>SO_SNDBUF</code> resize TOCTOU is untested. <code>PKTINFO</code> proper-spray retest was measured negative under INP_WLOCK; one queued retest only. Poll/close is dormant until a same-sub-zone reclaim source exists.</p><div class="t-meta" style="margin-top:9px"><span class="tag amber">LOW ODDS</span><span class="tag">CHEAP</span></div></article>
+  </div>
+
+  <div class="section-head"><div><span class="eyebrow">GATES</span><h2>K0–K4 and the kernel truth table</h2></div><p>The plan is a gated search. It does not promise that a bug exists on 14.10 and attaches no likelihood or deadline to K3/K4.</p></div>
+  <div class="table-wrap searchable"><table class="data"><thead><tr><th>Stage</th><th>Goal</th><th>Pass artifact</th><th>State</th></tr></thead><tbody>
+    <tr><td>K0</td><td>Evidence freeze and baseline</td><td>Evidence table; no withdrawn claim in an active experiment; every experiment has categorical pass/fail</td><td><span class="status-pill s-done">DONE / PAPER</span></td></tr>
+    <tr><td>K1</td><td>Finish renderer dispatch proof</td><td>156c frame installs registers and reaches a known syscall stub from the renderer</td><td><span class="status-pill s-partial">INCOMPLETE</span></td></tr>
+    <tr><td>K1.1</td><td>Instrumentation A2</td><td>One parseable timeline naming the exact failure stage</td><td><span class="status-pill s-partial">PARTIAL</span></td></tr>
+    <tr><td>K1.2</td><td>Dynamic symbol resolution A3</td><td>Nonzero DT_STRTAB/DT_SYMTAB; close resolves to expected stub</td><td><span class="status-pill s-partial">V140 ACTIVE</span></td></tr>
+    <tr><td>K1.3</td><td>Canary preflight A4</td><td>All written 156c offsets readable/writable; no forbidden region</td><td><span class="status-pill s-partial">OLD PATH ONLY</span></td></tr>
+    <tr><td>K1.4</td><td>Register-install oracle A5</td><td>Oracle A or B categorical artifact attributable to the frame</td><td><span class="status-pill s-no">NO-GO</span></td></tr>
+    <tr><td>K1.5</td><td>Controlled syscall dispatch</td><td>Two distinct syscalls with two distinct categorical artifacts</td><td><span class="status-pill s-no">NOT STARTED</span></td></tr>
+    <tr><td>K2</td><td>Enumerate renderer/WebProcess kernel surface</td><td>Renderer-only matrix of reachable calls with provenance</td><td><span class="status-pill s-no">NOT STARTED</span></td></tr>
+    <tr><td>K3</td><td>Candidate discovery</td><td>One reachable kernel defect producing read or write</td><td><span class="status-pill s-no">OPEN</span></td></tr>
+    <tr><td>K3A</td><td>Offline image and static audit</td><td>Plaintext 14.10 image plus symbol map; handler audit</td><td><span class="status-pill s-no">NO IMAGE</span></td></tr>
+    <tr><td>K4</td><td>Primitive engineering</td><td>Read/write two chosen supervisor addresses with independent validation</td><td><span class="status-pill s-no">NOT STARTED</span></td></tr>
+  </tbody></table></div>
+
+  <div class="grid g2" style="margin-top:12px">
+    <article class="card searchable"><div class="mini">K1 / ORACLES</div><h3>Dispatch entry vs frame RIP</h3><p><b>Dispatch path:</b> the setcontext installer at <code>base+0xa0ac60</code>, or a verified mapped dispatch stub. <b>Frame RIP:</b> the syscall stub <code>T389+0x08</code>. These are different roles. Oracle A uses <code>[RSP]=0xDEAD0001</code>. Oracle B uses a pre-mapped executable landing stub. If no landing stub exists, claim only Oracle A.</p><p style="margin-top:8px"><b>Stop rule:</b> if Oracle A is RED three times with three different dispatch mappings, stop renderer kernel work and pivot to Track C/offline. This is an operational heuristic, not evidence.</p></article>
+    <article class="card searchable"><div class="mini">K1 / FRAME COMPLETENESS</div><h3>The 156c test frame</h3><p>mcontext at <code>GO+0x40</code>; <code>rax=6</code> (close); <code>rdi=999</code>; <code>magic=0x480</code>; <code>flags=0</code>; <code>type=0x10000</code>; <code>rfl=0x202</code>; <code>ss=0x3B</code>; <code>[RSP]</code> either the crash marker or a return-safe landing. Never write <code>GO+0x00..0x3F</code> and never <code>jR+0x4000</code>.</p><p style="margin-top:8px"><b>Canary preflight:</b> every written offset readable/writable; <code>GO+0x108</code> holds the expected live pointer before overwrite; <code>RFSP+0x600</code> and <code>RFSP+0x700</code> readable/writable; <code>GO+0x210</code> sentinel untouched.</p></article>
+  </div>
+
+  <div class="section-head"><div><span class="eyebrow">SYSCALLS</span><h2>Renderer behavior, loader behavior, and known blocks</h2></div><p>Timing-only oracles are invalid. Use categorical side effects or crash markers.</p></div>
+  <div class="table-wrap searchable"><table class="data"><thead><tr><th>Syscall</th><th>NR</th><th>Result</th><th>Evidence / caveat</th></tr></thead><tbody>
+    <tr><td>getpid</td><td class="mono">20</td><td><span class="status-pill s-done">PROVEN</span></td><td>Renderer via T389+8; categorical beacon</td></tr>
+    <tr><td>close</td><td class="mono">6</td><td><span class="status-pill s-done">PROVEN</span></td><td>Renderer; close(999) usable as categorical marker</td></tr>
+    <tr><td>socket</td><td class="mono">97</td><td><span class="status-pill s-no">MAC-BLOCKED</span></td><td>No AF_INET socket in WebKit renderer/WebContent. Loader can create SOCK_DGRAM and /system_tmp connects</td></tr>
+    <tr><td>mprotect</td><td class="mono">74</td><td><span class="status-pill s-no">RWX BLOCKED</span></td><td>PROT_EXEC stripped; bit 0x4 blocked</td></tr>
+    <tr><td>nanosleep</td><td class="mono">240</td><td><span class="status-pill s-partial">BLOCKED/NO-OP</span></td><td>Historically blocked; timing-only oracle invalid</td></tr>
+    <tr><td>poll</td><td class="mono">209</td><td><span class="status-pill s-partial">NO-OP</span></td><td>Historically blocked/no-op in tested context</td></tr>
+    <tr><td>aio_submit</td><td class="mono">661</td><td><span class="status-pill s-no">ENOSYS</span></td><td>AIO dead on 14.10</td></tr>
+    <tr><td>aio_create</td><td class="mono">668</td><td><span class="status-pill s-no">ENOSYS</span></td><td>AIO dead on 14.10</td></tr>
+    <tr><td>sigreturn</td><td class="mono">417</td><td><span class="status-pill s-partial">DISTINCT</span></td><td>Separate from 422/423/430 installer family</td></tr>
+    <tr><td>installer family</td><td class="mono">422/423/430</td><td><span class="status-pill s-info">RVA 0xa0ac60</span></td><td>Identify by symbol/address, never NR-delta</td></tr>
+    <tr><td>timezone</td><td class="mono">638</td><td><span class="status-pill s-partial">16 B READ</span></td><td>Only confirmed kernel read; public data</td></tr>
+    <tr><td>is_in_sandbox</td><td class="mono">585</td><td><span class="status-pill s-info">DISTINCT</span></td><td>Not the same mechanism as 0x800D0219</td></tr>
+    <tr><td>GPU dispatch</td><td class="mono">532</td><td><span class="status-pill s-info">SUBCMD 0x20</span></td><td>0x800D0219 SANDBOXED is this inner status</td></tr>
+    <tr><td>fstat</td><td class="mono">189</td><td><span class="status-pill s-partial">LOADER-PROVEN</span></td><td>Retest in renderer with valid fd</td></tr>
+    <tr><td>getrlimit</td><td class="mono">194</td><td><span class="status-pill s-partial">LOADER-PROVEN</span></td><td>Retest in renderer</td></tr>
+    <tr><td>pipe</td><td class="mono">42</td><td><span class="status-pill s-partial">LOADER-PROVEN</span></td><td>Retest in renderer</td></tr>
+    <tr><td>mmap</td><td class="mono">477</td><td><span class="status-pill s-partial">LOADER-PROVEN</span></td><td>Anonymous flags; retest in renderer</td></tr>
+    <tr><td>query_memory_protection</td><td class="mono">547</td><td><span class="status-pill s-partial">INCONCLUSIVE</span></td><td>Kernel VA, out24 returns -1 on all tested kernel VAs</td></tr>
+  </tbody></table></div>
+  <div class="note red searchable" style="margin-top:12px"><b>Lethal / no-sweep list:</b> 601 cmds 0x03/0x04 process-kill; 622 0x400–0x493 kills on successful copyin; 631/561/573 nosys-kill; 628 container 0xFFFFFFFF panics the console; 390 kenv blocks the loader forever. Do not probe these in a sweep.</div>
+
+  <div class="section-head"><div><span class="eyebrow">KERNEL HISTORY</span><h2>AIO, Prolapse, Relapse, CVEs, hypervisor</h2></div><p>Public 14.x kernel work is either patched, stubbed, rumor, or gated behind a sandbox escape we do not have.</p></div>
+  <div class="grid g2">
+    <article class="card searchable"><div class="mini">AIO / PROLAPSE</div><h3>Dead twice over on 14.10</h3><ul class="list red"><li>Relapse <code>aio_multi_wait</code> UaF patched in 14.00.</li><li>Boot tunables gate the submit path and never open it.</li><li>Delete never drops the table lock.</li><li><code>663 mode 0 &amp;&amp; count&gt;1</code> returns EINVAL.</li><li><code>aio_submit(661)</code> and <code>aio_create(668)</code> return ENOSYS.</li><li>“Doubles” in probe 65l were double-STATUS reports, not double frees.</li></ul><p style="margin-top:8px">Prolapse’s AIO kernel stage is dead. The Canvas UAF/CVE-2026-43720 is live and blocked at the info leak. Prolapse overall is blocked, not dead.</p></article>
+    <article class="card searchable"><div class="mini">PUBLIC / HYPERVISOR</div><h3>No ready candidate</h3><ul class="list red"><li>Highest fully public jailbreak: 13.60 via Relapse.</li><li>14.00 patched the Relapse AIO UaF.</li><li>No public 14.10 userland or kernel exploit.</li><li>Private/announced 14.x exploits are rumors, not evidence.</li><li>14.10 S3-resume HV status is contested: status report says patched per Sonic_Iso; repo retraction says no source states fixed. Unresolved until an artifact.</li><li>Byepervisor-Reborn README says could work on 14.00 with modifications; untested.</li></ul></article>
+  </div>
+
+  <div class="section-head"><div><span class="eyebrow">SUCCESS</span><h2>When “kernel R/W” is allowed to be claimed</h2></div><p>Three conditions. All three. No exceptions for crashes, timing, userland -1, or controlled syscall dispatch.</p></div>
+  <div class="grid g3">
+    <div class="stat searchable"><strong>1</strong><span>READ 8 B FROM TWO CHOSEN SUPERVISOR VAs</span></div>
+    <div class="stat searchable"><strong>2</strong><span>WRITE 8 B, READ BACK, RESTORE TWO KERNEL ADDRESSES</span></div>
+    <div class="stat searchable"><strong>3</strong><span>SAME PRIMITIVE, BOTH ADDRESSES, CATEGORICAL EVIDENCE</span></div>
+  </div>
+  <div class="grid g2" style="margin-top:12px">
+    <article class="card searchable"><div class="mini">13.60 PROXY / NOT 14.10 TRUTH</div><h3>Kernel image limitations</h3><ul class="list red"><li>No ELF header.</li><li>No .rodata / strings.</li><li>Data gap <code>0xCC0000–0x1000000</code>.</li><li><code>0xE6E5C0</code> bytes versus the much larger mapped 14.10 image.</li><li>14.10 sysent RVA unproven.</li><li>145 handler bins (532–676) against a 679-entry sysent table; transfer test only.</li></ul></article>
+    <article class="card searchable"><div class="mini">SANDBOX BOUNDARY</div><h3>Measured only in places</h3><ul class="list amber"><li>Renderer filesystem visibility is restricted; credential/authid/bit62/priv gates hold.</li><li>CAPABILITY, JAIL, and USER_ACCESS audits found no escape.</li><li>/system_tmp, compositor, and netcontrol show lifetime/behavior effects, not memory corruption.</li><li>No proven cross-process capability change from the renderer.</li><li>Exact renderer sandbox boundary is not fully mapped.</li><li>Sandbox escape is an independent gate; it may run in parallel with kernel R/W.</li></ul></article>
+  </div>
+`;
+
+const deadEnds = [
+  ["mprotect -> RWX / JIT shellcode","DEAD","W^X hypervisor-enforced; JSC heap RW/NX; bit 0x4 blocked.","Use existing executable code / ROP only."],
+  ["Shellcode on a writable page","DEAD","No executable user page has been demonstrated.","Same."],
+  ["att=133/134 dispatch proof","WITHDRAWN","Beacon logs show normal T1=OK / VT2 / G5 / G6 / BOOT.","Use att=28/39/40, v44, Q12V."],
+  ["T422 = T389 + (422-6)*0x10","WITHDRAWN","Stub/GOT delta is not NR-linear.","Identify 422/423/430 by symbol/address/RVA."],
+  ["GO+0x88 = 209 / rax","WITHDRAWN","+0x88 is rbp; rax is +0x78.","Use Q198E table."],
+  ["T374 identity resolved","NOT PROVEN","v15 RED is uninformative; raw vs wrapper open.","v140 symbol-name route or behavioral test."],
+  ["Backward rodata -> .dynstr scan across XOM .text","WITHDRAWN","XOM text unreadable; invalid anchor.","Use .dynamic / DT_SYMTAB / DT_STRTAB."],
+  ["DT_PLTGOT approximately gBase as primary","WITHDRAWN","Heuristic not reliable.","Use .dynamic anchor / GOT[0]."],
+  ["min(GOT) & ~0xFFF -> ELF","WITHDRAWN","Produced all-zero windows.","No."],
+  ["base = slot - r_offset","WITHDRAWN","Wrong anchor math.","No."],
+  ["mincore pre-frame oracle","WITHDRAWN","Unreliable / timing confounded.","Categorical artifacts."],
+  ["AIO on 14.10","DEAD","ENOSYS / gates / no I/O.","Prolapse AIO stage dead."],
+  ["Prolapse on 14.10","BLOCKED","Canvas UAF live; AIO stage dead; needs renderer sandbox escape.","Separate escape gate."],
+  ["14.23 “working jailbreak” brief","FABRICATED","Q199 7–0 audit; impossible execution order.","Discard."],
+  ["Timing-only oracle","INVALID","Crash/reload latch confounds.","Use categorical crash/side effect."],
+  ["kill(-1,SIGSTOP) as probe","HAZARD","Freezes console; power cycle required.","Do not use."],
+  ["0x1000300000 as VM/JIT pool","WRONG","Register-file base, UNTOUCHABLE.","Real VM near 0x100021c7f8."],
+  ["Loader thr_create(430) as renderer proof","WRONG","Loader-context only.","Need renderer artifact."],
+  ["GOT-index = syscall-number","WRONG","Import table not NR-sorted.","Resolve by symbol/behavior."],
+  ["Full RELRO / no link_map","UNPROVEN","GOT[0..2] readable qwords never dereferenced.","Chase pointers if needed."],
+  ["DT_DEBUG -> link_map in WebKit","STRUCTURALLY WRONG","DT_DEBUG normally main-executable only.","Use .dynsym/.dynstr."],
+  ["pg-0x2000 ELF header","DEAD","Fourth consecutive unreadable page; callback died.","Stop ELF scan."],
+  ["Second rdr is fatal for all targets","RETIRED / SCOPE","Retired for readable data addresses; not disproven for arbitrary/nested-timer/XOM reads.","Scope the claim."],
+  ["h0 -> GO","IMPOSSIBLE","h0 is forward-only from sa; GO is below sa; negative index.","Use rdr/varr redirects."],
+  ["Prewrite constants for GO","WRONG","GO varies across boots (0x10004f8d68 / 0x10004fe868).","Re-read live."],
+  ["Frame write = frame execution","WRONG","VF:rp is readback; no T4:ALIVE or syscall return.","Need categorical execution artifact."],
+  ["Relapse stage-1 scope leak","DEAD","54/54 deterministic failure at first pure-JS step; engine behavior changed.","Need new WebKit bug."],
+  ["load() route","DEAD","Confirmed dead in T9O–T9R.","Property getters/setters."],
+  ["Native stack hunt via VM","DEAD","768 bytes + 3 pointer chains, no stack pointer.","Different pivot."],
+  ["GOT write-to-rdi sweep","NEGATIVE","387–414 safe but none wrote ExecState+0x00/+0x08.","Deeper offsets or new primitive."],
+  ["m_scope hijack","DEAD","rdi is CallFrame, not m_scope.","Correct calling convention."],
+  ["ret-ROP in WebProcess","DEAD","Shadow stack.","Loader ret-chain is separate."],
+  ["Public kernel CVEs","BLOCKED/STUBBED","14.10 assessment found no reachable kernel R/W primitive.","New research."],
+  ["ELF backward scan from text","DEAD","3+ pages unreadable: pg-0x1000, pg, pg+0x1000, pg-0x2000.","Stop."],
+  ["gBase = JSC heap dispatch table","DEAD","Q150: not ELF .got.plt; backward header scan dead.","Q200N anchor."],
+  ["Group 1 .dynamic at VT+0x103800","DEAD","PLTRELSZ returned a pointer (0x8347DD7D7), not a size. .data.rel.ro content.","v143 disproved."],
+  ["Group 2 .dynamic at VT+0x103800","DEAD","Sequential tags 1-12 = .data.rel.ro (v141).","Not real .dynamic."],
+  ["WebKit_base ELF header read","DEAD","OOM after T — XOM. Same as libkernel.","ELF .dynamic dead for both libraries."],
+  ["DT_NULL backward scan","DEAD","v145-v150: false positives from padding, PS5 pointers, C++ data.","DT_NULL scanning flawed for this binary."],
+  ["DT_PLTGOT absolute+RVA search","DEAD","v151-v152: neither gBase nor RVA found in 4 MB.","Standard .dynamic absent."],
+  [".dynamic search (16 boots)","DEAD","v137-v152: every standard ELF .dynamic parsing strategy exhausted.","PS5 uses SCE OELF. Pivot to string search."],
+  [".dynamic at gBase-0x2300","WITHDRAWN","Confirmed false positive. Both groups at VT+0x103800 are .data.rel.ro.","v141-v143 disproved."]
+];
+
+document.getElementById("dead").innerHTML = `
+  <div class="section-head">
+    <div><span class="eyebrow">06 / DEAD ENDS</span><h2>Everything that must not be retried</h2></div>
+    <p>Dead, withdrawn, blocked, and scope-retired are different labels. The reason matters as much as the status.</p>
+  </div>
+  <div class="chips" id="deadChips">
+    <button class="chip on" data-dfilter="all">ALL 35</button>
+    <button class="chip" data-dfilter="DEAD">DEAD</button>
+    <button class="chip" data-dfilter="WITHDRAWN">WITHDRAWN</button>
+    <button class="chip" data-dfilter="WRONG">WRONG</button>
+    <button class="chip" data-dfilter="UNPROVEN">UNPROVEN</button>
+    <button class="chip" data-dfilter="BLOCKED">BLOCKED</button>
+  </div>
+  <div class="table-wrap searchable" id="deadMount"></div>
+  <div class="grid g2" style="margin-top:12px">
+    <article class="card searchable"><div class="mini">RETIRED, NOT DISPROVEN</div><h3>“Second rdr is fatal”</h3><p>Retired for readable data addresses. v129–v133 ran synchronous dual-rdr and survived. It is <b>not</b> disproven for arbitrary targets, nested-timer reads, or XOM pages. v134/v135/v136 died on XOM/adjacent reads; v124/v127/v128 died at E4->OOM with no nested completion.</p></article>
+    <article class="card searchable"><div class="mini">RETRACTED CLAIM</div><h3>Full RELRO / no link_map</h3><p>v136 returned three readable qwords from GOT[0..2]. They were never dereferenced as <code>l_addr/l_name/l_ld/l_next</code>. GOT[0] is normally <code>_DYNAMIC</code>, not a code pointer. The “Full RELRO / no link_map” conclusion is an inference, not a measurement.</p></article>
+  </div>
+`;
+
+const openQs = [
+  ["Q1","Is T374 raw setcontext or a wrapper on 14.10?","v140 symbol name or a behavioral frame test","UNRESOLVED"],
+  ["Q2","Which mcontext layout does T374 consume? Q8F uses +0xB0; Q198E uses +0xE0.","Compare frame acceptance across both contracts","UNRESOLVED"],
+  ["Q3","Does the 156c installer gate mapping transfer from loader context to renderer/JSC?","Canary preflight + Oracle A/B","UNPROVEN"],
+  ["Q4","Can GOT[0] -> &_DYNAMIC be validated on console despite XOM?","DEAD — 16 boots exhausted. .dynamic is .data.rel.ro, not real .dynamic. PS5 uses SCE OELF.","DEAD"],
+  ["Q5","Is there any reachable kernel read beyond timezone 638?","K2 pointer/length probes","OPEN"],
+  ["Q6","Is any 14.10 JIT pool executable, or is VM+0x20 NULL?","JIT/VM measurement","UNVERIFIED"],
+  ["Q7","Can the renderer reach any syscall with a kernel-address side effect?","K2.3 kernel-VA argument probes","OPEN"],
+  ["Q8","Is there a private/public 14.10 kernel bug not modeled in the corpus?","K3A image + static audit","OPEN"],
+  ["Q9","Does BigInt work on the current 14.10 browser without hanging?","Re-verify before exploit use","UNRESOLVED"],
+  ["Q10","Is the Lua loader sandbox boundary different from the WebKit renderer boundary?","Loader vs renderer capability matrix","UNPROVEN"],
+  ["Q11","Are GOT counts 422 / 437 / 2033 different scans or different tables?","Reconcile got_final vs named import classification","OPEN"],
+  ["Q12","Is close()'s syscall at +0x05, +0x08, or +0x0C?","Offline 14.10 libkernel disassembly; XOM blocks runtime","UNRESOLVED"],
+  ["Q13","Is ENDBR64 present?","Offline image; runtime prologue read is invalid","UNCONFIRMED"],
+  ["Q14","Is T389+0xB a pop rdi; ret gadget or the jb cerror displacement byte?","One-frame gadget test","SUSPECT"],
+  ["Q15","Can the sa+0x1FC0 forge path supersede the GO+0x40 156c frame?","Frame acceptance test at new placement","OPEN"],
+  ["Q16","Is the 14.10 hypervisor S3-resume bug patched, surviving, or unresolved?","Artifact, not status-report snippets","CONTESTED"],
+  ["Q17","What is the actual per-phase heap cost, and why does the probe OOM ~64% of triggered runs?","Per-phase heap measurement / 2 MB heap model","UNMEASURED"],
+  ["Q18","Does the renderer have a live GO discovery method?","VM+0xC0 back-pointer or NE/jR discovery","UNVALIDATED"],
+  ["Q19","Is 'sigret' present in .dynstr within 8 MB below VT?","v153 string search — awaiting beacons","ACTIVE"],
+  ["Q20","Does the PS5 WebKit binary have a standard .dynamic section at all?","16 boots say no; SCE OELF likely","PROBABLY NOT"],
+  ["Q21","Can .dynstr be located by string patterns even without .dynamic?","If sigret is found, .dynstr location is proven for that region","OPEN"]
+];
+
+document.getElementById("open").innerHTML = `
+  <div class="section-head">
+    <div><span class="eyebrow">07 / OPEN QUESTIONS</span><h2>The unresolved board</h2></div>
+    <p>None of these are answered. Treat all as open until an artifact lands.</p>
+  </div>
+  <div class="grid g2">${openQs.map(([n,q,next,status])=>`
+    <article class="card searchable"><div class="mini">${n} / ${status}</div><h3>${q}</h3><p><b>Next:</b> ${next}</p></article>`).join("")}</div>
+  <div class="section-head"><div><span class="eyebrow">SHORTEST PATH</span><h2>Next three boots, in order</h2></div><p>Only after explicit user go-ahead. One UAF per reboot. Manual reboot.</p></div>
+  <div class="grid g3">
+    <article class="card searchable"><div class="mini">BOOT 1 / STRING SEARCH</div><h3>v153: find "sigret" in .dynstr</h3><p>8 MB scan below VT. If FO >= 0: sigreturn IS imported, .dynstr is located, and the GOT slot can be derived. If FO:-1: sigreturn is not imported under any "sigret*" name — pivot to behavioral tests or offline image.</p><div class="t-meta" style="margin-top:9px"><span class="tag cyan">NO FRAME FIRE</span></div></article>
+    <article class="card searchable"><div class="mini">BOOT 2 / ORACLE A</div><h3>Crash-attributed register install</h3><p>Only after a live-GO method and canary preflight. 156c frame at GO+0x40, rax=6, rdi=999, [RSP]=0xDEAD0001. Record RIP/RSP and every beacon. RED is ambiguous, not frame-failure proof.</p><div class="t-meta" style="margin-top:9px"><span class="tag red">MAY REBOOT</span></div></article>
+    <article class="card searchable"><div class="mini">BOOT 3 / ORACLE B</div><h3>Return-safe dispatch</h3><p>If Oracle A is GREEN, use a pre-mapped executable landing stub, then repeat with getpid(20) and close(6). Two distinct syscalls, two distinct artifacts. Still userland only.</p><div class="t-meta" style="margin-top:9px"><span class="tag green">ONLY CLEAN-DISPATCH CLAIM</span></div></article>
+  </div>
+`;
+
+/* PART4 */
+const esc = (s) => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+const tasks = [
+  {id:"guide-js", title:"Guide/browser unsigned JS execution", desc:"DNS/HTTPS hijack, accepted self-signed warning, arbitrary JS in the guide WebView. Artifacted entry.", status:"done", area:"ENTRY"},
+  {id:"lua-loader", title:"Lua loader userland code execution", desc:"Artemis embedded Lua plus TCP 9026 worker. Separate process from WebProcess. Artifacted.", status:"done", area:"ENTRY"},
+  {id:"fontface-uaf", title:"FontFace UAF renderer R/W", desc:"Arbitrary userland read/write as implemented. Not kernel access.", status:"done", area:"PRIMITIVE"},
+  {id:"read-primitives", title:"readQ / forgeRead / rdr / w6", desc:"48-bit read, arbitrary-ish read helper, data read, 6-byte+2-zero write.", status:"done", area:"PRIMITIVE"},
+  {id:"got-dump", title:"GOT dump and module clustering", desc:"Q195d plus later scans. Counts are not interchangeable. Group labels are address gaps.", status:"done", area:"GOT"},
+  {id:"protection-sweep", title:"Full mprotect / W^X sweep", desc:"65,536 values; exactly the 32,768 without bit 0x4 accepted. RWX is dead.", status:"done", area:"MEMORY"},
+  {id:"xom-proof", title:"XOM proof on libkernel/WebProcess text", desc:"rdr(T389,16) died; adjacent pages unreadable. Runtime prologue reads are invalid.", status:"done", area:"MEMORY"},
+  {id:"t389-close", title:"T389 = close (NR 6) anchor", desc:"31 observations, all low 12 bits 0xC10. Exact close() prologue still unconfirmed.", status:"done", area:"GOT"},
+  {id:"q8f-behavior", title:"Q8F behavioral setcontext PoC", desc:"FIRE then controlled crash at the written return. Exact raw-vs-wrapper identity remains open.", status:"done", area:"DISPATCH"},
+  {id:"q129-srop", title:"Q129 SROP crash at 0xDEAD0000", desc:"CPU jumped to a controlled RIP. Frame control, not a clean return.", status:"done", area:"FRAME"},
+  {id:"q137-boundary", title:"Q137 JSC frame header boundary", desc:"0x00–0x37 overwritten; +0x38 and above survive.", status:"done", area:"FRAME"},
+  {id:"q151-doublesrop", title:"Q151 old-layout double-SROP full registers", desc:"rdi/rsi/rdx/rcx/rax/rip/rsp controlled. Old layout only.", status:"done", area:"FRAME"},
+  {id:"156c-loader", title:"156c positive control in loader", desc:"thr_create(430) produced live TID 0x18E3D. Loader context only, not renderer/JSC.", status:"done", area:"FRAME"},
+  {id:"frame-write-readback", title:"Frame write + readback at GO+0x40", desc:"v130–v132 FW/VF artifacts. VF:rp is a readback field, not execution.", status:"done", area:"FRAME"},
+  {id:"dynamic-found", title:".dynamic at gBase-0x2300: FALSE POSITIVE", desc:"v137 hit .data.rel.ro; v141-v143 disproved both groups. PLTRELSZ was a pointer. 16-boot search DEAD.", status:"dead", area:"DEAD"},
+  {id:"dynsym-strtab", title:"DT_SYMTAB / DT_STRTAB observed once (v138)", desc:"v138 returned ST/SS once but Group 1 d_vals were .data.rel.ro content (v143). Values are not from real .dynamic.", status:"dead", area:"DEAD"},
+  {id:"q202-plan", title:"A0–A6 plan ratified", desc:"7/7 RATIFY; 7/7 100_PROVEN: NO. Four rounds, 28 agent turns.", status:"done", area:"PANEL"},
+  {id:"kernel-plan", title:"Kernel R/W plan ratified", desc:"7/7 CONFIRM final. Primary, backup, and offline tracks separated. No likelihood promised.", status:"done", area:"KERNEL"},
+  {id:"dual-review", title:"DUAL-RDR blocker review verified", desc:"Initial 3 CONFIRM / 4 AMEND / 0 REJECT; final 7/7 CONFIRM. Scope corrections recorded.", status:"done", area:"PANEL"},
+  {id:"critique-review", title:"V129–V136 critique review", desc:"Two rounds: 0/5/2 then 0/4/3. Record is pre-v129 and materially outdated; stronger labels rejected.", status:"done", area:"PANEL"},
+  {id:"v140-symbol", title:"v140-v152 .dynamic symbol-name route", desc:"16 boots exhausted: Group 1 false (v143), WebKit_base XOM (v144), DT_NULL false positives (v145-v150), DT_PLTGOT not found (v151-v152). DEAD.", status:"dead", area:"DEAD"},
+  {id:"v153-sigret", title:"v153 string search for sigret in .dynstr", desc:"8 MB scan below VT for ASCII 'sigret'. If found, sigreturn IS imported. Awaiting beacons.", status:"active", area:"SYMBOLS"},
+  {id:"live-go", title:"Validate a live-GO discovery method", desc:"GO varies (0x10004f8d68 / 0x10004fe868). JS cannot read RDI. VM+0xC0 back-pointer is unverified.", status:"active", area:"FRAME"},
+  {id:"parse-dynstr", title:"Locate sigreturn via .dynstr string scan", desc:"v153 scans for 'sigret' in 8 MB. If found, map the surrounding .dynstr and resolve the full name + GOT slot. If not found, sigreturn is not imported under any sigret* name.", status:"next", area:"SYMBOLS"},
+  {id:"t374-contract", title:"Resolve T374 raw setcontext vs wrapper", desc:"Compare frame acceptance for +0xB0/+0xC8 and +0xE0/+0xF8 contracts. v15 is uninformative.", status:"next", area:"FRAME"},
+  {id:"canary-new", title:"Canary preflight for the new placement", desc:"Every written mcontext-like offset must be readable/writable before firing. h0 cannot reach GO.", status:"next", area:"FRAME"},
+  {id:"oracle-a", title:"Fire Oracle A: crash-attributed install", desc:"156c at GO+0x40, rax=6, rdi=999, [RSP]=0xDEAD0001. Record RIP/RSP. May reboot.", status:"next", area:"FRAME"},
+  {id:"oracle-b", title:"Build Oracle B return-safe landing stub", desc:"Pre-mapped executable landing records rax/rdx and parks. Only this can claim clean dispatch.", status:"next", area:"FRAME"},
+  {id:"k15-syscalls", title:"K1.5 controlled syscall family", desc:"Repeat with getpid(20) and close(6). Two distinct syscalls, two distinct artifacts.", status:"next", area:"KERNEL"},
+  {id:"k2-matrix", title:"K2 renderer syscall capability matrix", desc:"One syscall per attempt; no lethal sweep list; SIGSYS semantics recorded; loader results retested.", status:"next", area:"KERNEL"},
+  {id:"k3-hunt", title:"K3 candidate hunt", desc:"Find one reachable kernel defect. No candidate is currently ready.", status:"next", area:"KERNEL"},
+  {id:"offline-image", title:"Acquire a plaintext 14.10 kernel image", desc:"Highest-leverage non-console work. Needed for handler RVAs and a credible K4 validator.", status:"next", area:"KERNEL"},
+  {id:"so-sndbuf", title:"SO_SNDBUF resize TOCTOU", desc:"Backup Track C. Reachability and lock status unknown; untested.", status:"next", area:"KERNEL"},
+  {id:"heap-measure", title:"Measure per-phase heap and the 2 MB budget", desc:"OOM is a hypothesis. The probe OOMs in ~64% of triggered runs; no per-phase measurement exists.", status:"next", area:"PROBE"},
+  {id:"offline-close", title:"Offline-verify 14.10 close() and ENDBR64", desc:"If an image appears: confirm mov eax,6 and syscall at the observed offset. Do not read XOM at runtime.", status:"next", area:"KERNEL"},
+  {id:"got-counts", title:"Reconcile GOT counts and table identities", desc:"422 / 437 / 2033 / 262 are different scans. Determine whether they are different tables or different filters.", status:"next", area:"GOT"},
+  {id:"hv-artifact", title:"Settle 14.10 S3-resume HV status", desc:"Status report says patched; repo retraction says no source states fixed. Need an artifact.", status:"next", area:"KERNEL"},
+  {id:"bigint-check", title:"Re-verify BigInt on current 14.10", desc:"One probe says TRUE; older handoffs say it hangs. Avoid until re-verified.", status:"next", area:"PRIMITIVE"},
+  {id:"renderer-156c", title:"Transfer 156c from loader to renderer", desc:"The positive control is loader-context only. Renderer/JSC acceptance is unproven.", status:"blocked", area:"FRAME"},
+  {id:"plus08", title:"Confirm close() syscall offset +0x05 / +0x08 / +0x0C", desc:"Runtime prologue read is invalid because text is XOM. Needs offline image/dump.", status:"blocked", area:"GOT"},
+  {id:"kernel-rw", title:"Kernel read/write", desc:"No supervisor-range read or write has ever been produced. All three success conditions are unmet.", status:"blocked", area:"KERNEL"},
+  {id:"sandbox-escape", title:"Renderer sandbox escape", desc:"No cross-process capability change. Exact renderer boundary is not fully mapped.", status:"blocked", area:"KERNEL"},
+  {id:"hypervisor", title:"Hypervisor bypass", desc:"No proven or ready candidate. Full JB needs one or an equivalent kernel privilege path.", status:"blocked", area:"KERNEL"},
+  {id:"persistence", title:"Persistence and full JB proof", desc:"No kernel patch/ELF loader/homebrew capability across reboot. No full chain.", status:"blocked", area:"KERNEL"},
+  {id:"oom-root", title:"Explain and fix probe OOM", desc:"2 MB heap unmeasured; BigInt status unresolved; callback length, inline RX, nested timers, and extra beacons are confounded.", status:"blocked", area:"PROBE"},
+  {id:"old-go-frame", title:"Old 156c frame at a stable GO", desc:"GO is not cross-boot stable. Old frame writes must re-read GO live; the sa+0x1FC0 path may avoid it.", status:"blocked", area:"FRAME"},
+  {id:"mprotect-rwx", title:"mprotect -> RWX / shellcode", desc:"W^X hypervisor-enforced; bit 0x4 blocked; JSC heap RW/NX. Do not retry.", status:"dead", area:"DEAD"},
+  {id:"jit-code", title:"JIT pool executable write", desc:"VM+0x20 claim unverified/NULL. No executable user page demonstrated.", status:"dead", area:"DEAD"},
+  {id:"ret-rop", title:"ret-ROP in WebProcess", desc:"Shadow stack. Loader ret-chain is a separate platform capability, not renderer proof.", status:"dead", area:"DEAD"},
+  {id:"public-cve", title:"Public kernel CVEs as a route", desc:"Blocked/stubbed on 14.10; no reachable kernel R/W primitive found.", status:"dead", area:"DEAD"},
+  {id:"aio-route", title:"AIO / Prolapse kernel stage", desc:"aio_submit/aio_create ENOSYS; submit path gated; no I/O. Canvas UAF remains blocked, not dead.", status:"dead", area:"DEAD"},
+  {id:"relapse", title:"Relapse stage-1 scope leak", desc:"54/54 deterministic failure; engine behavior changed. Not offset-fixable.", status:"dead", area:"DEAD"},
+  {id:"dt-debug", title:"DT_DEBUG -> link_map in WebKit", desc:"Shared libraries normally have no meaningful DT_DEBUG. v138 DB=-1; structurally wrong.", status:"dead", area:"DEAD"},
+  {id:"elf-backward", title:"Backward ELF scan from text", desc:"pg-0x1000, pg, pg+0x1000, pg-0x2000 all unreadable. Stop.", status:"dead", area:"DEAD"},
+  {id:"timing-oracle", title:"Timing-only sleep/allow oracle", desc:"Crash/reload latch confounds. 2.49 s vs 17.5 s is RED for sleep, not frame-failure proof.", status:"dead", area:"DEAD"},
+  {id:"got-index-nr", title:"GOT-index = syscall-number arithmetic", desc:"Import table not NR-sorted. T422 formula withdrawn.", status:"dead", area:"DEAD"},
+  {id:"t422-formula", title:"T422 = T389 + (422-6)*0x10", desc:"Stub/GOT delta is not NR-linear. Identify by symbol/address/RVA 0xa0ac60.", status:"dead", area:"DEAD"},
+  {id:"h0-go", title:"h0 -> GO sentinel write", desc:"h0 is forward-only from sa; GO is below sa; negative property index, not a write.", status:"dead", area:"DEAD"},
+  {id:"prewrite-go", title:"Prewrite constants for GO", desc:"GO varies. Option F prewrite constants cannot assume a fixed GO.", status:"dead", area:"DEAD"},
+  {id:"second-rdr-broad", title:"“Second rdr is fatal” as a universal claim", desc:"Retired for readable data addresses only; not disproven for arbitrary/nested-timer/XOM reads.", status:"dead", area:"DEAD"},
+  {id:"brief-1423", title:"14.23 “working jailbreak” brief", desc:"Q199 7–0: fabricated, impossible execution order, future tense inside a finished log.", status:"dead", area:"DEAD"},
+  {id:"runtime-prologue", title:"Runtime prologue read as validation", desc:"XOM text; rdr(T389,16) dies. Offline image only.", status:"dead", area:"DEAD"},
+  {id:"pg2000", title:"pg-0x2000 ELF-header check", desc:"False positive 0x80d20cf26; callback died. Fourth unreadable page.", status:"dead", area:"DEAD"},
+  {id:"group1-false", title:"Group 1 .dynamic at VT+0x103800", desc:"PLTRELSZ=pointer (0x8347DD7D7), not a size. .data.rel.ro content (v143).", status:"dead", area:"DEAD"},
+  {id:"group2-false", title:"Group 2 .dynamic at VT+0x103800", desc:"Sequential tags 1-12 = .data.rel.ro (v141). Not real .dynamic.", status:"dead", area:"DEAD"},
+  {id:"webkit-xom", title:"WebKit_base ELF header read", desc:"OOM after T — WebKit_base is XOM (v144). ELF .dynamic dead for both libraries.", status:"dead", area:"DEAD"},
+  {id:"dt-null", title:"DT_NULL backward scan", desc:"v145–v150 all false positives: padding zeros, PS5 pointers, C++ data. Fundamentally flawed.", status:"dead", area:"DEAD"},
+  {id:"dt-pltgot", title:"DT_PLTGOT absolute+RVA search in 4 MB", desc:"v151–v152: DI:-1. Neither absolute gBase nor RVA 0x3353B28 found. Standard .dynamic is absent.", status:"dead", area:"DEAD"},
+  {id:"dynamic-16boot", title:".dynamic search (16 boots v137–v152)", desc:"Every standard ELF parsing strategy exhausted. PS5 uses SCE OELF, not standard ELF.", status:"dead", area:"DEAD"}
+];
+
+const taskState = (()=>{ try{return JSON.parse(localStorage.getItem("ps5-dossier-tasks")||"{}")}catch(e){return {}} })();
+let taskFilter = "all";
+const statusLabels = {done:"DONE",active:"ACTIVE",next:"NEXT",blocked:"BLOCKED",dead:"DEAD"};
+
+function taskChecked(t){ return Object.prototype.hasOwnProperty.call(taskState,t.id) ? !!taskState[t.id] : t.status==="done"; }
+function saveTaskState(){ try{localStorage.setItem("ps5-dossier-tasks",JSON.stringify(taskState))}catch(e){} }
+function updateProgress(){
+  const tracked = tasks.filter(t=>t.status!=="dead");
+  const done = tracked.filter(taskChecked).length;
+  const open = tracked.filter(t=>!taskChecked(t) && t.status!=="blocked").length;
+  const blocked = tracked.filter(t=>!taskChecked(t) && t.status==="blocked").length;
+  const pct = Math.round(done / Math.max(1,tracked.length) * 100);
+  document.getElementById("railPct").textContent = pct+"%";
+  document.getElementById("railBar").style.width = pct+"%";
+  document.getElementById("railDone").textContent = done;
+  document.getElementById("railOpen").textContent = open;
+  document.getElementById("railBlocked").textContent = blocked;
+  const tp = document.getElementById("taskPct");
+  if(tp) tp.textContent = pct+"%";
+  const tb = document.getElementById("taskBar");
+  if(tb) tb.style.width = pct+"%";
+  const tc = document.getElementById("taskCount");
+  if(tc) tc.textContent = done+" / "+tracked.length+" tracked complete";
+}
+function renderTasks(){
+  const mount = document.getElementById("taskMount");
+  if(!mount) return;
+  const list = tasks.filter(t=>taskFilter==="all"||t.status===taskFilter);
+  mount.innerHTML = list.map(t=>{
+    const checked = taskChecked(t);
+    return `<article class="task ${t.status} ${checked?"done":""}" data-task="${t.id}">
+      <input type="checkbox" ${checked?"checked":""} aria-label="Mark ${t.title} complete">
+      <div>
+        <div class="t-title">${t.title}</div>
+        <div class="t-desc">${t.desc}</div>
+        <div class="t-meta"><span class="status-pill ${t.status==="done"?"s-done":t.status==="active"?"s-info":t.status==="next"?"s-partial":t.status==="blocked"?"s-no":"s-dead"}">${statusLabels[t.status]}</span><span class="tag">${t.area}</span></div>
+      </div>
+    </article>`;
+  }).join("");
+  mount.querySelectorAll("[data-task] input").forEach(cb=>{
+    cb.addEventListener("change",()=>{
+      const id = cb.closest("[data-task]").dataset.task;
+      taskState[id] = cb.checked; saveTaskState();
+      cb.closest(".task").classList.toggle("done",cb.checked);
+      updateProgress();
+    });
+  });
+}
+function setTaskFilter(f){
+  taskFilter=f;
+  document.querySelectorAll("[data-taskfilter]").forEach(b=>b.classList.toggle("on",b.dataset.taskfilter===f));
+  renderTasks();
+}
+document.getElementById("tasks").innerHTML = `
+  <div class="section-head">
+    <div><span class="eyebrow">08 / TASK BOARD</span><h2>Every gate, one checklist</h2></div>
+    <p>Checkboxes persist in this browser. Dead tasks are excluded from the completion percentage.</p>
+  </div>
+  <div class="taskbar">
+    <div class="task-progress"><strong id="taskPct">0%</strong><div class="bar"><i id="taskBar" style="width:0%"></i></div><small id="taskCount">0 / 0</small></div>
+    <div class="grow"></div>
+    <button class="chip on" data-taskfilter="all">ALL</button>
+    <button class="chip" data-taskfilter="active">ACTIVE</button>
+    <button class="chip" data-taskfilter="next">NEXT</button>
+    <button class="chip" data-taskfilter="blocked">BLOCKED</button>
+    <button class="chip" data-taskfilter="done">DONE</button>
+    <button class="chip" data-taskfilter="dead">DEAD</button>
+  </div>
+  <div class="task-list" id="taskMount"></div>
+  <div class="legend"><span><i style="background:var(--lime)"></i>DONE = artifacted</span><span><i style="background:var(--cyan)"></i>ACTIVE = current work</span><span><i style="background:var(--amber)"></i>NEXT = queued</span><span><i style="background:var(--red)"></i>BLOCKED = needs prerequisite</span><span><i style="background:#7b2525"></i>DEAD = do not retry</span></div>
+  <div class="note amber searchable" style="margin-top:16px"><b>Manual only:</b> every console task waits for explicit user go-ahead. One UAF per reboot. “Checkbox complete” is a project tracker, not evidence. Evidence lives in the value index and archive.</div>
+`;
+document.querySelectorAll("[data-taskfilter]").forEach(b=>b.addEventListener("click",()=>setTaskFilter(b.dataset.taskfilter)));
+renderTasks();
+updateProgress();
+
+const values = [
+  ["FIXED","es","0x10003069F0","Cross-boot stable observation"],
+  ["FIXED","jR","0x10001c8230","JSC CodeBlock target"],
+  ["FIXED","RFSP","0x1000306ad8","R-segment frame stack anchor"],
+  ["FIXED","RFSP+0x600","0x10003070d8","Mapped writable; v15 read 0x0"],
+  ["FIXED","RFSP+0x700","0x10003071d8","Mapped writable; timespec area"],
+  ["FIXED","R40","0x1000306a40","R-segment anchor"],
+  ["FIXED","R40X","0x1000308e60","R-segment anchor"],
+  ["FIXED","E1","0x1000300118","Fixed observation"],
+  ["FIXED","E6","0x100018c480","Fixed observation"],
+  ["FIXED","GO (observation A)","0x10004f8d68","Q198E / old frame"],
+  ["FIXED","GO (observation B)","0x10004fe868","v15 / Q8E; proves GO is not stable"],
+  ["FIXED","gBase","vt + 0x106000","Per-boot derived libkernel base"],
+  ["FIXED","RegFile","0x1000300000","UNTOUCHABLE; not VM"],
+  ["FIXED","VM","~0x100021c7f8","Real VM recorded"],
+  ["FIXED","p58","0x10001cb0d0","Reclaim pointer on some boots"],
+  ["FIXED","NE position A","0x10007344a0","Three-position ASLR"],
+  ["FIXED","NE position B","0x10007384a0","Three-position ASLR"],
+  ["FIXED","NE position C","0x100073c4a0","Three-position ASLR"],
+  ["FIXED","JF example","0x100073c360","JSC Function object"],
+  ["FIXED","JF example","0x1000738360","Q8D shift"],
+  ["FIXED","JF example","0x1000740360","Q8E shift"],
+  ["FIXED","CallerFrame example","0x82da011c9","Low 14 bits 0x1C9"],
+  ["FIXED","sa+0x1FC0","new forge path","Places this at sa+0x1FC0; avoids GO placement"],
+  ["FIXED","jR+0x4000","FORBIDDEN","Never write frames here"],
+  ["FRAME","mcontext base","GO + 0x40","156c layout"],
+  ["FRAME","magic","0x480","Gate 1, exact"],
+  ["FRAME","flags","0","Gate 2, must be at most 7"],
+  ["FRAME","type","0x10000","Gate 3; 0x10002 also allowed"],
+  ["FRAME","subtype","0","Only for type 0x10002"],
+  ["FRAME","RIP","T389 + 0x08","Plausible; +0x0C not proven"],
+  ["FRAME","RSP","RFSP + 0x600","May stay zero in sleep oracle"],
+  ["FRAME","SS","0x3B","RPL 3"],
+  ["FRAME","CS slot","0x43","Master calls +0xC0 dead/selector blob"],
+  ["FRAME","rflags","0x202","Masked by 0x254dd5"],
+  ["FRAME","rdi","RFSP+0x700","timespec pointer"],
+  ["FRAME","rsi","0","rem = NULL"],
+  ["FRAME","rdx","0","controlled"],
+  ["FRAME","rax","240","nanosleep in Q198E"],
+  ["FRAME","rbp","+0x88","Not rax"],
+  ["FRAME","Q8F mc_rip","GO + 0xB0","Different contract"],
+  ["FRAME","Q8F mc_rsp","GO + 0xC8","Different contract"],
+  ["FRAME","Q8F fake stack","sa + 0x200","h0[0x200]=0"],
+  ["FRAME","Q8F FIRE","observed","Then crash at controlled return"],
+  ["FRAME","GOB0","0x0","Q8E; null mc_rip explains t374 crash"],
+  ["FRAME","GO18","0x100021c7f8","Q8E mc_rdi / heap ptr"],
+  ["FRAME","GO20","0xd7","Q8E mc_rsi"],
+  ["FRAME","GOC8","0x841aad1c9","Q8E mc_rsp / code region"],
+  ["FRAME","PRE256","1","256-byte GO clone survived"],
+  ["FRAME","156a","EINVAL","CS+0x98 RIP+0x90 RSP+0xA8 SS+0xB0 magic+0x118"],
+  ["FRAME","156c positive control","TID 0x18E3D","Loader thread via thr_create(430)"],
+  ["GOT","T389","close / NR 6","Anchor"],
+  ["GOT","T374","T389 - 0x380","Context-restore behavior; raw vs wrapper open"],
+  ["GOT","T389 low 12","0xC10","31 observations"],
+  ["GOT","T389 page offset","0xC10","Page containing close"],
+  ["GOT","T374 page offset","0x890","Same page"],
+  ["GOT","GOT[388]","T389 - 0x190","Page offset 0xA80"],
+  ["GOT","GOT[386]","T389 - 0xE0","Page offset 0xB30"],
+  ["GOT","GOT[387]","T389 - 0x90","Page offset 0xB80"],
+  ["GOT","GOT[374]","T389 - 0x380","Page offset 0x890"],
+  ["GOT","libkernel entries","374, 386, 387, 388, 389","5 named libkernel GOT hits"],
+  ["GOT","GOT[0]","0x82f534e10","v136 readable qword"],
+  ["GOT","GOT[1]","0x82f544710","v136 readable qword"],
+  ["GOT","GOT[2]","0x82f52a640","v136 readable qword"],
+  ["GOT","GOT[415]","disputed","Q128 said sigreturn; Q198E says not libkernel"],
+  ["GOT","pop rdi; ret","T389 + 0xB","Suspected; may be jb displacement"],
+  ["GOT","syscall","T389 + 0x08","Plausible"],
+  ["GOT","jb cerror","T389 + 0x0A","FreeBSD RSYSCALL"],
+  ["GOT","ret","T389 + 0x0C","13-byte stub"],
+  ["GOT","count populated","~437","G0–G436"],
+  ["GOT","count got_final","422","Heuristic scan"],
+  ["GOT","count groups","9","Address gaps"],
+  ["GOT","count safe","262","Sweep-only"],
+  ["GOT","count named imports","~2033","Classification"],
+  ["V15","probe","v15","Full 156c frame"],
+  ["V15","FIRING","0x8063fec18","Beacon"],
+  ["V15","t374","0x8063fe890","Dispatch target"],
+  ["V15","FIRING -> BOOT","2.49 s","RED"],
+  ["V15","expected GREEN","~17.5 s","15 s sleep"],
+  ["V15","T4:ALIVE","absent","No register-install artifact"],
+  ["V15","GO+0x108 canary","0x1000739140","Live JSC heap pointer"],
+  ["V15","overwrite magic","0x480","Canary slot replaced"],
+  ["V15","RFSP+0x600 canary","0x0","Mapped writable"],
+  ["V15","RFSP+0x700 canary","0x0","Mapped writable"],
+  ["PROBE","trigger rate","~41%","Per boot"],
+  ["PROBE","reboot cost","~2 min","Manual"],
+  ["PROBE","v121 T389","0x82ef1ec10","1/1 clean single read"],
+  ["PROBE","v122 T389","0x83e9cac10","failed after T"],
+  ["PROBE","v123 T389","0x830966c10","failed after T"],
+  ["PROBE","v126 T389","0x83b07ac10","1/1 clean single read"],
+  ["PROBE","v129 T389","0x81ac4ac10","dual rdr survived"],
+  ["PROBE","v130 T389","0x828426c10","FW + VF"],
+  ["PROBE","v131 T389","0x8367c2c10","VF:rp=T+0x08"],
+  ["PROBE","v132 T389","0x812e8ec10","VF:rp=T+0x0C"],
+  ["PROBE","v132 PRE:sc","0x812e907b0","New forge path"],
+  ["PROBE","v133 T389","0x801b16c10","G0 + LK offsets"],
+  ["PROBE","v134 T389","0x82a7d2c10","BOOT 2.3 s later"],
+  ["PROBE","v135 T389","0x82b752c10","BOOT 2.3 s later"],
+  ["PROBE","v136 T389","0x80e9d2c10","GOT read; no UP"],
+  ["PROBE","v137 T389","0x83be2ec10","DY + DONE"],
+  ["PROBE","v138 T389","0x83c246c10","DB/ST/SS + DONE"],
+  ["PROBE","v138 extra T389","0x80a2c2c10","PG boot"],
+  ["PROBE","v138 extra T389","0x820772c10","PG boot"],
+  ["PROBE","v138 extra T389","0x82a7c6c10","PG boot"],
+  ["PROBE","v139 T389","0x80a2c2c10","Documented corpus value"],
+  ["PROBE","corpus T389","0x8063fec10","Added by DUAL-RDR review"],
+  ["PROBE","corpus T389","0x813d7ec10","Added by DUAL-RDR review"],
+  ["PROBE","corpus T389","0x81f046c10","Q8F v2"],
+  ["PROBE","v140 T389","0x81b2eec10","DT_JMPREL route"],
+  ["PROBE","v141 T389","0x837c1ec10","Diagnostic dump"],
+  ["PROBE","v142 T389","0x805012c10","G1 d_vals + SCE scan"],
+  ["PROBE","v143 T389","0x82384ec10","Full chain test → Group 1 FALSE"],
+  ["PROBE","v144 T389","0x813f9ec10","WebKit_base XOM"],
+  ["PROBE","v145 T389","0x8381dec10","DT_NULL scan"],
+  ["PROBE","v146 T389","0x815032c10","DT_NULL scan"],
+  ["PROBE","v147 T389","0x832a0ac10","DT_NULL scan"],
+  ["PROBE","v148 T389","0x80ed26c10","DT_NULL false positive"],
+  ["PROBE","v149 T389","0x80ba5ec10","Refined DT_NULL"],
+  ["PROBE","v150 T389","0x809716c10","Refined DT_NULL"],
+  ["PROBE","v151 T389","0x8067bec10","DT_PLTGOT 2 MB search"],
+  ["PROBE","v152 T389","0x83dc96c10","DT_PLTGOT 4 MB search → DEAD"],
+  ["DYNAMIC",".dynamic","gBase - 0x2300","v137 — CONFIRMED FALSE POSITIVE (v141-v143)"],
+  ["DYNAMIC",".dynamic VT-relative","VT + 0x103D00","Both groups are .data.rel.ro content"],
+  ["DYNAMIC","DY buffer offset","16768256 = 0xFFDD00","16 MB scan — hit .data.rel.ro, not .dynamic"],
+  ["DYNAMIC","DT_DEBUG (21)","0x-1","v138/v139"],
+  ["DYNAMIC","DT_SYMTAB (6)","0x816150b4d","v138 once — from FALSE Group 1"],
+  ["DYNAMIC","DT_STRTAB (5)","0x8161de57b","v138 once — from FALSE Group 1"],
+  ["DYNAMIC","DT_SYMTAB fixed","VT - 0x3004DE","v142 Group 1 — INVALIDATED"],
+  ["DYNAMIC","DT_STRTAB fixed","VT - 0x343511","v142 Group 1 — INVALIDATED"],
+  ["DYNAMIC","DT_RELA fixed","VT - 0x32A93D","v142 Group 1 — INVALIDATED"],
+  ["DYNAMIC","PLTRELSZ (v143)","0x8347DD7D7","POINTER, not a size — disproved Group 1"],
+  ["DYNAMIC",".dynamic search","DEAD (16 boots)","v137-v152; PS5 uses SCE OELF"],
+  ["DYNAMIC","v153 string search","sigret in 8 MB","Awaiting beacons"],
+  ["DYNAMIC","v139 PG","0x80d20cf26","False positive"],
+  ["DYNAMIC","v138 earlier PG","0x83daecf26","False positive"],
+  ["DYNAMIC","v138 earlier PG","0x83cf68f26","False positive"],
+  ["SYSCALL","getpid","20","renderer-proven"],
+  ["SYSCALL","read","3","FreeBSD"],
+  ["SYSCALL","write","4","FreeBSD"],
+  ["SYSCALL","close","6","renderer-proven"],
+  ["SYSCALL","_exit","1","FreeBSD"],
+  ["SYSCALL","mprotect","74","RWX blocked"],
+  ["SYSCALL","munmap","73","FreeBSD"],
+  ["SYSCALL","socket","97","MAC-blocked in renderer"],
+  ["SYSCALL","connect","98","FreeBSD"],
+  ["SYSCALL","poll","209","no-op historically"],
+  ["SYSCALL","nanosleep","240","blocked/no-op historically"],
+  ["SYSCALL","clock_nanosleep","244","fallback candidate"],
+  ["SYSCALL","mmap","477","loader-proven"],
+  ["SYSCALL","sigreturn","417","distinct from installer"],
+  ["SYSCALL","installer","422/423/430","RVA 0xa0ac60"],
+  ["SYSCALL","thr_new","455","loader thread"],
+  ["SYSCALL","timezone read","638","16 bytes; only kernel read"],
+  ["SYSCALL","is_in_sandbox","585","distinct mechanism"],
+  ["SYSCALL","GPU dispatch","532","subcommand 0x20"],
+  ["SYSCALL","fstat","189","loader-proven"],
+  ["SYSCALL","getrlimit","194","loader-proven"],
+  ["SYSCALL","pipe","42","loader-proven"],
+  ["SYSCALL","query_memory_protection","547","kernel VA returns -1"],
+  ["SYSCALL","kill","37","SIGSTOP = 17"],
+  ["SYSCALL","SIGSTOP","17","Hazard"],
+  ["SYSCALL","aio_submit","661","ENOSYS"],
+  ["SYSCALL","aio_create","668","ENOSYS"],
+  ["SYSCALL","AIO gate","662","ENOSYS/gate"],
+  ["SYSCALL","AIO EINVAL","663","mode 0 and count>1"],
+  ["MEMORY","protection sweep","65,536 values","Full sweep"],
+  ["MEMORY","accepted protections","32,768 values","Exactly bit 0x4 clear"],
+  ["MEMORY","mprotect 0/1/3","returns 0","Downgrade allowed"],
+  ["MEMORY","mprotect 5/7","returns -1","Entry stays prot=0x33"],
+  ["MEMORY","GPU mprotect 4/5/7","returns -1","All refused"],
+  ["MEMORY","MAP_FIXED then 4/5/6","returns -1","All refused"],
+  ["MEMORY","JSC heap","RW / NX","No JIT executable page"],
+  ["MEMORY","Q129 controlled RIP","0xDEAD0000","SROP proof"],
+  ["MEMORY","Q137 clobbered slots","7 slots / 0x00–0x37","Header boundary"],
+  ["MEMORY","Q137 survivor","+0x38 and above","Frame boundary"],
+  ["MEMORY","XOM pages","pg-0x1000 / pg / pg+0x1000 / pg-0x2000","All unreadable"],
+  ["KERNEL","supervisor R/W","none","Not proven"],
+  ["KERNEL","KASLR techniques","17+ dead","No current leak"],
+  ["KERNEL","timezone read","16 bytes","638 only"],
+  ["KERNEL","installer RVA","0xa0ac60","430/422/423 converge"],
+  ["KERNEL","installer call sites","0x437dd1 / 0xc379d2 / 0xc37b4c","Static disassembly"],
+  ["KERNEL","13.60 image size","0xE6E5C0 bytes","Partial proxy"],
+  ["KERNEL","13.60 data gap","0xCC0000–0x1000000","No rodata/strings"],
+  ["KERNEL","sysent table","679 entries","13.60 proxy"],
+  ["KERNEL","handler bins","145 / 532–676","Transfer test"],
+  ["KERNEL","K2 pointer handlers","532–676","Every pointer-touching handler EFAULT for supervisor ptr"],
+  ["KERNEL","Relapse patch","14.00","aio_multi_wait UaF"],
+  ["KERNEL","public max jailbreak","13.60","Relapse"],
+  ["KERNEL","Prolapse","blocked","Canvas UAF live; AIO stage dead"],
+  ["KERNEL","CVE-2026-43720","Canvas getContext UAF","Live, blocked at info leak"],
+  ["KERNEL","Byepervisor-Reborn","14.00 with modifications","Untested, not fixed proof"],
+  ["KERNEL","S3-resume HV","contested","No artifact"],
+  ["MEMORY","Kernel R/W success","8 B read x2; 8 B write/readback/restore x2","All three conditions"],
+  ["OPS","PS5 IP","10.99.99.73","FW 14.10"],
+  ["OPS","PC beacon","10.99.99.78:443","Manual restart"],
+  ["OPS","beacon batch","8 entries","sendBeacon"],
+  ["OPS","UAF policy","one per reboot","Multi-step chaining unproven"],
+  ["OPS","reboot policy","manual only","No ps5upload reboot"],
+  ["OPS","forbidden write","jR+0x4000","Never"],
+  ["OPS","forbidden signal","kill(-1,SIGSTOP)","May freeze console"],
+  ["OPS","arithmetic","number-only","Avoid BigInt until re-verified"],
+  ["OPS","planning prior full JB","~6% over 20 boots","Prior, not measurement"],
+  ["OPS","planning prior userland","~30% within 6 cycles","Prior, not measurement"],
+  ["OPS","doc corpus","33 markdown docs","This dossier indexes all"],
+  ["OPS","7-agent panels","Q193–Q202 + reviews","Research only"]
+];
+
+let valueFilter = "ALL";
+function renderValues(){
+  const cats = ["ALL","FIXED","FRAME","GOT","V15","PROBE","DYNAMIC","SYSCALL","MEMORY","KERNEL","OPS"];
+  const mount = document.getElementById("valuesMount");
+  if(!mount) return;
+  document.getElementById("valueChips").innerHTML = cats.map(c=>`<button class="chip ${valueFilter===c?"on":""}" data-vfilter="${c}">${c}</button>`).join("");
+  document.querySelectorAll("[data-vfilter]").forEach(b=>b.addEventListener("click",()=>{valueFilter=b.dataset.vfilter;renderValues();}));
+  const rows = values.filter(v=>valueFilter==="ALL"||v[0]===valueFilter);
+  document.getElementById("valueCount").textContent = rows.length+" values shown / "+values.length+" indexed";
+  mount.innerHTML = `<table class="data"><thead><tr><th>Category</th><th>Name</th><th>Value</th><th>Note</th></tr></thead><tbody>${rows.map(v=>`<tr><td>${esc(v[0])}</td><td>${esc(v[1])}</td><td class="mono">${esc(v[2])}</td><td>${esc(v[3])}</td></tr>`).join("")}</tbody></table>`;
+}
+document.getElementById("values").innerHTML = `
+  <div class="section-head">
+    <div><span class="eyebrow">09 / VALUE INDEX</span><h2>Every number in the project</h2></div>
+    <p>Fixed addresses, frame fields, probe values, syscall numbers, kernel gates, counts, and ops limits. Use the filter to narrow.</p>
+  </div>
+  <div class="value-filters" id="valueChips"></div>
+  <div class="value-count" id="valueCount"></div>
+  <div class="table-wrap searchable" id="valuesMount"></div>
+  <div class="note red searchable" style="margin-top:12px"><b>Do not treat fixed addresses as permanently fixed.</b> Module bases are ASLR'd per boot. GO has two observed values. Any old 156c frame write must re-read GO live. gBase is derived as vt + 0x106000.</div>
+`;
+renderValues();
+
+/* PART5 */
+const docs = [
+  ["MASTER_ALL_FINDINGS_STAGES_NEXT.md","Consolidated authority: truth gate, stages, dead ends, §17–§20 reviews","AUTHORITY"],
+  ["LOGBOOK.md","Chronological raw record from T7 through v140","RAW LOG"],
+  ["V129_V136_CRITIQUE_REVIEW.md","Two-round 7-agent review of the critique; corrected claim table","REVIEW"],
+  ["DUAL_RDR_OOM_BLOCKER.md","Original blocker claim: callback length, second rdr, OOM","CLAIM"],
+  ["DUAL_RDR_OOM_BLOCKER_REVIEW.md","Corrected review; GO variability, h0 geometry, +0x08 caveat","REVIEW"],
+  ["DUAL_RDR_OOM_BLOCKER_REVIEW_VERIFICATION.md","Verification: 3/4/0 initial, 7/7 final","RECORD"],
+  ["KERNEL_RW_PLAN_14_10.md","Gated K0–K4 kernel R/W search plan","PLAN"],
+  ["KERNEL_RW_PLAN_VERIFICATION.md","Three-round 7/7 CONFIRM record","RECORD"],
+  ["XOM_BLOCKER_AND_SETCONTEXT_PATH.md","v137–v140 .dynamic/symbol route; correction note; not ratified as written","WORKING"],
+  ["Q198E_CONSENSUS.md","156c frame, installer gates, 17.5 s oracle, caveats","AUTHORITY"],
+  ["Q200N_RECONCILED_SPEC.md","Resolved 156c frame and merged boot sequence","AUTHORITY"],
+  ["Q200N_DYNAMIC_FIX.md","GOT[0] -> &_DYNAMIC parse; T2 miss is not a fire gate","AUTHORITY"],
+  ["Q200N_HANDOFF.md","Merged .dynamic + 156c boot handoff","HANDOFF"],
+  ["Q200N_DYNAMIC_STUCK.md","Four zero-tag/parse failures and decision needed","HANDOFF"],
+  ["Q200N_V15_RED_DECISION.md","v15 2.49 s RED, canaries, hypotheses A–G","RESULT"],
+  ["Q202_BRIEFING2_CONSENSUS.md","A0–A6 ratified; 100_PROVEN: NO; known dead ends","AUTHORITY"],
+  ["Q199_BRIEF_AUDIT_AND_PLAN.md","14.23 brief audit, 7–0 fabricated, single plan","REVIEW"],
+  ["Q195_BLACKBOX_DELIBERATION.md","Black-box channel deliberation and public-source intel","PANEL"],
+  ["Q195d_GOT_DUMP.md","GOT[0..44] and module mapping","DATA"],
+  ["Q197B_DELIBERATION.md","Post-handoff deliberation; loader vs renderer","PANEL"],
+  ["Q193_CONSENSUS_PLAN.md","Omnibus triage and categorical-oracle rules","PANEL"],
+  ["GOT_CLASSIFICATION_REPORT.md","Five outcome buckets, decision tree, differential tests","GOT"],
+  ["ANGLE_CE_NETWORK_SIDECHANNEL.md","Socket/connect/write side channel; socket 97 later blocked","ANGLE"],
+  ["ANGLE_F_G_TRIAGE.md","Errno/TLS vs network-stack hijack; cerror survives","ANGLE"],
+  ["COLLAB_NOTES_14_00_REVIEW.md","7-agent audit of 14.00 collaboration notes","REVIEW"],
+  ["OOM_BRIEFING_REVIEW.md","7-agent OOM briefing review; 36% v61 clean rate","REVIEW"],
+  ["oom_briefing.md","Original OOM crisis briefing","CLAIM"],
+  ["HANDOFF_Q197.md","Session handoff: fixed addresses and GOT state","HANDOFF"],
+  ["HANDOFF_Q198.md","Session handoff: frame/layout question","HANDOFF"],
+  ["HANDOFF_Q198d.md","Q198d results: invalid frame, no delay","HANDOFF"],
+  ["Q200N_CONSENSUS.md","Merged .dynamic/156c boot consensus and plan","AUTHORITY"],
+  ["PS5_14_10_COMPLETE_DOSSIER.html","This single-file browsable dossier","THIS FILE"],
+  ["sc_listener.py","Small local listener helper in the project folder","TOOL"],
+  ["MCONTEXT_INSTALL_14_10.md","Measured 156c mcontext installer layout and gates","AUTHORITY"]
+];
+
+const panels = [
+  ["Q193","Capability triage / crash-register evidence","7-agent","No single final label recorded","Research"],
+  ["Q195","Black-box channel deliberation","6 reports, round 3","Converged on one real contradiction; five-way agreement","Research"],
+  ["Q197B","Post-handoff deliberation","7-agent, round 4","Loader vs renderer made explicit","Research"],
+  ["Q198E","156c frame / 17.5 s oracle","7-agent, 4 rounds","7/7 YES","Ratified"],
+  ["Q199","14.23 brief audit","7-agent","7–0 fabricated","Rejected"],
+  ["Q200N","R-segment probe / merged boot","7-agent","7/7 YES on replacement plan","Ratified"],
+  ["Q202","Briefing2 plan A0–A6","7-agent, 4 rounds, 28 turns","7/7 RATIFY; 7/7 100_PROVEN: NO","Ratified"],
+  ["KERNEL","Kernel R/W search plan","7-agent, 3 rounds","Final 7/7 CONFIRM","Ratified"],
+  ["DUAL","DUAL-RDR OOM blocker","7-agent, 2 passes","3/4/0 initial -> 7/7 CONFIRM final","Verified"],
+  ["V129","V129–V136 critique","7-agent, 2 rounds","0/5/2 -> 0/4/3; record stale; strong labels rejected","Review"]
+];
+
+document.getElementById("archive").innerHTML = `
+  <div class="section-head">
+    <div><span class="eyebrow">10 / ARCHIVE</span><h2>Documents, panels, and operating rules</h2></div>
+    <p>The complete local corpus. Every file is represented in the dossier, even when its claim was later amended.</p>
+  </div>
+  <div class="grid g3">
+    <div class="stat searchable"><strong>34</strong><span>CORPUS FILES INDEXED</span></div>
+    <div class="stat searchable"><strong>11</strong><span>7-AGENT PANEL ROUNDS</span></div>
+    <div class="stat searchable"><strong>0</strong><span>CONSOLE TESTS IN THIS BUILD</span></div>
+  </div>
+  <div class="section-head"><div><span class="eyebrow">PANELS</span><h2>Votes and outcomes</h2></div><p>Confirmations are document checks only. They never prove kernel R/W or a jailbreak.</p></div>
+  <div class="table-wrap searchable"><table class="data"><thead><tr><th>Panel</th><th>Question</th><th>Shape</th><th>Result</th><th>Status</th></tr></thead><tbody>
+    ${panels.map(p=>`<tr><td>${p[0]}</td><td>${p[1]}</td><td>${p[2]}</td><td>${p[3]}</td><td><span class="status-pill ${p[4]==="Rejected"?"s-no":"s-done"}">${p[4].toUpperCase()}</span></td></tr>`).join("")}
+  </tbody></table></div>
+
+  <div class="section-head"><div><span class="eyebrow">CORPUS</span><h2>Document index</h2></div><p>Raw logs, handoffs, consensus plans, reviews, and this dossier.</p></div>
+  <div class="table-wrap searchable"><table class="data"><thead><tr><th>File</th><th>Role</th><th>Type</th></tr></thead><tbody>
+    ${docs.map(d=>`<tr><td class="mono">${esc(d[0])}</td><td>${esc(d[1])}</td><td><span class="status-pill s-info">${esc(d[2])}</span></td></tr>`).join("")}
+  </tbody></table></div>
+
+  <div class="section-head"><div><span class="eyebrow">OPS</span><h2>Operating rules and hazards</h2></div><p>One wrong write or signal can cost a power cycle. These rules are part of the record.</p></div>
+  <div class="grid g2">
+    <article class="card searchable"><div class="mini">OPERATIONS</div><h3>Safe test policy</h3><ul class="list amber"><li>PS5 14.10 at 10.99.99.73; PC beacon at 10.99.99.78:443.</li><li>Beacon server needs manual restart.</li><li>Batch at most 8 entries per sendBeacon.</li><li>One UAF per reboot; multi-step chaining is unproven.</li><li>User gives explicit go-ahead for every boot; manual reboot only.</li><li>Trigger ~41%; reboot ~2 min; each trigger is precious.</li><li>Build probes immediately after analysis, but console execution is gated.</li></ul></article>
+    <article class="card searchable"><div class="mini">HAZARDS</div><h3>Do not do these</h3><ul class="list red"><li>Never write frames to <code>jR+0x4000</code>.</li><li>Never use <code>kill(-1,SIGSTOP)</code>: it may freeze the console and require a power cycle.</li><li>Never write <code>GO+0x00</code>, <code>GO+0x08</code>, or <code>GO+0x010..0x03F</code>.</li><li>Never use timing-only success. Use categorical crash/side-effect markers.</li><li>Never assume GO is fixed. Re-read it live.</li><li>Never call <code>0x1000300000</code> the VM; it is RegFile and UNTOUCHABLE.</li><li>Never use GOT-index = syscall-number arithmetic.</li></ul></article>
+  </div>
+  <div class="note red searchable" style="margin-top:12px"><b>Final gate:</b> userland R/W + partial dispatch + a loader-context 156c control + a per-boot kernel base oracle. No register install, no kernel R/W, no sandbox escape, no hypervisor bypass, no persistence, no full 14.10 jailbreak. Any 100% claim is rejected.</div>
+`;
+
+/* dead table */
+let deadFilter = "all";
+function renderDead(){
+  const mount = document.getElementById("deadMount");
+  if(!mount) return;
+  const rows = deadEnds.filter(d=>deadFilter==="all"||d[1]===deadFilter);
+  mount.innerHTML = `<table class="data"><thead><tr><th>Claim / Route</th><th>Status</th><th>Why</th><th>Replacement / Note</th></tr></thead><tbody>${rows.map(d=>`<tr><td>${esc(d[0])}</td><td><span class="status-pill ${d[1]==="DEAD"?"s-dead":d[1]==="WITHDRAWN"?"s-no":d[1]==="BLOCKED"?"s-partial":"s-no"}">${esc(d[1])}</span></td><td>${esc(d[2])}</td><td>${esc(d[3])}</td></tr>`).join("")}</tbody></table>`;
+  const allBtn = document.querySelector('[data-dfilter="all"]');
+  if(allBtn) allBtn.textContent = "ALL " + deadEnds.length;
+  document.querySelectorAll("[data-dfilter]").forEach(b=>b.classList.toggle("on",b.dataset.dfilter===deadFilter));
+}
+document.querySelectorAll("[data-dfilter]").forEach(b=>b.addEventListener("click",()=>{deadFilter=b.dataset.dfilter;renderDead();}));
+renderDead();
+
+/* NAV / SEARCH / COUNTS */
+function showView(id, updateHash=true){
+  const target = document.getElementById(id);
+  if(!target) return;
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));
+  document.querySelectorAll(".nav-link").forEach(a=>a.classList.toggle("active",a.dataset.view===id));
+  const fi = document.getElementById("filterInput");
+  if(fi){ fi.value=""; applyFilter(""); }
+  if(updateHash && location.hash!=="#"+id){ try{ history.replaceState(null,"","#"+id); }catch(e){} }
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".nav-link").forEach(a=>{
+  a.addEventListener("click",e=>{ e.preventDefault(); showView(a.dataset.view); });
+});
+
+function applyFilter(q){
+  const query = q.trim().toLowerCase();
+  const active = document.querySelector(".view.active");
+  if(!active) return;
+  active.querySelectorAll(".searchable").forEach(el=>{
+    el.classList.toggle("hidden", !!query && !el.textContent.toLowerCase().includes(query));
+  });
+  active.querySelectorAll("#valuesMount tbody tr, #deadMount tbody tr, #taskMount .task, #timelineMount .t-item").forEach(el=>{
+    el.classList.toggle("hidden", !!query && !el.textContent.toLowerCase().includes(query));
+  });
+  const empty = active.querySelector(".search-empty");
+  if(empty){
+    const visible = [...active.querySelectorAll(".searchable")].some(el=>!el.classList.contains("hidden"));
+    empty.style.display = query && !visible ? "block" : "none";
+  }
+}
+document.getElementById("filterInput").addEventListener("input",e=>applyFilter(e.target.value));
+
+/* dynamic nav counts */
+const setNavCount = (view,text)=>{const el=document.querySelector('.nav-link[data-view="'+view+'"] span:last-child');if(el)el.textContent=text;};
+setNavCount("timeline",timeline.length);
+setNavCount("dead",deadEnds.length);
+setNavCount("open",openQs.length);
+setNavCount("tasks",tasks.length);
+setNavCount("values",values.length);
+setNavCount("archive",docs.length);
+const viewBlocks = (id) => document.querySelectorAll("#"+id+" .card, #"+id+" .stat, #"+id+" .table-wrap, #"+id+" .timeline").length;
+setNavCount("overview",viewBlocks("overview"));
+setNavCount("primitive",viewBlocks("primitive"));
+setNavCount("frame",viewBlocks("frame"));
+setNavCount("symbols",viewBlocks("symbols"));
+setNavCount("kernel",viewBlocks("kernel"));
+
+/* hash restore */
+if(location.hash){
+  const id=location.hash.slice(1);
+  if(document.getElementById(id)) showView(id,false);
+}
+updateProgress();
+
+/* mobile task list */
+const mq=window.matchMedia("(max-width:980px)");
+function mobileTasks(){const m=document.getElementById("taskMount");if(m)m.classList.toggle("single",mq.matches);}
+if(mq.addEventListener)mq.addEventListener("change",mobileTasks);mobileTasks();
+
+/* QUESTIONS + REPLIES — data lives in <script type="application/json"> blocks in the HTML.
+   Any AI agent can: grep for "DOSSIER_QUESTIONS" or "DOSSIER_REPLIES", read the JSON, edit it with the Edit tool.
+   The browser reads the same blocks on page load. */
+const qData = JSON.parse(document.getElementById("DOSSIER_QUESTIONS").textContent || "[]");
+const rData = JSON.parse(document.getElementById("DOSSIER_REPLIES").textContent || "[]");
+
+function renderQuestions(){
+  const mount = document.getElementById("questions");
+  if(!mount) return;
+  mount.innerHTML = `
+    <div class="section-head">
+      <div><span class="eyebrow">11 / QUESTIONS</span><h2>Subagent questions board</h2></div>
+      <p>Questions for other AI subagents. Data is embedded in the HTML — any agent can read/edit this file directly.</p>
+    </div>
+    <div class="note amber searchable" style="margin-bottom:16px"><b>For AI agents:</b> grep this file for <code>DOSSIER_QUESTIONS</code> to find the JSON array. Each entry: <code>{"id":"SQ1","text":"...","assign":"...","status":"pending|assigned|answered","date":"YYYY-MM-DD"}</code>. Edit the JSON block directly — the browser reads it on load.</div>
+    <div id="qMount"></div>
+  `;
+  const mount2 = document.getElementById("qMount");
+  if(qData.length === 0){
+    mount2.innerHTML = '<p style="color:var(--dim);font-size:13px">No questions yet. AI agents: edit the DOSSIER_QUESTIONS JSON block in this file to add entries.</p>';
+  } else {
+    mount2.innerHTML = '<div class="table-wrap searchable"><table class="data"><thead><tr><th>ID</th><th>Question</th><th>Assigned to</th><th>Status</th><th>Date</th></tr></thead><tbody>' +
+      qData.map(q => '<tr><td><strong>'+esc(q.id)+'</strong></td><td>'+esc(q.text)+'</td><td>'+esc(q.assign||'—')+'</td><td><span class="status-pill '+(q.status==='answered'?'s-done':q.status==='assigned'?'s-info':'s-partial')+'">'+esc(q.status||'pending').toUpperCase()+'</span></td><td class="mono" style="font-size:10px">'+esc(q.date||'')+'</td></tr>').join('') +
+      '</tbody></table></div>';
+  }
+  setNavCount("questions",qData.length);
+}
+
+function renderReplies(){
+  const mount = document.getElementById("replies");
+  if(!mount) return;
+  mount.innerHTML = `
+    <div class="section-head">
+      <div><span class="eyebrow">12 / REPLIES</span><h2>Answers from subagents</h2></div>
+      <p>Replies keyed to question IDs. Data is embedded in the HTML — any agent can read/edit this file directly.</p>
+    </div>
+    <div class="note amber searchable" style="margin-bottom:16px"><b>For AI agents:</b> grep this file for <code>DOSSIER_REPLIES</code> to find the JSON array. Each entry: <code>{"id":"SR1","qid":"SQ1","agent":"agent-name","text":"...","date":"YYYY-MM-DD"}</code>. Edit the JSON block directly.</div>
+    <div id="rMount"></div>
+  `;
+  const mount2 = document.getElementById("rMount");
+  if(rData.length === 0){
+    mount2.innerHTML = '<p style="color:var(--dim);font-size:13px">No replies yet. AI agents: edit the DOSSIER_REPLIES JSON block in this file to add entries.</p>';
+  } else {
+    mount2.innerHTML = '<div class="table-wrap searchable"><table class="data"><thead><tr><th>ID</th><th>For</th><th>From</th><th>Reply</th><th>Date</th></tr></thead><tbody>' +
+      rData.map(r => '<tr><td><strong>'+esc(r.id)+'</strong></td><td><strong>'+esc(r.qid||'?')+'</strong></td><td>'+esc(r.agent||'—')+'</td><td>'+esc(r.text)+'</td><td class="mono" style="font-size:10px">'+esc(r.date||'')+'</td></tr>').join('') +
+      '</tbody></table></div>';
+  }
+  setNavCount("replies",rData.length);
+}
+renderQuestions();
+renderReplies();
+
+
+</script>
+</body>
+</html>
