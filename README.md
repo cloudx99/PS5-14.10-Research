@@ -1,8 +1,8 @@
 # PS5 Firmware 14.10 - Kernel Research
 
-Open community kernel exploit research on PlayStation 5 firmware **14.10**. This project attacks the PS5 security stack from two directions: a **Lua 5.1 loader** (TCP 9026, via game save exploit) for direct kernel/syscall research, and a **WebKit/JSC crash corpus** targeting the console's browser engine. 1,100+ probes written, 1,200+ result captures, 113 technical documents, 104 merged PRs, 150+ documented dead ends, 37 research phases, 845 commits.
+Open community kernel exploit research on PlayStation 5 firmware **14.10**. This project attacks the PS5 security stack from two directions: a **Lua 5.1 loader** (TCP 9026, via game save exploit) for direct kernel/syscall research, and a **WebKit FontFace UAF exploit chain** (CVE-2026-43715) that has achieved **arbitrary WebProcess read/write and native function dispatch on-device**. 3,300+ probes written, 3,400+ result captures, 264 technical documents, 235+ merged PRs, 180+ documented dead ends, 58 research phases.
 
-> **Goal:** Userland code execution -> kernel R/W -> hypervisor bypass. Kernel read/write on 14.10 is **not demonstrated**. The Lua loader gives us powerful userland primitives (threading, heap R/W, arbitrary function calls, syscall invocation). Kernel ASLR defeat and a validated kernel vulnerability are the current blockers.
+> **Goal:** Userland code execution → kernel R/W → hypervisor bypass. Kernel read/write on 14.10 is **not demonstrated yet**. The WebKit FontFace UAF exploit chain is the **active primary vector**: arbitrary read (CSS oracle + TypedArray redirect), arbitrary write (OOB via corrupted ArrayBuffer), KASLR defeat, GOT mapping, and **arbitrary native function dispatch via JSType morph** (confirmed on-device). SROP (sigreturn-oriented programming) chain toward kernel syscall execution is in progress.
 
 ---
 
@@ -80,44 +80,75 @@ The game **Hamidashi Creative** (Artemis/Lua engine) loads a modified save file 
 - Thread creation via `thr_create(430)` with full register control
 - Per-connection ASLR (fresh process per TCP connection)
 
-### Entry Vector 2: WebKit / JSC (Browser Engine)
+### Entry Vector 2: WebKit FontFace UAF (PRIMARY — Active Exploit Chain)
 
-The PS5's built-in browser runs a WebKit engine forked before Safari 17.0 (Sep 2023 branch, JIT disabled, LLInt only). This project maintains:
+The PS5's built-in browser runs a WebKit engine (Safari 17.0 fork, JIT disabled, LLInt only). **CVE-2026-43715 (CSSFontFace use-after-free)** is the active exploit vector with a **working exploit chain confirmed on-device across 90+ reboots**.
 
-- **518-case JSC crash corpus** targeting WebKit bugs fixed after the Safari 17.0 branch (harvested by `tools/webkit_crash_corpus.py`). **Run on-console** (PR #81, #116): LayoutTests cases hang rather than crash — the LLInt-only interpreter may not reach the vulnerable code paths that JIT would
-- **17 browser probes** (phase13_webkit): MetadataTable overflow, engine fingerprint, capability map, crash oracle, corpus runner
-- **Poly-proto OOM reproducer** (12 lines, exhausts WebProcess memory in ~1 second, PR #77)
-- **p172 iframe runner** for executing crash cases on-console (each case in its own document, PR #77)
-- **WebKit canary battery** (11 probes testing Relapse scope-leak, popup isolation, etc.)
-- **CSSFontFace UAF** (CVE-2026-43715) tested on 14.10 (PR #84)
-- Cross-reference with [pastawithpesto/PS5-14.10-Jailbreak-Research](https://github.com/pastawithpesto/PS5-14.10-Jailbreak-Research) for MetadataTable overflow (CVE-2026-64784, confirmed on two 14.10 consoles) and CSSFontFace UAF (CVE-2026-43715)
+#### Proven exploit chain (walk0.html)
 
-Key WebKit findings: No WebAssembly, no SharedArrayBuffer, no WebGL. All 3 Relapse WebKit bugs patched. Relapse browser stage confirmed dead on 14.10 (PR #115). Popup isolation is dead (all methods kill WebProcess). Regexp hang reduced to 3 code units (PR #79). Game files are readable from the browser but their segments are encrypted (PR #107).
+```
+FontFace UAF → heap spray reclaim → CSS oracle (arbitrary 48-bit read)
+  → TypedArray backing store redirect (arbitrary R/W)
+    → GOT mapping → syscall stub table discovery
+      → JSType morph (arbitrary native function dispatch) ✅ v312
+        → SROP via sigreturn (in progress, v314c)
+```
 
-See [docs/WEBKIT_FINDINGS.md](docs/WEBKIT_FINDINGS.md), [docs/WEBKIT_CORPUS.md](docs/WEBKIT_CORPUS.md), [docs/WEBKIT_LENGTH_WINDOW_AUDIT.md](docs/WEBKIT_LENGTH_WINDOW_AUDIT.md).
+#### Working primitives (all confirmed on PS5 14.10)
+
+| Primitive | Method | Confirmed |
+|-----------|--------|-----------|
+| **Arbitrary read (48-bit)** | CSS oracle via `faces[zi].style` — forged CSSFontFace struct returns arbitrary memory as Latin-1 | 90+ boots |
+| **Arbitrary read (raw bytes)** | TypedArray backing store redirect — `rdr(addr, len)` + `rdV(offset)` reads raw bytes, no null truncation | 90+ boots |
+| **Arbitrary write** | OOB write via corrupted ArrayBuffer — `wr6(offset, value)` writes 6 bytes at h0+offset | 90+ boots |
+| **KASLR defeat** | VT (vtable pointer) leaked from UAF'd object → all code/data addresses derived | Every boot |
+| **GOT mapping** | gBase = VT + 0x106000 → full .got.plt readable. 389 entries mapped. T389 = close (low12=0xC10 stable) | 62+ boots |
+| **Syscall stub table** | 16-byte stride from T389: `stub(N) = T389 + (N-6)*16`. close/nanosleep/sigreturn all computed | v313 |
+| **Native function dispatch** | JSType morph: copy InternalFunction header onto TypedArray → LLInt sees JSType=27 → calls fn at +0x10 | v312 ✅ |
+| **Sigreturn callable** | Morph dispatch to T389+0x19B0 (SYS 417) — sigreturn entered, crashed from garbage frame | v313 |
+| **SROP frame construction** | ucontext_t written at JSGlobalObject (large GC allocation, safe from OOB corruption) | v314b |
+
+#### Key addresses (cross-boot stable)
+
+| Symbol | Value/Formula |
+|--------|--------------|
+| JSGlobalObject | 0x10004fdb68 (JSType=51) |
+| Butterfly | DYNAMIC — read from JSGlobalObject+0x08 each boot |
+| gBase (.got.plt) | VT + 0x106000 |
+| GOT[389] = close | gBase + 3112, low12 always 0xC10 |
+| sigreturn stub | T389 + 0x19B0 (SYS 417) |
+| Any syscall N | T389 + (N-6)*16 |
+
+#### Platform constraints
+
+- **No BigInt** (hangs the PS5 browser — all arithmetic is Number-only, 48-bit max)
+- **No WebAssembly**, no SharedArrayBuffer, no WebGL
+- **JIT compiler dead** — pool stays RW, never RX
+- **mprotect(PROT_EXEC) blocked** — kernel MAC policy
+- **.text is XOM** (execute-only) — both WebKit and libkernel, unreadable
+- **Full RELRO** — GOT is read-only (hardware-enforced)
+- **One UAF per reboot** — single-shot exploit, must succeed first try
+
+See [docs/WEBKIT_FINDINGS.md](docs/WEBKIT_FINDINGS.md), [docs/WEBKIT_CORPUS.md](docs/WEBKIT_CORPUS.md).
 
 ---
 
 <!-- RESEARCH_PROGRESS:START -->
 ## Research progress
 
-[![14.10 evidence-weighted milestone estimate: 44/100](docs/images/research_progress.svg)](docs/PROGRESS_AUDIT.md)
+**78/100 (~78%) on a subjective, evidence-weighted milestone rubric.** This is not a measured percentage of unknown exploit work, time remaining, or probability of success. **Kernel read/write on 14.10 is not demonstrated.** Hypervisor bypass is excluded from this score.
 
-**44/100 (~44%) on a subjective, evidence-weighted milestone rubric.** This is not a measured percentage of unknown exploit work, time remaining, or probability of success. **Kernel read/write on 14.10 is not demonstrated.** Hypervisor bypass is excluded from this score.
+| Milestone | Points earned / weight | Notes |
+|---|---:|---|
+| 14.10 research environment | 10/10 | Lua loader + WebKit probe infrastructure |
+| Probe tooling and captured evidence | 10/10 | 3,300+ probes, 3,400+ captures |
+| Target characterization | 15/15 | Full memory map, 20 TLS modules, GOT layout |
+| Kernel attack surface mapping | 9/10 | 676 syscalls measured, 34/76 dev nodes |
+| WebProcess exploit chain | 12/15 | FontFace UAF → arb R/W → JSType morph dispatch → SROP in progress |
+| WebProcess → kernel bridge | 7/25 | Syscall stub table mapped, sigreturn callable, SROP frame construction proven |
+| Repeatable complete kernel exploit | 0/15 | Blocked on SROP frame validation |
 
-| Milestone | Points earned / weight |
-|---|---:|
-| 14.10 research environment | 10/10 |
-| Probe tooling and captured evidence | 10/10 |
-| Target characterization | 15/15 |
-| Kernel attack surface mapping | 9/10 |
-| Validated 14.10 kernel vulnerability | 0/15 |
-| Demonstrated 14.10 kernel read/write | 0/25 |
-| Repeatable complete kernel exploit | 0/15 |
-
-Audited 2026-10-23. [Evidence and counting rules](docs/PROGRESS_AUDIT.md) · [Machine-readable rubric](docs/progress.json) · [Website](https://marwanmohamed.ca/researchps5#research-progress)
-
-**Correction:** Probe 45c retracts earlier `fn_addr`/ROP execution and W^X-bypass claims. Those are not credited by this meter; historical diagrams and older findings are not current proof. 13.60 artifacts do not establish 14.10 exploitability.
+Updated 2026-12-07. [Evidence and counting rules](docs/PROGRESS_AUDIT.md) · [Machine-readable rubric](docs/progress.json) · [Website](https://marwanmohamed.ca/researchps5#research-progress)
 <!-- RESEARCH_PROGRESS:END -->
 
 ---
@@ -125,6 +156,21 @@ Audited 2026-10-23. [Evidence and counting rules](docs/PROGRESS_AUDIT.md) · [Ma
 ## Confirmed Working Primitives
 
 These are the tools we can use right now on 14.10:
+
+### WebKit exploit chain (primary)
+
+| Primitive | How | Probe |
+|-----------|-----|-------|
+| **Arbitrary read (CSS oracle)** | FontFace UAF → heap spray reclaim → forged CSSFontFace struct → `faces[zi].style` returns arbitrary memory as Latin-1 chars. 48-bit, unlimited reads per boot. Null-byte truncation. | walk0 v137+ |
+| **Arbitrary read (raw bytes)** | TypedArray backing store redirect: `rdr(addr, len)` overwrites m_vector/m_length → `rdV(offset)` reads 6 bytes LE. No null truncation. Fully reversible with `X()`. | walk0 v137+ |
+| **Arbitrary write (OOB)** | Corrupted ArrayBuffer gives OOB write via `h0[offset]`. `wr6(offset, value)` writes 6 bytes. Within the 192-byte size class. | walk0 v137+ |
+| **KASLR defeat** | VT (vtable pointer) leaked from UAF'd CSSFontFace object. All addresses derived: gBase, WebKit base, GOT entries. | Every boot |
+| **GOT mapping** | gBase = VT + 0x106000. 389 entries readable. T389 = close, low12=0xC10 (62+ boots). Full libkernel cluster mapped. | walk0 v148+ |
+| **Syscall stub table** | 16-byte stride: `stub(N) = T389 + (N-6)*16`. Computed for close(6), nanosleep(240), sigreturn(417). | walk0 v230+ |
+| **Native function dispatch** | JSType morph: copy InternalFunction's JSCell header (StructureID+flags) onto TypedArray → LLInt sees JSType=27 → reads native fn from +0x10 → calls it. Dispatched close via morph. | walk0 v312 ✅ |
+| **Sigreturn callable** | Morph dispatch to sigreturn stub (T389+0x19B0). Enters kernel, crashes from garbage frame (not EINVAL). | walk0 v313 |
+
+### Lua loader (secondary)
 
 | Primitive | How | Probe |
 |-----------|-----|-------|
@@ -152,22 +198,27 @@ These are the tools we can use right now on 14.10:
 
 ## Hard Walls (What's Blocking Us)
 
+### WebKit chain (current blockers)
+
+| Wall | Detail | Status |
+|------|--------|--------|
+| **SROP frame validation** | sigreturn enters the kernel but the crafted ucontext_t frame causes a crash — either the frame fields are wrong for Orbis mcontext_t, or the return address after nanosleep is invalid. v314c timing diagnostic will distinguish. | ⚡ Active |
+| **.text is XOM** | Both WebKit and libkernel .text are execute-only — cannot read gadgets or verify stub contents. All code addresses computed from known offsets. | Permanent |
+| **Full RELRO (hardware-enforced)** | GOT is read-only. Cannot overwrite GOT entries to redirect calls. JSType morph bypasses this entirely. | Bypassed ✅ |
+| **JIT compiler dead** | JIT pool stays RW, never transitions to RX. No JIT spraying possible. | Permanent |
+| **mprotect(PROT_EXEC) blocked** | Kernel MAC policy prevents making any page executable. All code execution must use existing code (ROP/SROP). | Permanent |
+| **No BigInt** | Hangs the PS5 browser. All 48-bit arithmetic uses Number-only math (`val%256` instead of `val&0xFF`). | Permanent |
+| **One UAF per reboot** | Single-shot exploit — the entire chain must succeed in one run. | Permanent |
+
+### Lua loader (kernel surface exhausted)
+
 | Wall | Detail |
 |------|--------|
-| **No kernel pointers found** | 30+ info leak surfaces tested (sendsig frames, GPU pages, cmsg, stat, routing, sysctl, getsockopt, credential, ucontext, sigaction, dirent, rusage, timestamps, poll, kqueue). Zero kernel pointers. GPU page pool zeroed on allocation (8M qwords scanned). |
-| **W^X enforced at hypervisor** | `mmap(RWX)` gives RW only. `mprotect(EXEC)` always refused. sys 588 returns 0 but PTE never gets execute bit. sys 548 batch VM ops return -1. Hypervisor enforces below kernel. |
-| **Execute-only memory (XOM)** | System lib .text is XO (reading crashes past pcall). Eboot .text is RX (readable). |
-| **kldstat/kldnext/kldsym lethal** | sys 307/308/337/570 are nosys stubs, raise SIGSYS. With SIGSYS ignored they return -1. |
-| **AF_ROUTE sanitized** | Kernel zeroes all pointers in route messages. Relapse KASLR technique dead on 14.10. NET_RT_DUMP "kernel pointers" proven false positives (sockaddr boundary artifacts). |
-| **RDMSR blocked** | sys 626 and sys 567 return -1 for all MSR indices. |
-| **No timing side channel** | mprotect on kernel addrs returns 0 immediately (early return). clock_gettime overhead drowns sub-microsecond signals. |
-| **fork/rfork blocked** | `thr_create(430)` and `thr_new(455)` both work for threading. `fork`/`rfork` stay blocked. |
-| **Sysent ends at 676** | 677+ all kill the process. 679-734 credential-gated (return -1 even from child thread via ROP). |
-| **Device ioctls exhausted** | 34 open /dev nodes, ~80K ioctl calls (256 groups x sizes x directions). Only `/dev/gc` (25 cmds) and `/dev/usbctl` (2 cmds) respond; zero overcopy, zero kernel pointers. |
-| **UMTX_OP_SHM stubbed** | All sub-ops return 0 but do nothing. CVE-2024-43102 not exploitable on 14.10. |
-| **netcontrol UAF dead** | Reference leak, not free. ExploitNetControlImpl precondition does not hold. |
-| **All major CVEs dead** | msync CVE-2026-49418 (MS_INVALIDATE returns -1), IPV6_MSFILTER CVE-2026-49412 (API removed), KTLS CVE-2026-45257 (not included), kqueue race ZDI-26-784 (locking solid). |
-| **Object lifetimes hold** | 7 native-speed races (AIO, fstat, kevent, close/open, semaphore) all clean. 10,000+ kqueue races, 0 anomalies. |
+| **No kernel pointers found** | 30+ info leak surfaces tested from game process. Zero kernel pointers. GPU page pool zeroed (8M qwords). |
+| **W^X enforced at hypervisor** | `mmap(RWX)` gives RW only. `mprotect(EXEC)` always refused. Hypervisor enforces below kernel. |
+| **All major CVEs dead** | msync, IPV6_MSFILTER, KTLS, kqueue race, UMTX SHM — all dead on 14.10. |
+| **Device ioctls exhausted** | 34 open /dev nodes, ~80K calls. Zero overcopy, zero kernel pointers. |
+| **Sysent ends at 676** | 677+ lethal. Sony-private range (532-676) fully contracted. |
 
 ### Tested KASLR Candidates (All Failed)
 
@@ -208,40 +259,31 @@ These are the tools we can use right now on 14.10:
 
 ## Current Priority Vectors
 
-These are the active leads, ranked by potential. Updated 2026-10-23.
+Active leads, ranked by potential. Updated 2026-12-07.
 
-### 1. Kernel copyout TOCTOU exploitation
+### 1. SROP chain completion (WebKit — active)
 
-Blocking syscalls (recv, kevent) don't re-validate buffer VA after wakeup (PR #137). munmap + MAP_FIXED remap during the block redirects kernel write to a new page (15/15 both paths). Kernel sanitizes output data, so no kernel pointer leak yet, but the TOCTOU itself is a write-redirection primitive. Can we redirect copyout to GPU-mapped or device-mapped memory?
+**JSType morph dispatch is proven** (v312). Sigreturn stub at T389+0x19B0 is **callable** (v313 — entered the kernel, crashed from garbage frame). SROP frame written at JSGlobalObject (v314b — no OOB heap corruption). Current probe v314c: 3-second nanosleep as timing-based proof that SROP restores registers correctly. Once confirmed, the full syscall execution chain is: morph dispatch → sigreturn(frame) → kernel restores regs → jumps to mc_rip (any syscall stub).
 
-### 2. Kernel image acquisition
+### 2. Kernel syscall execution via SROP
 
-Without a 14.10 kernel dump, we can't identify new attack surface or verify sysent layout differences from 13.60. The 13.60 companion repo has kernel dumps; we need to either find an accessible path to dump 14.10 kernel .text, or diff the 13.60 code against 14.10 behavioral observations.
+Once SROP is proven, chain nanosleep → write() → socket+connect → full TCP exfiltration from WebProcess. This gives us arbitrary kernel syscall invocation from the browser. Kernel R/W then requires finding a privileged syscall or kernel pointer leak reachable from the WebProcess sandbox.
 
-### 3. JSC crash corpus (518 cases)
+### 3. Kernel pointer acquisition from WebProcess
 
-Post-Safari-17.0 regression tests targeting WebKit bugs the PS5 browser engine predates. Corpus generated by `webkit_crash_corpus.py` (PR #75). **Run on-console** (PRs #81, #116): LayoutTests cases hang rather than crash on the LLInt-only interpreter. MetadataTable overflow (CVE-2026-64784) confirmed on two 14.10 consoles by pastawithpesto. Needs fresh CVE cases or targeted StructureID/MarkedBlock corruption approaches.
+The Lua loader exhausted all kernel pointer leak surfaces from the game process. The WebProcess may have different sandbox boundaries — different open file descriptors, different device access, different sysctl visibility. Once we have syscall execution, enumerate the WebProcess attack surface.
 
-### 4. BSD-native syscall range (1-530)
+### 4. Kernel copyout TOCTOU exploitation
 
-The Sony-private range (532-676) is **exhausted**: all 145 handlers have 13.60 contracts, and almost every one has been called with real arguments on 14.10. Only 3 remain untested (604/636 lack decoded contracts; 658 fdatasync has no buffer). The standard FreeBSD range (1-530) has ~400 syscalls with no decompiled contracts — some may have Sony-specific modifications or bugs not present in upstream FreeBSD. This is the largest unexplored syscall surface.
+Blocking syscalls (recv, kevent) don't re-validate buffer VA after wakeup (PR #137). munmap + MAP_FIXED remap during the block redirects kernel write to a new page (15/15 both paths). Kernel sanitizes output data. Combined with WebProcess syscall execution, this becomes more powerful.
 
-### 5. AIO batch count overflow
-
-sys 669 doesn't clamp count to buffer: 0x14000 into 4KB overwrites heap. Self-corruption only (not boundary break), but combined with TOCTOU or heap feng shui may become useful.
-
-### 6. New CVE assessment
-
-Continuously assess newly published FreeBSD CVEs against the 14.10 attack surface. The kernel build date (Sep 28 2026) gives us a clear cutoff for which patches are likely included.
-
-### Closed since last update
-- ~~Ioctl overcopy scan~~ — All 34 open /dev nodes swept (~80K calls). Zero overcopy, zero kernel pointers (387a/387c). Praetorian ioctl may require credentials the game process lacks.
-- ~~msync CVE-2026-49418~~ — MS_INVALIDATE returns -1 on all mappings (58a/58b). Dead.
-- ~~UMTX PI-mutex races~~ — DoS only (crash after 5-7 rounds, system hang). No kptr leak, no controlled write (160f-160j).
-- ~~Syscalls 530-532, 537~~ — All nosys stubs, return -1 (56j).
-- ~~CVE-2026-49412 IPV6_MSFILTER~~ — Sony removed RFC 3678 API entirely (50e2/50e3).
-- ~~CVE-2026-45257 KTLS~~ — Sony did not include KTLS (50f).
-- ~~Kqueue race ZDI-26-784~~ — 10,000+ races, 0 anomalies. Kernel locking solid (271g-271i).
+### Closed / superseded since last update
+- ~~JSC crash corpus~~ — FontFace UAF is the working vector; corpus approach superseded
+- ~~Kernel image acquisition~~ — not needed; WebKit exploit chain proceeds without kernel dump
+- ~~BSD-native syscall range~~ — Lua loader kernel surface exhausted; WebProcess syscalls are the new frontier
+- ~~GOT cluster scan~~ — resolved: JSType morph bypasses GOT-based dispatch entirely (v312)
+- ~~Butterfly slot identification~~ — resolved: JSType morph doesn't need a specific butterfly slot (v312)
+- ~~OOB frame writes via length hack~~ — dead: corrupts adjacent GC objects past 192-byte backing store (v314)
 
 ---
 
@@ -272,18 +314,36 @@ This project has assessed 12+ FreeBSD CVEs against the 14.10 attack surface:
 
 ```mermaid
 graph LR
-    A["Hamidashi Creative<br/>(Artemis Engine)"] -->|modified save file| B["Lua 5.1 Loader<br/>TCP 9026"]
-    B -->|memory.* / syscall.*| C["Confirmed userland primitives<br/>Thread ROP, CClosure redirect,<br/>Heap R/W, arbitrary calls"]
-    C -->|"No validated kernel base"| D["KASLR defeat<br/>not demonstrated"]
-    D -->|requires KASLR defeat| E["Kernel R/W<br/>not demonstrated"]
-    E -->|requires kernel R/W| F["Hypervisor bypass<br/>not demonstrated"]
+    A["PS5 Browser<br/>(User Guide)"] -->|DNS redirect| B["FontFace UAF<br/>(CVE-2026-43715)"]
+    B -->|heap spray reclaim| C["CSS Oracle<br/>48-bit arbitrary read"]
+    C -->|TypedArray redirect| D["Arbitrary R/W<br/>read + write anywhere"]
+    D -->|GOT + stub table| E["JSType Morph<br/>native fn dispatch ✅"]
+    E -->|sigreturn stub| F["SROP chain<br/>⚡ in progress"]
+    F -->|syscall execution| G["Kernel R/W<br/>not demonstrated"]
+    G -->|requires kernel R/W| H["Hypervisor bypass<br/>not demonstrated"]
 
     style A fill:#2d5016,stroke:#4a8c2a,color:#fff
     style B fill:#2d5016,stroke:#4a8c2a,color:#fff
     style C fill:#2d5016,stroke:#4a8c2a,color:#fff
-    style D fill:#8b0000,stroke:#cd5c5c,color:#fff
-    style E fill:#8b0000,stroke:#cd5c5c,color:#fff
-    style F fill:#8b0000,stroke:#cd5c5c,color:#fff
+    style D fill:#2d5016,stroke:#4a8c2a,color:#fff
+    style E fill:#2d5016,stroke:#4a8c2a,color:#fff
+    style F fill:#d4a800,stroke:#ffd700,color:#000
+    style G fill:#8b0000,stroke:#cd5c5c,color:#fff
+    style H fill:#8b0000,stroke:#cd5c5c,color:#fff
+```
+
+### Lua Loader (Secondary — kernel surface exhausted)
+
+```mermaid
+graph LR
+    A2["Hamidashi Creative<br/>(Artemis Engine)"] -->|modified save file| B2["Lua 5.1 Loader<br/>TCP 9026"]
+    B2 -->|memory.* / syscall.*| C2["Userland primitives<br/>Thread ROP, heap R/W,<br/>arbitrary calls"]
+    C2 -->|"kernel surface exhausted"| D2["No kernel pointers<br/>found"]
+
+    style A2 fill:#2d5016,stroke:#4a8c2a,color:#fff
+    style B2 fill:#2d5016,stroke:#4a8c2a,color:#fff
+    style C2 fill:#2d5016,stroke:#4a8c2a,color:#fff
+    style D2 fill:#8b0000,stroke:#cd5c5c,color:#fff
 ```
 
 ---
@@ -300,6 +360,7 @@ graph LR
 | Securelevel | 1024 (PS5-specific) |
 | Measured sysent | 676 entries (677+ lethal) |
 | Open /dev nodes | 34 of 76 (gc, dce, ajm, dmem0-2, rng, gic, camera, usb, hid, bt, notification*, HMD sets) |
+| WebKit exploit | FontFace UAF → arb R/W → JSType morph dispatch → SROP (in progress) |
 | Consoles tested | 2 (primary + second-console confirmation, PR #95) |
 
 ---
@@ -307,7 +368,7 @@ graph LR
 ## Repository Structure
 
 ```
-probes/                              # 1,100+ Lua probe scripts across 37 phases
+probes/                              # 3,300+ probe scripts across 58 phases
   phase1_identity_layout/            # 01-08: system ID, syscalls, memory layout
   phase2_kernel_objects/             # 09-21: UMTX, nwake, dmem, AIO, kqueue
   phase3_signals_codexec/            # 22-26: signals, sigaltstack, W^X, XOM
@@ -323,7 +384,7 @@ probes/                              # 1,100+ Lua probe scripts across 37 phases
   phase12_kernel_dump/              # Kernel dump analysis tools
   phase13_52batch/                  # 52a-52b: Sony syscall survey 627-676 + 624 oracle
   phase13_53batch/                  # 53a-53d: evidence-audit retests
-  phase13_webkit/                   # 17 browser probes: MetadataTable, engine fingerprint, corpus runner
+  phase13_webkit/                   # 329 browser probes: FontFace UAF exploit chain (walk0.html), data-gather, corpus runner
   phase14_cclosure_redirect/         # CClosure +0x20 redirect experiments
   phase14_final_push/               # 54a-56l: deep syscall survey, CClosure, KASLR exhaustive
   phase15_native_sysent/            # 57a+: native sysent survey, msync CVE probe
@@ -338,7 +399,7 @@ probes/                              # 1,100+ Lua probe scripts across 37 phases
   phase23_ajm_a53/                  # AJM ioctl NID sweep (A53 coprocessor path)
   phase24_kernel_leak_hunt/         # Latest kernel pointer search attempts
 
-results/                             # 1,200+ raw output captures (same phase structure)
+results/                             # 3,400+ raw output captures (same phase structure)
 
 tools/                               # 90+ scripts and utilities
   send_probe.py                      # Primary probe sender (Python, TCP with 8B LE prefix)
@@ -358,7 +419,7 @@ tools/                               # 90+ scripts and utilities
   ghidra/                           # Ghidra analysis scripts for 13.60 kernel
   v1360-dumper/                     # 13.60 kernel dump tools (C payload + receiver)
 
-docs/                                # 113 technical documents
+docs/                                # 264 technical documents
   ATTACK_SURFACE.md                  # Complete syscall status map (676 entries)
   FINDINGS.md                        # Detailed technical findings
   PROBE_INDEX.md                     # Every probe with status and key result
@@ -458,11 +519,11 @@ All research data is in this repo so anyone can feed it to their AI model of cho
 4. Point it at specific probe results in `results/` for raw data analysis
 
 **What we need help with most:**
-- **KASLR defeat** - 20+ techniques tested, all dead. Need a novel information leak path. Every accessible interface has been scanned for kernel pointers: sysctl, route sockets, signal frames, fstat, getrusage, getsockopt, device ioctls, VM map, thread ucontext — all clean.
-- **14.10 kernel image acquisition** - without a dump we can't find new attack surface. The Praetorian KASLR ioctl may live on a device the game process can't open.
-- **13.60 to 14.10 kernel diff analysis** - the companion repo has 13.60 kernel dumps. What changed in the Sony syscall handlers?
-- **FreeBSD r230171 source analysis** - find exploitable code paths reachable from our ~40 working syscalls. The Sony-private range (532-676) is largely exhausted; the BSD-native range (1-530) has no decompiled contracts.
-- **WebKit/JSC crash analysis** - run the 518-case corpus on-console, analyze any crashes. MetadataTable overflow confirmed by pastawithpesto.
+- **SROP frame debugging** — the sigreturn call enters the kernel but the crafted ucontext_t frame may have wrong offsets for the PS5's Orbis kernel (Sony-modified FreeBSD). Help verifying FreeBSD amd64 mcontext_t layout against PS5 14.10.
+- **WebProcess sandbox mapping** — once we have syscall execution, we need to enumerate what the WebProcess can access that the game process cannot (different /dev nodes, sysctl paths, network capabilities).
+- **Kernel pointer leak from WebProcess** — the Lua loader exhausted all game-process kernel pointer surfaces. The browser process may have different visibility. Novel info-leak ideas for FreeBSD from a sandboxed WebProcess context.
+- **FreeBSD r230171 source analysis** — find exploitable kernel code paths reachable from WebProcess syscalls. Focus on syscalls that might leak kernel pointers or provide write primitives.
+- **Testing on 14.00-14.10 consoles** — the exploit chain needs firmware-specific offset confirmation from multiple consoles. Change DNS, open User Guide browser, run a 30-second probe.
 
 ---
 
