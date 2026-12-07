@@ -19,6 +19,7 @@ import json
 import os
 import pathlib
 import shutil
+import socketserver
 import ssl
 import subprocess
 import sys
@@ -144,6 +145,7 @@ STATIC = {
     '/p553.html': ROOT / 'p553.html',
     '/p553.js': PROJECT / 'probes' / 'phase13_webkit' / 'p553-canvas-uaf-write-confirm.js',
     '/fuzz.html': ROOT / 'fuzz.html',
+    '/worker.js': PROJECT / 'probes' / 'phase13_webkit' / 'worker.js',
 }
 
 MIME = {'.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp'}
@@ -303,10 +305,12 @@ class _ResponseOutput:
         return getattr(self.output, name)
 
 
-class CaptureHTTPServer(http.server.HTTPServer):
-    """Serial request processing; each server owns exactly one capture."""
+class CaptureHTTPServer(socketserver.ThreadingMixIn, http.server.HTTPServer):
+    """Threaded request processing; each server owns exactly one capture."""
+    daemon_threads = True
     def __init__(self, address, handler, *, capture, log_file=None):
         self.capture = capture
+        self.capture_lock = threading.Lock()
         self.log_file = log_file
         self.capture_failed = False
         self.first_error = None
@@ -519,7 +523,8 @@ class ProbeHandler(http.server.BaseHTTPRequestHandler):
             self._reply(503)
             return
         try:
-            capture.append(request)
+            with self.server.capture_lock:
+                capture.append(request)
         except BaseException as exc:
             _remember_error(self.server, exc)
             if not isinstance(exc, Exception):
@@ -551,6 +556,30 @@ class ProbeHandler(http.server.BaseHTTPRequestHandler):
         path = parsed.path
         if path in ('/beacon', '/beacon.php') or path.startswith('/beacon/'):
             self._capture_beacon()
+            return
+
+        if path == '/hold':
+            ts = datetime.datetime.now().strftime('%H:%M:%S')
+            _safe_print(f'\033[36m[{ts}] HOLD-ACCEPT from {self.client_address[0]}\033[0m')
+            self._log_beacon(f'HOLD-ACCEPT:{self.client_address[0]}')
+            self.connection.settimeout(5.0)
+            try:
+                while True:
+                    data = self.connection.recv(4096)
+                    if not data:
+                        ts = datetime.datetime.now().strftime('%H:%M:%S')
+                        _safe_print(f'\033[32m[{ts}] HOLD-FIN from {self.client_address[0]}\033[0m')
+                        self._log_beacon(f'HOLD-FIN:{self.client_address[0]}')
+                        break
+                    ts = datetime.datetime.now().strftime('%H:%M:%S')
+                    _safe_print(f'\033[31m[{ts}] RAW-WRITE from {self.client_address[0]}: {data!r}\033[0m')
+                    self._log_beacon(f'RAW-WRITE:{data.hex()}')
+            except Exception as ex:
+                ts = datetime.datetime.now().strftime('%H:%M:%S')
+                ename = type(ex).__name__
+                _safe_print(f'\033[33m[{ts}] HOLD-ERR from {self.client_address[0]}: {ename}: {ex}\033[0m')
+                self._log_beacon(f'HOLD-ERR:{ename}:{self.client_address[0]}')
+            self.close_connection = True
             return
 
         if path.startswith('/document/') and '/ps5/' in path:
@@ -1058,11 +1087,54 @@ class ProbeHandler(http.server.BaseHTTPRequestHandler):
                 stream.flush()
 
 
+def _run_raw_tcp_listener(host, port, log_file):
+    """Side listener for raw TCP connect-back probes (Q187+)."""
+    import socket as _sock
+    srv = _sock.socket(_sock.AF_INET, _sock.SOCK_STREAM)
+    srv.setsockopt(_sock.SOL_SOCKET, _sock.SO_REUSEADDR, 1)
+    srv.bind((host, port))
+    srv.listen(5)
+    _safe_print(f'[RAW-TCP] Listening on {host}:{port} for connect-back...')
+    while True:
+        try:
+            conn, addr = srv.accept()
+            t = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S.%f')[:-3]
+            line = f'[{t}] RAW-TCP CONNECT from {addr[0]}:{addr[1]}'
+            _safe_print(line)
+            if log_file:
+                try:
+                    log_file.write(line + '\n')
+                    log_file.flush()
+                except Exception:
+                    pass
+            try:
+                data = conn.recv(1024)
+                if data:
+                    hx = data.hex()
+                    asc = data.decode('utf-8', errors='replace')
+                    hit = f'[{t}] RAW-TCP DATA from {addr[0]}: hex={hx} ascii={asc}'
+                    _safe_print(hit)
+                    _safe_print(f'[!!!] CONNECT-BACK SUCCESS — {len(data)} bytes from {addr[0]}')
+                    if log_file:
+                        try:
+                            log_file.write(hit + '\n')
+                            log_file.flush()
+                        except Exception:
+                            pass
+            except Exception:
+                pass
+            finally:
+                conn.close()
+        except Exception:
+            pass
+
+
 def run(args):
     """Own acquisition lifecycle; raise the first error after releasing resources."""
     capture = server = text = None
     first_error = None
     normal = False
+    raw_thread = None
     try:
         capture = CaptureWriter.create(LOG_DIR)
         log_path = LOG_DIR / f'beacons_{capture.capture_id}.log'
@@ -1080,6 +1152,12 @@ def run(args):
             ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
             ctx.load_cert_chain(certfile, keyfile)
             server.socket = ctx.wrap_socket(server.socket, server_side=True)
+        raw_port = getattr(args, 'raw_port', 9999)
+        if raw_port:
+            raw_thread = threading.Thread(target=_run_raw_tcp_listener,
+                                         args=(args.host, raw_port, text),
+                                         daemon=True)
+            raw_thread.start()
         proto = 'http' if args.no_tls else 'https'
         _safe_print(f'Serving {proto}://{args.host}:{server.server_port}/')
         _safe_print(f'Authoritative capture: {capture.path}')
@@ -1119,6 +1197,7 @@ def main():
     parser.add_argument('--cert', help='TLS certificate PEM')
     parser.add_argument('--key', help='TLS private key PEM')
     parser.add_argument('--no-tls', action='store_true', help='Plain HTTP (for testing)')
+    parser.add_argument('--raw-port', type=int, default=9999, help='Raw TCP listener port for connect-back (0 to disable)')
     args = parser.parse_args()
     try:
         run(args)
