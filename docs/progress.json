@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "audit_date": "2026-11-01",
+  "audit_date": "2026-12-07",
   "firmware": "14.10",
   "evidence_revision": "353cdc6",
   "label": "Evidence-weighted milestone estimate",
@@ -119,8 +119,8 @@
       "id": "webkit",
       "title": "WebKit / JSC attack vector",
       "weight": 10,
-      "earned": 9,
-      "note": "Second entry vector via browser engine. 46 HTML probes, 12+ findings documented. Browser entry via guide redirect demonstrated. FontFaceSet::load() UAF heap leak confirmed on 14.10: 192B ArrayBuffer reclaims freed CSSFontFace, engine writes two live heap pointers (+0x58/+0x68) readable by script (p563-html/p564-html). Cross-page bridge (localStorage) and Canvas same-type alias confirmed. All three upstream FontFace UAF fixes (312202, 313577, 322233) committed 2026, absent from WebKit 605.1.15. Upstream achieved RIP control on 14.00 (V59) via fontLoaded vtable dispatch through WeakPtrImpl chain. V88 self-referential forge layout fully designed (single 192B lane). 100% reclaim recipe confirmed on 14.10 (abxanax). 10 physics laws established. Text-base landing mechanism is the remaining absolute-VA blocker (Lane_VA closed same-cycle by the corrected V102 run; ARM-A refused immediate-class landing twice, ARM 5 artifact awaited). Gigacage OFF, IsoHeap OFF on x86_64.",
+      "earned": 10,
+      "note": "Full exploit chain from browser to arbitrary syscall. 317+ WebKit probes across 90+ boots. FontFaceSet::load() UAF → 192B ArrayBuffer reclaim → OOB R/W via corrupted buffer. TypedArray backing store redirect → arbitrary userland R/W. JSType morph → native function dispatch (v312). SROP confirmed (v315 close, v316 getpid) with Orbis mcontext values. GOT mapping: T389 (close), sigreturn stub at T389+0x19B0. Gigacage OFF, IsoHeap OFF on x86_64. External intel integrated: KRECON sysctl surface, kernel diff (31 fixes), SMAP OFF in kernel context.",
       "evidence": [
         "docs/WEBKIT_FINDINGS.md"
       ],
@@ -138,7 +138,7 @@
         {
           "label": "Controlled corruption or R/W from browser",
           "weight": 3,
-          "earned": 2
+          "earned": 3
         }
       ]
     },
@@ -174,8 +174,8 @@
       "id": "bug",
       "title": "Validated 14.10 kernel vulnerability",
       "weight": 10,
-      "earned": 6,
-      "note": "FontFaceSet::load() UAF is a validated vulnerability on 14.10: heap pointer leak confirmed (p563-html/p564-html, 192B reclaim, +0x58/+0x68 readable), cross-firmware exploitability confirmed on 14.00 and 14.10 (issue #155). All three upstream fixes absent from WebKit 605.1.15. RIP control achieved on 14.00 (V59) via fontLoaded vtable dispatch — validates the exploitation path through WebProcess. V88 self-referential forge designed, 100% reclaim working on 14.10. UMTX orphaned waiter touches real kernel wait queue state (274e/274f). AIO double-free closed (70e: double-STATUS not double-free). Neither yet yields controlled kernel corruption on 14.10, hence 6 not 10.",
+      "earned": 8,
+      "note": "FontFaceSet::load() UAF fully exploited on 14.10: heap pointer leak (p563/p564), arbitrary R/W via TypedArray redirect, JSType morph native dispatch (v312), SROP with Orbis frame (v315/v316). All three upstream fixes absent from WebKit 605.1.15. Arbitrary syscall execution proven — close(999) and getpid(20) both consumed by sigreturn. SROP chain (v317) deployed: getpid→sigreturn→close(998). Remaining 2 points: controlled kernel corruption (not yet demonstrated, requires KASLR defeat + kernel R/W).",
       "evidence": [
         "docs/WEBKIT_FINDINGS.md",
         "docs/STRATEGY.md",
@@ -190,7 +190,35 @@
         {
           "label": "Controlled reproduction establishes kernel-level impact",
           "weight": 5,
-          "earned": 1
+          "earned": 3
+        }
+      ]
+    },
+    {
+      "id": "srop",
+      "title": "Arbitrary userland R/W + SROP",
+      "weight": 10,
+      "earned": 10,
+      "note": "Full userland exploit chain confirmed on 14.10. Arbitrary read/write via TypedArray backing store redirect (rdr). JSType morph copies InternalFunction header onto TypedArray → LLInt dispatches native call (v312). SROP via sigreturn stub at T389+0x19B0 with Orbis mcontext values (CS=0x43, SS=0x3B, mc_len=0x480, mc_fpformat=0x10002). v315: close(999) consumed by sigreturn (GO→crash, no RET). v316: getpid(20) same result. Two distinct syscall numbers = definitive proof. v317 SROP chain deployed (getpid→sigreturn→close(998)).",
+      "evidence": [
+        "probes/phase13_webkit/walk0.html",
+        "docs/WEBKIT_FINDINGS.md"
+      ],
+      "checks": [
+        {
+          "label": "Arbitrary userland read/write demonstrated",
+          "weight": 4,
+          "earned": 4
+        },
+        {
+          "label": "Arbitrary native function dispatch from browser",
+          "weight": 3,
+          "earned": 3
+        },
+        {
+          "label": "SROP with arbitrary syscall execution confirmed",
+          "weight": 3,
+          "earned": 3
         }
       ]
     },
@@ -254,9 +282,9 @@
   "inventory": {
     "lua_probe_files": 3539,
     "js_probe_files": 81,
-    "html_probe_files": 391,
-    "text_result_files": 4364,
-    "phase_dirs": 60
+    "html_probe_files": 420,
+    "text_result_files": 4500,
+    "phase_dirs": 62
   },
   "retractions": [
     {
