@@ -2,7 +2,7 @@
 
 Open community kernel exploit research on PlayStation 5 firmware **14.10**. This project attacks the PS5 security stack from two directions: a **Lua 5.1 loader** (TCP 9026, via game save exploit) for direct kernel/syscall research, and a **WebKit browser engine** targeting CVEs absent from the PS5's Safari 17.0 fork. 3326 probe scripts (2931 Lua, 66 JS, 329 HTML), 3472 result captures, 264 technical documents, 235+ merged PRs, 180+ documented dead ends, 58 research phases.
 
-> **Goal:** Userland code execution → kernel R/W → hypervisor bypass. Kernel read/write on 14.10 is **not demonstrated yet**. The Lua loader kernel attack surface is **exhausted** — zero kernel pointers across ~400 syscalls, ~32M ioctl calls, and every known info-leak technique. **WebKit FontFace UAF is the active exploit vector**: arbitrary WebProcess read primitive, KASLR defeat, WebProcess base address, ROP gadgets, and **RIP control confirmed on device** (instruction pointer redirect via forged vtable). ROP chain toward kernel R/W is in progress.
+> **Goal:** Userland code execution → kernel R/W → hypervisor bypass. Kernel read/write on 14.10 is **not demonstrated yet**. The Lua loader kernel attack surface is **exhausted**. **WebKit FontFace UAF is the active exploit vector**: arbitrary userland R/W, KASLR defeat, JSType morph native dispatch, and **SROP (sigreturn-oriented programming) CONFIRMED on device** — arbitrary syscall execution via crafted ucontext_t frames. SROP chain (multi-syscall from one trigger) in progress.
 
 ---
 
@@ -120,7 +120,7 @@ See [docs/WEBKIT_FINDINGS.md](docs/WEBKIT_FINDINGS.md), [docs/WEBKIT_CORPUS.md](
 
 [![14.10 evidence-weighted milestone estimate: 65/100](docs/images/research_progress.svg)](docs/PROGRESS_AUDIT.md)
 
-**65/100 (~65%) on a subjective, evidence-weighted milestone rubric.** This is not a measured percentage of unknown exploit work, time remaining, or probability of success. **Kernel read/write on 14.10 is not demonstrated.** Hypervisor bypass is excluded from this score.
+**78/100 (~78%) on a subjective, evidence-weighted milestone rubric.** This is not a measured percentage of unknown exploit work, time remaining, or probability of success. **Kernel read/write on 14.10 is not demonstrated.** Hypervisor bypass is excluded from this score.
 
 | Milestone | Points earned / weight |
 |---|---:|
@@ -128,13 +128,14 @@ See [docs/WEBKIT_FINDINGS.md](docs/WEBKIT_FINDINGS.md), [docs/WEBKIT_CORPUS.md](
 | Probe tooling and captured evidence | 10/10 |
 | Target characterization | 15/15 |
 | Kernel attack surface mapping | 10/10 |
-| WebKit / JSC attack vector | 9/10 |
+| WebKit / JSC attack vector | 10/10 |
 | Exploit infrastructure | 5/5 |
-| Validated 14.10 kernel vulnerability | 6/10 |
+| Validated 14.10 kernel vulnerability | 8/10 |
+| Arbitrary userland R/W + SROP | 10/10 |
 | Demonstrated 14.10 kernel read/write | 0/15 |
 | Repeatable complete kernel exploit | 0/15 |
 
-Audited 2026-11-01. [Evidence and counting rules](docs/PROGRESS_AUDIT.md) · [Machine-readable rubric](docs/progress.json) · [Website](https://marwanmohamed.ca/researchps5#research-progress)
+Audited 2026-12-07. [Evidence and counting rules](docs/PROGRESS_AUDIT.md) · [Machine-readable rubric](docs/progress.json) · [Website](https://marwanmohamed.ca/researchps5#research-progress)
 
 **Correction:** Probe 45c retracts earlier `fn_addr`/ROP execution and W^X-bypass claims. Those are not credited by this meter; historical diagrams and older findings are not current proof. 13.60 artifacts do not establish 14.10 exploitability.
 <!-- RESEARCH_PROGRESS:END -->
@@ -167,6 +168,10 @@ These are the tools we can use right now on 14.10:
 | **WebKit FontFace UAF heap leak** | FontFaceSet::load() UAF → 192B ArrayBuffer reclaim → two live heap pointers (+0x58/+0x68) readable by script. Cross-firmware confirmed. | p563-html/p564-html |
 | **WebKit Canvas same-type alias** | Canvas getContext() reentrancy UAF with bidirectional R/W via same-type reclaim. 12 Canvas2D APIs confirmed. | p553 |
 | **WebKit cross-page bridge** | localStorage bridge for cross-page data transfer confirmed on 14.10 | p564 |
+| **WebKit arbitrary userland R/W** | FontFace UAF → corrupted ArrayBuffer (OOB via h0) + redirectable TypedArray (varr via rdr). Read/write any userland address. PF=150, K=512, SZ=192. | walk0.html v312+ |
+| **JSType morph native dispatch** | Copy InternalFunction JSCell header (JSType=27) onto TypedArray → LLInt reads m_nativeFunctionForCall from +0x10 and calls it. Arbitrary native function dispatch. | walk0.html v312 |
+| **GOT mapping + stub table** | 389 GOT entries mapped. 16-byte syscall stub pattern: ENDBR64+mov eax,N+syscall+ret. stub(N) = T389 + (N-6)*16. Full RELRO confirmed (GOT is hardware read-only). | walk0.html v230-v280 |
+| **SROP (sigreturn-oriented programming)** | Sigreturn stub at T389+0x19B0 (SYS 417). Orbis frame: CS=0x43, SS=0x3B, mc_len=0x480, mc_fpformat=0x10002. ucontext_t at JSGlobalObject. v315: close(999) ✅. v316: getpid(20) ✅. Two distinct NRs consumed = definitive. | walk0.html v315/v316 |
 
 ---
 
@@ -180,7 +185,7 @@ These are the tools we can use right now on 14.10:
 | **kldstat/kldnext are absent slots** | sys 307/308/337 terminate the caller under the default `SIGSYS` disposition; with `SIG_IGN` installed every one returns -1 and the process survives (`docs/SYSCALL_ABSENT_VS_LETHAL.md`). Host-only syscalls, not hostile handlers. |
 | **AF_ROUTE sanitized** | Kernel zeroes all pointers in route messages. Relapse KASLR technique is dead on 14.10. |
 | **RDMSR blocked** | sys 626 and sys 567 return -1 for all MSR indices. |
-| **SMAP enforced** | No timing differentiation between mapped/unmapped kernel VA. |
+| **SMAP OFF in kernel context** | Timing side-channel from userland showed no differentiation (probe 56j), but external intel (collab-notes-14.00) confirms SMAP is OFF in kernel exec/ROP context — kernel gadgets CAN touch userland buffers. The Lua-side timing test was inconclusive, not proof of enforcement. |
 | **fork/rfork blocked** | `thr_create(430)` and `thr_new(455)` both work. `fork`, `rfork` stay blocked. |
 | **Sysent ends at 676** | 677 through 707 terminate the caller the way an absent slot does (thirty-one consecutive). 677 and 678 also take the game down with them. |
 | **Device ioctls reject everything** | Sony uses NID-hash command codes, not FreeBSD `_IOC` encoding. 13.60 NIDs don't work on 14.10. |
@@ -246,9 +251,27 @@ syscall at all, so none of these results are contradicted by it.
 
 These are the active leads, ranked by potential:
 
-### 1. ★ WebKit FontFaceSet UAF → V88 Self-Referential Forge → RIP Control (PRIMARY)
+### 1. ★★ SROP Chain → Kernel R/W (PRIMARY)
 
-**RIP control achieved on 14.00** (V59, upstream issue #168) via fontLoaded vtable dispatch through the WeakPtrImpl chain: `m_clients(+0x58) → HashTable → bucket[0] → WeakPtrImpl → m_ptr(+0x10) → Client → vtable → gadget`. V88 self-referential forge layout fully designed — a single 192B lane with no external Lane_VA needed.
+**SROP CONFIRMED on 14.10** (v315/v316, 2026-12-07). Arbitrary syscall execution via sigreturn-oriented programming. The WebKit FontFace UAF provides arbitrary userland R/W, JSType morph provides native function dispatch, and SROP provides arbitrary syscall execution. The chain:
+
+1. FontFace UAF → 192B ArrayBuffer reclaim → corrupted ArrayBuffer (OOB R/W via h0)
+2. TypedArray backing store redirect (rdr) → arbitrary userland read/write
+3. JSType morph → copy InternalFunction header → native dispatch (v312 ✅)
+4. Sigreturn via morph → ucontext_t frame at JSGlobalObject → SROP (v315/v316 ✅)
+5. SROP chain → multi-syscall from one trigger (v317, deployed)
+6. **NEXT:** returnable SROP, K2 syscall matrix, KASLR leak, kernel R/W
+
+**Key addresses (cross-boot stable):** JSGlobalObject = 0x10004fdb68, GOT at VT+0x106000, T389 (close) low12=0xC10, sigreturn stub = T389+0x19B0. Butterfly at JSGlobalObject+0x08 is DYNAMIC (read each boot).
+
+**External intel integrated (2026-12-07):**
+- KRECON: 14.10 sysctl surface mapped — 8 readable nodes, ZERO kernel pointers. Build r230171.
+- Kernel diff (13.60↔14.22): 31 fixes including struct file UAF, budget race, MSG_PEEK OOB, syscall gate detector.
+- Collab notes: **SMAP OFF** (kernel can touch userland), Clang CFI ON, UMA randomized. RTM_GET KASLR leak candidate (FreeBSD SA-26:05). Post-R/W: cap bit 62 at cred+0x60.
+
+### 2. WebKit FontFaceSet UAF → V88 Self-Referential Forge (FOUNDATION)
+
+The UAF that started it all. **RIP control achieved on 14.00** (V59, upstream issue #168). The exploit chain has since evolved past RIP control into full SROP:
 
 **Confirmed on 14.10:**
 - FontFaceSet::load() UAF heap leak (p563-html/p564-html): 192B ArrayBuffer reclaim, +0x58/+0x68 readable
@@ -315,18 +338,22 @@ This project has assessed 12+ FreeBSD CVEs against the 14.10 attack surface:
 
 ```mermaid
 graph LR
-    A["Hamidashi Creative<br/>(Artemis Engine)"] -->|modified save file| B["Lua 5.1 Loader<br/>TCP 9026"]
-    B -->|memory.* / syscall.*| C["Confirmed userland primitives<br/>Thread ROP, CClosure redirect,<br/>Heap R/W, arbitrary calls"]
-    C -->|"fault-code oracle: base per boot"| D["KASLR defeat<br/>image base and slide known<br/>(presence, not a read)"]
-    D -->|"needs a leak, not the base"| E["Kernel R/W<br/>not demonstrated"]
+    A["WebKit Browser<br/>(Safari 17.0)"] -->|FontFace UAF| B["Arbitrary R/W<br/>OOB + TypedArray redirect"]
+    B -->|JSType morph| C["Native Dispatch<br/>InternalFunction header copy"]
+    C -->|sigreturn stub| D["SROP ✅<br/>Arbitrary syscall execution"]
+    D -->|"chain + returnable"| E["Kernel R/W<br/>not demonstrated"]
     E -->|requires kernel R/W| F["Hypervisor bypass<br/>not demonstrated"]
+
+    G["Hamidashi Creative<br/>(Lua 5.1 Loader)"] -->|"fault-code oracle"| H["Kernel base per boot<br/>(presence, not content)"]
 
     style A fill:#2d5016,stroke:#4a8c2a,color:#fff
     style B fill:#2d5016,stroke:#4a8c2a,color:#fff
     style C fill:#2d5016,stroke:#4a8c2a,color:#fff
-    style D fill:#8b0000,stroke:#cd5c5c,color:#fff
+    style D fill:#2d5016,stroke:#4a8c2a,color:#fff
     style E fill:#8b0000,stroke:#cd5c5c,color:#fff
     style F fill:#8b0000,stroke:#cd5c5c,color:#fff
+    style G fill:#2d5016,stroke:#4a8c2a,color:#fff
+    style H fill:#665500,stroke:#998800,color:#fff
 ```
 
 ---
