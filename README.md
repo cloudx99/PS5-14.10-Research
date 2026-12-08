@@ -260,14 +260,19 @@ These are the active leads, ranked by potential:
 3. JSType morph → copy InternalFunction header → native dispatch (v312 ✅)
 4. Sigreturn via morph → ucontext_t frame at JSGlobalObject → SROP (v315/v316 ✅)
 5. SROP chain → multi-syscall from one trigger (v317, deployed)
-6. **NEXT:** returnable SROP, K2 syscall matrix, KASLR leak, kernel R/W
+6. **v324Y:** mprotect(PROT_EXEC) → EPERM. Sandbox blocks code execution via mprotect.
+7. **v325/v325b:** sendto on fds 3-30 ALL FAIL. Zero DGRAM sockets in WebProcess.
+8. **v326a-v327o:** JIT dual-mapping recon. VM found via SA→PT→Structure→VM chain. VM+0x28 (5.3TB) UNREADABLE. Entire 5-6TB VA inaccessible. **JIT injection DEAD.**
+9. **CURRENT (v327p):** SROP via morph dispatch — redirect morph's native function pointer from close→sigreturn, control globalObject→vmv (SROP frame). d2 layout dump deployed.
 
-**Key addresses (cross-boot stable):** JSGlobalObject = 0x10004fdb68, GOT at VT+0x106000, T389 (close) low12=0xC10, sigreturn stub = T389+0x19B0. Butterfly at JSGlobalObject+0x08 is DYNAMIC (read each boot).
+**Key addresses (cross-boot stable):** GOT at VT+0x106000, T389 (close) low12=0xC10, sigreturn stub = T389+0x19B0, VM at 0x10002dea50 (when SSID=3). JSGlobalObject is ASLR-dependent (NOT fixed across boots).
 
 **External intel integrated (2026-12-07):**
 - KRECON: 14.10 sysctl surface mapped — 8 readable nodes, ZERO kernel pointers. Build r230171.
 - Kernel diff (13.60↔14.22): 31 fixes including struct file UAF, budget race, MSG_PEEK OOB, syscall gate detector.
 - Collab notes: **SMAP OFF** (kernel can touch userland), Clang CFI ON, UMA randomized. RTM_GET KASLR leak candidate (FreeBSD SA-26:05). Post-R/W: cap bit 62 at cred+0x60.
+
+**30 platform constraints established** (see LOGBOOK.md for complete list): XOM confirmed, IBT enforced, mprotect EPERM, nanosleep disabled, sendto dead, JIT dual-mapping dead, binary scan exhausted, VM object graph exhausted.
 
 ### 2. WebKit FontFaceSet UAF → V88 Self-Referential Forge (FOUNDATION)
 
