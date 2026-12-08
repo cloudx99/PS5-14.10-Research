@@ -2,7 +2,7 @@
 
 Open community kernel exploit research on PlayStation 5 firmware **14.10**. This project attacks the PS5 security stack from two directions: a **Lua 5.1 loader** (TCP 9026, via game save exploit) for direct kernel/syscall research, and a **WebKit browser engine** targeting CVEs absent from the PS5's Safari 17.0 fork. 3326 probe scripts (2931 Lua, 66 JS, 329 HTML), 3472 result captures, 264 technical documents, 235+ merged PRs, 180+ documented dead ends, 58 research phases.
 
-> **Goal:** Userland code execution → kernel R/W → hypervisor bypass. Kernel read/write on 14.10 is **not demonstrated yet**. The Lua loader kernel attack surface is **exhausted**. **WebKit FontFace UAF is the active exploit vector**: arbitrary userland R/W, KASLR defeat, JSType morph native dispatch, and **SROP (sigreturn-oriented programming) CONFIRMED on device** — arbitrary syscall execution via crafted ucontext_t frames. SROP chain (multi-syscall from one trigger) in progress.
+> **Goal:** Userland code execution → kernel R/W → hypervisor bypass. Kernel read/write on 14.10 is **not demonstrated yet**. The Lua loader kernel attack surface is **exhausted**. **WebKit FontFace UAF is the active exploit vector**: arbitrary userland R/W, KASLR defeat, JSType morph native dispatch, and **SROP-via-morph dispatch CONFIRMED on device (v327q)** — arbitrary syscall execution via crafted ucontext_t frames at the TypedArray backing store. Next: return-to-JavaScript after SROP for syscall result exfiltration.
 
 ---
 
@@ -171,7 +171,7 @@ These are the tools we can use right now on 14.10:
 | **WebKit arbitrary userland R/W** | FontFace UAF → corrupted ArrayBuffer (OOB via h0) + redirectable TypedArray (varr via rdr). Read/write any userland address. PF=150, K=512, SZ=192. | walk0.html v312+ |
 | **JSType morph native dispatch** | Copy InternalFunction JSCell header (JSType=27) onto TypedArray → LLInt reads m_nativeFunctionForCall from +0x10 and calls it. Arbitrary native function dispatch. | walk0.html v312 |
 | **GOT mapping + stub table** | 389 GOT entries mapped. 16-byte syscall stub pattern: ENDBR64+mov eax,N+syscall+ret. stub(N) = T389 + (N-6)*16. Full RELRO confirmed (GOT is hardware read-only). | walk0.html v230-v280 |
-| **SROP (sigreturn-oriented programming)** | Sigreturn stub at T389+0x19B0 (SYS 417). Orbis frame: CS=0x43, SS=0x3B, mc_len=0x480, mc_fpformat=0x10002. ucontext_t at JSGlobalObject. v315: close(999) ✅. v316: getpid(20) ✅. Two distinct NRs consumed = definitive. | walk0.html v315/v316 |
+| **SROP (sigreturn-oriented programming)** | Sigreturn stub at T389+0x19B0 (SYS 417). Orbis frame: CS=0x43, SS=0x3B, mc_len=0x480, mc_fpformat=0x10002. v315/v316: frame at JSGlobalObject, close+getpid confirmed. **v327q: SROP-via-morph dispatch** — frame at vmv, sigreturn via nativeFunctionForCall redirect, arbitrary syscall execution confirmed (getpid ran, crashed at mc_rip=0xDEAD as designed). | walk0.html v315/v316/v327q |
 
 ---
 
