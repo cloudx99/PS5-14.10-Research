@@ -338,7 +338,7 @@ table.data td:first-child{color:var(--text);font-weight:600}
     <div class="nav-label">PROJECT RECORD</div>
     <nav id="nav">
       <a class="nav-link active" href="#overview" data-view="overview"><span>00</span><span>Overview</span><span>01</span></a>
-      <a class="nav-link" href="#timeline" data-view="timeline"><span>01</span><span>Timeline</span><span>43</span></a>
+      <a class="nav-link" href="#timeline" data-view="timeline"><span>01</span><span>Timeline</span><span>46</span></a>
       <a class="nav-link" href="#primitive" data-view="primitive"><span>02</span><span>Primitive</span><span>24</span></a>
       <a class="nav-link" href="#frame" data-view="frame"><span>03</span><span>Frame / dispatch</span><span>31</span></a>
       <a class="nav-link" href="#symbols" data-view="symbols"><span>04</span><span>Symbols / .dynamic</span><span>19</span></a>
@@ -377,19 +377,19 @@ table.data td:first-child{color:var(--text);font-weight:600}
 
     <section id="overview" class="view active" data-title="Overview">
       <div class="hero">
-        <div class="kicker"><span>COMPLETE PROJECT DOSSIER</span><span>2026-12-12</span><span>GOT388: DIRECT FN OVERWRITE ✅ · SCOPE REDIRECT ✅ · SROP STUB IDENTITY R19</span></div>
+        <div class="kicker"><span>COMPLETE PROJECT DOSSIER</span><span>2026-12-12</span><span>GOT388: DIRECT FN OVERWRITE ✅ · SCOPE REDIRECT rdi=SA: ROUTE CLOSED · SROP STUB IDENTITY OPEN (R19)</span></div>
         <h1>The complete<br><em>PS5 14.10</em> record.</h1>
-        <p>FontFace UAF → arbitrary R/W → JSType morph native dispatch (v312 ✅) → SROP entry (v315/v316 ✅) → <b>GOT388 pivot</b>: direct function overwrite on escape() (R11 ✅), scope redirect rdi=SA (R14 ✅), sigreturn stub identity probe (R15–R19). R18 C-X crash = first behavioral change from sig stub, but R19 GC-window crash requires tight scope-redirect pattern. Morph return-to-JS <b>BROKEN</b> (C33), but GOT388 bypasses morph entirely. 330+ probes, 100+ boots, 100+ dead ends. All 39 subagent questions answered. Open: stub identity confirmation (R19), mcontext field layout, mc_len value.</p>
+        <p>FontFace UAF → arbitrary R/W → JSType morph native dispatch (v312 ✅) → SROP entry (v315/v316, PARTIAL and confounded) → <b>GOT388 pivot</b>: direct function overwrite on escape() (R11 ✅), scope redirect rdi=SA (R14 ✅; rdi=SA route closed 2026-12-10, R866/R868), sigreturn stub identity probe (R15–R19). R18 C-X crash = first behavioral change from sig stub, but R19 GC-window crash requires tight scope-redirect pattern. Morph return-to-JS <b>BROKEN</b> (C33, PARTIAL - G4), but GOT388 bypasses morph entirely. 330+ probes, 100+ boots, 100+ dead ends. 39 subagent replies on file; SQ40 pending. Open: stub identity confirmation (R19), mcontext field layout, mc_len value, OOM-vs-canary (G11).</p>
         <div class="hero-tags">
-          <span class="tag green">USERLAND R/W: PROVEN</span>
-          <span class="tag green">NATIVE DISPATCH: PROVEN (v312)</span>
-          <span class="tag green">DIRECT FN OVERWRITE: PROVEN (R11)</span>
-          <span class="tag green">SCOPE REDIRECT rdi=SA: PROVEN (R14)</span>
-          <span class="tag" style="background:var(--lime-soft);color:var(--lime)">SROP ENTRY: CONFIRMED (v315/v316)</span>
+          <span class="tag green">USERLAND R/W: PROVEN (userland, beacon logs)</span>
+          <span class="tag green">NATIVE DISPATCH: PROVEN (dispatch, v312)</span>
+          <span class="tag green">DIRECT FN OVERWRITE: PROVEN (controlled arm, R11/A4)</span>
+          <span class="tag amber">SCOPE REDIRECT rdi=SA: CLOSED (R14-RDI)</span>
+          <span class="tag" style="background:var(--amber-soft);color:var(--amber)">SROP ENTRY: PARTIAL (v315/v316, confounded)</span>
           <span class="tag red">KERNEL R/W: NOT PROVEN</span>
           <span class="tag red">FULL JB: NOT PROVEN</span>
-          <span class="tag">LINEAGE: GOT388/SROP = LATEST</span>
-          <span class="tag">K2/GALBERIK: SEE TIMELINE</span>
+          <span class="tag">LINEAGE: GOT388/SROP (renderer) · K2/GALBERIK (syscall probe)</span>
+          <span class="tag">K2/GALBERIK: RTM_GET READ-ONLY LEAK</span>
         </div>
       </div>
 
@@ -397,33 +397,33 @@ table.data td:first-child{color:var(--text);font-weight:600}
         <div class="truth-main">
           <small>TRUTH GATE / READ THIS FIRST</small>
           <strong>There is no proven 100% jailbreak for PS5 14.10.</strong>
-          <span>Any full-JB claim needs artifacted kernel R/W + sandbox escape + persistence. Arbitrary userland R/W and native function dispatch are proven but do not satisfy those gates.</span>
+          <span>Any full-JB claim needs artifacted kernel R/W + sandbox escape + persistence. Arbitrary userland R/W and native function dispatch are proven but do not satisfy those gates. Grades are <b>PROVEN (scope, evidence form)</b>: repetition count never raises a grade, and a controlled arm outranks many uncontrolled logs.</span>
         </div>
-        <div class="truth-cell done"><small>USERLAND R/W</small><strong>PROVEN</strong></div>
-        <div class="truth-cell done"><small>NATIVE DISPATCH</small><strong>PROVEN (morph + GOT388)</strong></div>
-        <div class="truth-cell done"><small>SROP ENTRY</small><strong>PROVEN</strong></div>
+        <div class="truth-cell done"><small>USERLAND R/W</small><strong>PROVEN (userland, beacon logs)</strong></div>
+        <div class="truth-cell done"><small>NATIVE DISPATCH</small><strong>PROVEN (dispatch, v312 + A4 control)</strong></div>
+        <div class="truth-cell partial"><small>SROP ENTRY</small><strong>PARTIAL (v315/v316, confounded)</strong></div>
         <div class="truth-cell no"><small>KERNEL R/W</small><strong>NOT PROVEN</strong></div>
       </div>
 
       <div class="section-head">
         <div><span class="eyebrow">CURRENT SNAPSHOT</span><h2>What the project can actually claim</h2></div>
-        <p>Evidence labels are deliberate. “Proven” means a console artifact exists. “Partial” means a write, readback, or behavior only.</p>
+        <p>Evidence labels are deliberate: every grade names its scope and evidence form - <b>PROVEN (scope, evidence form)</b>. Repetition count never raises a grade; a controlled arm (A4: dead target faults, original returns, GOT388 returns) outranks many uncontrolled logs (A1). “Partial” is not ordinal - it spans a bare crash (B11) and a parsed leak (D6).</p>
       </div>
       <div class="grid g3">
         <article class="card searchable">
-          <div class="mini" style="color:var(--lime)">PROVEN / ARTIFACTED (90+ BOOTS)</div>
+          <div class="mini" style="color:var(--lime)">PROVEN (SCOPE, EVIDENCE FORM)</div>
           <h3>Primitives that survive scrutiny</h3>
           <ul class="list green">
-            <li>FontFace UAF → heap spray → CSS oracle (<code>readQ</code>, 48-bit arbitrary read, unlimited per boot).</li>
+            <li>FontFace UAF → heap spray → CSS oracle (<code>readQ</code>, 48-bit arbitrary read, unlimited per boot). <b>A1: many beacon logs, no control arm - userland only.</b></li>
             <li>TypedArray backing store redirect (<code>rdr/rdV</code>, raw byte read, no null truncation).</li>
             <li>OOB write via corrupted ArrayBuffer (<code>wr6</code>, 6-byte write).</li>
             <li>Userland ASLR defeat: VT leaked from UAF'd object; userland addresses derived. Not a kernel slide.</li>
             <li>GOT mapping: gBase = VT+0x106000, 389 entries, T389 = close (low12=0xC10, 90+ boots).</li>
-            <li>Syscall stub table: 16-byte stride, <code>stub(N) = T389 + (N-6)*16</code>.</li>
+            <li>Syscall stub table: 16-byte stride observed; <code>stub(N) = T389 + (N-6)*16</code> stays <b>UNVERIFIED</b> (only T389 and GOT[388] returned; T+0xE0/+0x110/+0x120/+0x210 crashed).</li>
             <li><b>JSType morph dispatch (v312)</b>: copy InternalFunction header onto TypedArray → LLInt calls native fn → <code>close()</code> dispatched ✅.</li>
-            <li><b>Sigreturn callable (v313)</b>: T389+0x19B0 (SYS 417) entered the kernel, crashed from garbage frame (not EINVAL).</li>
+            <li><b>Sigreturn stub dispatch (v313, entry-level) - PARTIAL, not proven</b>: T389+0x19B0 dispatched, crashed from a garbage frame. Stub identity and frame consumption are UNVERIFIED (P0 B2/B9); v315/v316 entry evidence is confounded by the morph-path breakage (morph crashes even with GOT388). G11 (OOM vs canary) unresolved.</li>
             <li><b>Direct function overwrite (R11 ✅)</b>: overwrite escape()'s NativeExecutable <code>m_function</code> (+0x20) with a GOT stub address. JSC uses the real thunk/scope/return mechanism. No morph needed.</li>
-            <li><b>Scope redirect rdi=SA (R14 ✅)</b>: overwrite escape's <code>m_scope</code> (+0x10) to point at SA. PS5's scope walk does NOT check JSType — walks m_next until NULL. SA+0x10=0 terminates the walk → rdi=SA on native call. Gives sigreturn(SA) where frame is at SA.</li>
+            <li><b>Scope redirect rdi=SA (R14, later CLOSED)</b>: overwrite escape's <code>m_scope</code> (+0x10) to point at SA. PS5's scope walk does NOT check JSType — walks m_next until NULL. SA+0x10=0 terminates the walk → rdi=SA on native call. R866/R868 then showed m_scope=SA crashes even for GOT388; no survivable rdi=SA call (R14-RDI).</li>
             <li>JSGlobalObject observed at 0x10004fdb68; cross-boot stability is NOT established (other observations: 0x10004f8d68 / 0x10004fe868). Re-read live; butterfly dynamic at +0x08.</li>
           </ul>
         </article>
@@ -431,9 +431,9 @@ table.data td:first-child{color:var(--text);font-weight:600}
           <div class="mini" style="color:var(--amber)">IN PROGRESS</div>
           <h3>Active work and unresolved items</h3>
           <ul class="list amber">
-            <li><b>GOT388 SROP via direct fn overwrite (R11–R19)</b>: bypasses morph entirely. escape()'s m_function overwritten with stub address, m_scope redirected to SA → rdi=SA on call. R15–R17: 20+ mc_len values across 3 mcontext layouts ALL returned normally (no behavioral change). R18: mo=0 caused <b>C-X crash</b> — first behavioral change from sig stub (canary call threw). R19: stub identity diagnostic — does T389+0x19B0 write to [rdi]? GC-safe tight scope redirect pattern. <b>Stub identity and mcontext layout remain OPEN.</b></li>
-            <li><b>Morph dispatch BYPASSED</b>: C33 (return crash) and C32 (single sigreturn) no longer block — GOT388 uses real JSC thunk mechanism via escape() overwrite, not morph. Morph path retained as fallback.</li>
-            <li><b>Mcontext field layout UNRESOLVED</b>: R15–R16 used mc_rip at +0xB0 (PS5 model); R17 used +0xC0 (FreeBSD 11 standard); R18 used mo=0 (no ucontext header). R18 C-X suggests mo=0 may be correct but mc_rip offset within mcontext still unknown.</li>
+            <li><b>GOT388 SROP via direct fn overwrite (R11–R19)</b>: bypasses morph entirely. escape()'s m_function overwritten with stub address, m_scope redirected to SA → rdi=SA on call. R15–R17: 20+ mc_len values across 3 mcontext layouts ALL returned normally (no behavioral change). R18: mo=0 caused <b>C-X crash</b> — first behavioral change from sig stub (canary call threw). R19: stub identity diagnostic — does T389+0x19B0 write to [rdi]? GC-safe tight scope redirect pattern. <b>Stub identity and mcontext layout remain OPEN.</b> <b>Follow-ups (2026-12-10):</b> only T389 and GOT[388] returned through the varr.pi oracle; the morph path never returned; rdi=SA route CLOSED; hang canary closed; GOT addrof scan found no pointer candidate. Every post-FIRE fast restart is OOM-consistent (<b>G11 OOM vs canary: UNRESOLVED</b>), so no frame-consumption claim is available.</li>
+            <li><b>Morph dispatch BYPASSED</b>: C33 (return crash) no longer blocks the GOT388 path (C32 still stands: one sigreturn per thread) — GOT388 uses real JSC thunk mechanism via escape() overwrite, not morph. Morph path retained as fallback.</li>
+            <li><b>Mcontext field layout UNRESOLVED</b>: R15–R16 used mc_rip at +0xB0 (PS5 model); R17 used +0xC0 (FreeBSD 11 standard); R18 used mo=0 (no ucontext header). R18 C-X suggests mo=0 may be correct but mc_rip offset within mcontext still unknown. <b>G2 open</b>: SA+0x10 vs SA+0x40 (and GO+0x10/+0x40) all read back; none discriminating - neither base is marked correct. <b>G3 open</b>: syscall at T389+0x08 vs +0x09 (P0 B5) still contested; only the 16-byte stride is confirmed.</li>
             <li>Post-SROP: renderer sandbox boundary unmapped. Syscall capability matrix not enumerated.</li>
             <li>Post-SROP: kernel pointer leak path unknown from WebProcess context.</li>
             <li>14.10 hypervisor S3-resume status still contested.</li>
@@ -443,13 +443,14 @@ table.data td:first-child{color:var(--text);font-weight:600}
           <div class="mini" style="color:var(--red)">UNPROVEN / NOT PRESENT</div>
           <h3>What a jailbreak still needs</h3>
           <ul class="list red">
-            <li><s>SROP entry</s> — ✅ v315/v316. <s>SROP via morph entry</s> — ✅ v327q. <s>Direct fn overwrite</s> — ✅ R11. <s>Scope redirect rdi=SA</s> — ✅ R14. <b>Register install / categorical side effect — UNPROVEN.</b></li>
+            <li><s>Direct fn overwrite</s> — ✅ R11. <b>SROP entry (v315/v316, v327q) — PARTIAL: entry-level only; register install / categorical side effect UNPROVEN.</b> <b>Scope redirect rdi=SA — CLOSED (R14-RDI: crashes even for GOT388).</b></li>
             <li><b>Stub identity</b> — T389+0x19B0 assumed to be sigreturn (SYS 417). R15–R18 show it returns normally for all mc_len values (consistent with EINVAL or nosys). R19 tests whether it writes to [rdi]. <b>UNCONFIRMED.</b></li>
-            <li>K2 syscall matrix (batch safe calls per SR1/SR2 methodology).</li>
-            <li>RTM_GET KASLR leak (FreeBSD SA-26:05, if sandbox allows PF_ROUTE socket).</li>
+            <li>K2 syscall matrix (PARTIAL: batches 1–4 ran; no kernel write; errno not dereferenced).</li>
+            <li>RTM_GET KASLR leak — read-only leak PROVEN on our unit (E4: read-only info leak; 0x1c8 bytes: kernel text, stack, canary; slide measured). D6 PARTIAL: reliable leak, no RVA - the gap is an RVA, not credibility. Cross-unit PR #350 repeats are corroboration with unverified provenance, not a stronger artifact. Not kernel R/W.</li>
             <li>Arbitrary syscall execution from WebProcess (requires SROP).</li>
             <li>Kernel pointer leak from the renderer sandbox.</li>
             <li>Kernel read/write at chosen supervisor addresses.</li>
+            <li>Plaintext 14.10 kernel image + symbols — <b>BLOCKED</b>: the local PUP is encrypted SLB2/SELF and the extracted kernel.bin is opaque (P0 D5).</li>
             <li>Renderer sandbox escape / cross-process capability change.</li>
             <li>Hypervisor bypass or equivalent kernel privilege path.</li>
             <li>Persistence across restart and a reproducible full chain.</li>
@@ -459,21 +460,21 @@ table.data td:first-child{color:var(--text);font-weight:600}
       </div>
 
       <div class="section-head">
-        <div><span class="eyebrow">LATEST STATE</span><h2>GOT388: direct fn overwrite + scope redirect SROP (R11–R19)</h2></div>
-        <p><b>New approach bypasses morph entirely.</b> Overwrite escape()'s m_function with a GOT stub and m_scope with SA → rdi=SA on every call. JSC's real thunk mechanism handles dispatch. C33 (morph return crash) no longer blocks. R18 C-X = first behavioral change from the sig stub. R19 tests stub identity: does T389+0x19B0 write to [rdi]?</p>
+        <div><span class="eyebrow">LATEST STATE</span><h2>GOT388 direct fn overwrite (R11–R19) + K2/galberik kernel probe</h2></div>
+        <p><b>Two parallel lines.</b> Renderer: GOT388 direct fn overwrite (R11–R19) bypasses morph, but the rdi=SA scope redirect was later closed (R866/R868) and R19 stub identity is still open. Kernel probe: the galberik-userland chain completed on this unit and the K2 matrix ran batches 1–4; AF_ROUTE RTM_GET produced a read-only kernel text/stack/canary leak with a measured slide - reliable but slide-only: it lacks an RVA, not credibility; no kernel write, and the 14.10 PUP stays opaque (P0 D5/D6). The parallel Packed-Winnerview chain reaches SPLIT_TARGET every boot but is blocked at mk=0 (WeakPtr shape marker); a ~230-file Telegram community corpus check found no kernel primitive and exactly one 14.10 reference (kstuff.elf firmware table).</p>
       </div>
       <div class="grid g2">
         <article class="card searchable" style="border:2px solid var(--cyan)">
-          <div class="mini" style="color:var(--cyan)">GOT388 / R11–R19 / 2026-12-09</div>
+          <div class="mini" style="color:var(--cyan)">GOT388 / R11–R19 / 2026-12-09 · FOLLOW-UPS 2026-12-10</div>
           <h3>Direct fn overwrite + scope redirect</h3>
           <p><b>R11</b>: overwrite escape()'s NativeExecutable <code>m_function</code> (+0x20) with pollStub. escape('x') calls poll() via JSC's real thunk. <b>PROVEN.</b><br>
-          <b>R14</b>: overwrite escape's <code>m_scope</code> (+0x10) → SA. PS5 scope walk ignores JSType, walks m_next until NULL. SA+0x10=0 terminates → rdi=SA. <b>PROVEN.</b><br>
+          <b>R14</b>: overwrite escape's <code>m_scope</code> (+0x10) → SA. PS5 scope walk ignores JSType, walks m_next until NULL. SA+0x10=0 terminates → rdi=SA. <b>Later CLOSED (R866/R868): m_scope=SA crashes even for GOT388.</b><br>
           <b>R15–R17</b>: SROP attempts with mo=0x10. 20+ mc_len values across old (+0xB0) and standard (+0xC0) mc_rip offsets. ALL returned normally — wrong offsets or wrong mc_len.<br>
           <b>R18</b>: mo=0 (no ucontext header). <b>C-X crash</b> — canary call threw instead of returning. First behavioral change in 4 iterations. Likely: sigreturn executed but mc_rip at wrong mcontext offset → jump to 0 → SIGSEGV. OR: SROP writes past 192B buffer corrupted heap.<br>
           <b>R19</b>: stub identity diagnostic. Write known pattern to SA, call stub with rdi=SA, read back. If SA changed → stub writes to [rdi] → NOT sigreturn. GC-safe: scope redirect in 3-line window only.</p>
           <div class="grid g2" style="margin-top:13px">
             <div class="stat green" style="padding:13px"><strong>R11 ✅</strong><span>DIRECT FN OVERWRITE</span></div>
-            <div class="stat green" style="padding:13px"><strong>R14 ✅</strong><span>SCOPE REDIRECT rdi=SA</span></div>
+            <div class="stat" style="padding:13px;border-color:var(--red)"><strong style="color:var(--red)">R14 CLOSED</strong><span>rdi=SA ROUTE</span></div>
             <div class="stat" style="padding:13px;border-color:var(--amber);margin-top:6px"><strong style="color:var(--amber)">R18 C-X</strong><span>FIRST BEHAVIORAL CHANGE</span></div>
             <div class="stat" style="padding:13px;border-color:var(--cyan);margin-top:6px"><strong style="color:var(--cyan)">R19</strong><span>STUB IDENTITY DIAGNOSTIC</span></div>
           </div>
@@ -499,14 +500,14 @@ table.data td:first-child{color:var(--text);font-weight:600}
           <div class=”side”><small>v312</small><strong>Direct stub dispatch via morph, T374 irrelevant</strong></div>
         </div>
         <div class=”conflict searchable” style=”opacity:.5”>
-          <div class=”side”><small>SYS CALL OFFSET</small><strong>RESOLVED: 16-byte stub layout confirmed</strong></div>
-          <div class=”vs”>✅</div>
+          <div class=”side”><small>SYS CALL OFFSET</small><strong>PARTIAL: 16-byte stride confirmed; syscall at +0x08 vs +0x09 OPEN (G3)</strong></div>
+          <div class=”vs”>⚠</div>
           <div class=”side”><small>v230+</small><strong>ENDBR64(4)+mov(5)+syscall(2)+ret(1)+pad(4) = 16</strong></div>
         </div>
         <div class=”conflict searchable” style=”opacity:.5”>
-          <div class=”side”><small>GOT[415]</small><strong>SUPERSEDED — sigreturn at T389+0x19B0</strong></div>
+          <div class=”side”><small>GOT[415]</small><strong>SUPERSEDED — T389+0x19B0 assumed sigreturn (UNVERIFIED, B2)</strong></div>
           <div class=”vs”>✅</div>
-          <div class=”side”><small>v313</small><strong>Stub table: T389+(N-6)*16. SYS 417 = T389+0x19B0</strong></div>
+          <div class=”side”><small>v313</small><strong>Stub formula T389+(N-6)*16 is UNVERIFIED; SYS 417 = T389+0x19B0 is assumed</strong></div>
         </div>
         <div class=”conflict searchable” style=”opacity:.5”>
           <div class=”side”><small>GO ADDRESS</small><strong>NOT FIXED: three observed values; re-read live</strong></div>
@@ -531,7 +532,7 @@ table.data td:first-child{color:var(--text);font-weight:600}
         <div class=”conflict searchable”>
           <div class=”side”><small>STUB T389+0x19B0</small><strong>Assumed sigreturn (SYS 417) — UNCONFIRMED</strong></div>
           <div class=”vs”>⚠</div>
-          <div class=”side”><small>R15–R19</small><strong>20+ mc_len values all returned. R18 C-X = first change. R19 tests write-to-[rdi] identity.</strong></div>
+          <div class=”side”><small>R15–R19</small><strong>20+ mc_len values all returned. R18 C-X = first change. R19 tests write-to-[rdi] identity. v315/v316 entry evidence confounded (morph crashes even at GOT388); G11 OOM-vs-canary unresolved.</strong></div>
         </div>
       </div>
     </section>
@@ -594,7 +595,7 @@ const timeline = [
   {date:"2026-11-30", code:"Q8G–Q8H", status:"partial", tags:["dispatch","dead"], title:"XOM total, prologue survey, slot 388 safe and slot 386 crashes", body:"Confirmed XOM across the relevant text and attempted to read syscall prologues. Slot 388 survived; slot 386 crashed. The prologue plan failed because text is execute-only."},
   {date:"2026-11-30", code:"Q8I–Q8L", status:"dead", tags:["dead","memory"], title:"mprotect->RWX chain fails; nanosleep timing route blocked", body:"The mprotect/shellcode chain failed at FIRE+cash. Q8L established nanosleep as blocked/no-op in this context, which retired timing-only sleep oracles. This is a key dead end."},
   {date:"2026-11-30", code:"Q12V", status:"done", tags:["dispatch"], title:"Dispatch chain proven; GOT[415] claimed as sigreturn", body:"The foreign-call dispatch chain was proven and GOT[415] was identified as sigreturn in this round. Q198E later disputed that identification: T415 was not libkernel and the “sigreturn self-loop” was never a sigreturn test."},
-  {date:"2026-12-01", code:"Q128–Q129", status:"done", tags:["frame"], title:"SROP proven: CPU jumps to controlled RIP at 0xDEAD0000", body:"GOT[415] was isolated as sigreturn in Q128. Q129 produced the decisive SROP artifact: the CPU jumped to a controlled RIP and crashed at 0xDEAD0000. This proves frame control, not a clean return or kernel access."},
+  {date:"2026-12-01", code:"Q128–Q129", status:"done", tags:["frame"], title:"Frame control: CPU jumps to controlled RIP at 0xDEAD0000", body:"GOT[415] was isolated as sigreturn in Q128. Q129 produced the decisive SROP artifact: the CPU jumped to a controlled RIP and crashed at 0xDEAD0000. This proves frame control, not a clean return or kernel access."},
   {date:"2026-12-01", code:"Q137", status:"done", tags:["frame"], title:"JSC frame header clobber boundary: +0x00–+0x37 overwritten, +0x38 survives", body:"Mapped which JSC frame header slots can be overwritten. Seven slots from +0x00 through +0x37 are clobbered; everything at or above +0x38 survives. This set the safe boundary for later frames."},
   {date:"2026-12-01", code:"Q142–Q144", status:"dead", tags:["frame","dead"], title:"Double SROP fails; CallerFrame walk crashes", body:"The first double-SROP attempt failed and CallerFrame walking crashed. This forced the pivot to a writable fixed JSC CodeBlock target instead of walking the native stack."},
   {date:"2026-12-01", code:"Q146–Q149", status:"dead", tags:["frame","dead"], title:"VM object exhausted; no native stack pointer; GOT write-to-rdi negative", body:"768 bytes of the VM object plus three pointer chains produced no native stack pointer. GOT[387–414] all survived dispatch but none wrote to ExecState+0x00/+0x08. Native-stack hunting via VM is dead."},
@@ -634,21 +635,21 @@ const timeline = [
   {date:"2026-12-07", code:"v314", status:"dead", tags:["probe","dead"], title:"OOB heap corruption from length hack writes past 192-byte backing store", body:"Wrote the ucontext_t frame to vmv (the corrupted TypedArray). Writes past offset 0xBF corrupted adjacent GC objects — the backing store is only 192 bytes but the length hack makes varr think 16 MB. Frame must go to a large, safe allocation. Dead end #91."},
   {date:"2026-12-07", code:"v314b", status:"done", tags:["probe","frame"], title:"Frame at JSGlobalObject: safe, large allocation", body:"Moved the ucontext_t frame to JSGlobalObject (0x10004fdb68). JSGlobalObject is a large GC allocation (~1 KB), safe from the OOB corruption trap. Frame writes land in the object's property storage."},
   {date:"2026-12-07", code:"v314c", status:"dead", tags:["probe","dispatch","frame","dead"], title:"SROP diagnostic with wrong values — SUPERSEDED by v315", body:"Used stock FreeBSD CS=0x33, SS=0x2B, mc_len=0x320 and nanosleep as oracle. SR6 consensus: Orbis uses CS=0x43, SS=0x3B, mc_len=0x480; nanosleep was historically no-op in renderer. Dead ends #92 (stock FreeBSD values) and #93 (nanosleep oracle)."},
-  {date:"2026-12-07", code:"v315", status:"done", tags:["probe","dispatch","frame"], title:"SROP entry confirmed — close(999) with Orbis frame consumed by sigreturn", body:"SR6 fixes applied: CS=0x43, SS=0x3B, mc_len=0x480, mc_fpformat=0x10002. Oracle: close(999) → EBADF (not nanosleep). mc_rip=T+9 (syscall instruction). RESULT: BOOT SC E4 PRE FRM WR GO → crash → BOOT (1.97s). No RET, no DONE. Sigreturn consumed the frame. Entry confirmed; register install not independently observed."},
+  {date:"2026-12-07", code:"v315", status:"partial", tags:["probe","dispatch","frame"], title:"SROP entry-level evidence — close(999) with Orbis frame, no RET", body:"SR6 fixes applied: CS=0x43, SS=0x3B, mc_len=0x480, mc_fpformat=0x10002. Oracle: close(999) → EBADF (not nanosleep). mc_rip=T+9 (syscall instruction). RESULT: BOOT SC E4 PRE FRM WR GO → crash → BOOT (1.97s). No RET, no DONE. Entry-level evidence only: frame consumption and register install are not independently observed (P0 B9/B11)."},
   {date:"2026-12-07", code:"v316", status:"done", tags:["probe","dispatch","frame"], title:"SROP getpid(20) entry confirmation — two distinct NRs both consumed", body:"Same Orbis frame, NR=20 (getpid) instead of NR=6 (close). RESULT: identical GO→crash (1.99s), no RET. Two different syscalls consumed by sigreturn = entry-level proof. Register install still unproven."},
-  {date:"2026-12-07", code:"v317g", status:"done", tags:["probe","dispatch","frame","chain"], title:"SROP CHAIN CONFIRMED: getpid→sigreturn→close(998)", body:"3-syscall chain from one trigger. v317→v317f failed (6 iterations: GC killed backing store, inline morph hit JIT type cache). v317g fix: no null sweep + setTimeout(0). GO→crash (2.23s), no RET. Proves multi-frame SROP chaining on 14.10."},
+  {date:"2026-12-07", code:"v317g", status:"dead", tags:["probe","dispatch","frame","chain","dead"], title:"SROP chain v317g: CONTESTED/DEAD under C32", body:"3-syscall chain once reported from one trigger. v317→v317f failed (6 iterations: GC killed backing store, inline morph hit JIT type cache). v317g fix: no null sweep + setTimeout(0). GO→crash (2.23s), no RET. Later v327s-c/v327t showed Orbis blocks chained sigreturn per thread (C32); P0 G7 marks v317g contested/dead: do not use as proof."},
   {date:"2026-12-07", code:"INTEL", status:"done", tags:["panel","intel"], title:"External intel integrated: KRECON, kernel diff, collab notes", body:"KRECON: 14.10 build r230171, sysctl surface mapped (8 readable nodes, ZERO kernel pointers), proc8 returns SceNKWebProcess record. Kernel diff: 31 fixes (13.60↔14.22) including syscall gate detector (Fix #27), struct file UAF (#3), budget race (#4), MSG_PEEK OOB (#8). Collab notes: SMAP OFF, Clang CFI ON, UMA randomized, RTM_GET KASLR leak (SA-26:05), cap bit 62 at cred+0x60 for privilege escalation."},
   {date:"2026-12-07", code:"v322h", status:"done", tags:["probe","primitive"], title:"XOM confirmed: code pages execute-only (AMD PKU/PKRU)", body:"Arbitrary read of code pages → OOM (not data, not crash). Data pages readable, code pages execute-only. ROP gadget scanning is DEAD. Proof: reading a known-code address triggers protection fault, not a data crash."},
   {date:"2026-12-07", code:"v324k-P", status:"dead", tags:["probe","frame","dead"], title:"ALL writes to JSGlobalObject cause OOM (5/5 failures)", body:"v324k through v324P: every approach to write the SROP frame at JSGlobalObject failed with OOM. Root cause: rdr writes d2+0x10 (m_vector) to point at JSG — concurrent GC marker sees m_vector at a GC object instead of malloc buffer → validation failure → OOM. h0 OOB to JSG also fails (GC reads pointer fields → data race). JSGlobalObject is DEAD as a frame target."},
   {date:"2026-12-08", code:"v324R", status:"done", tags:["probe","frame","dispatch"], title:"ARCHITECTURAL PIVOT: minimal morph + frame at vmv", body:"BREAKTHROUGH. 1-byte JSType change (d2+0x05 from 0x28 to 0x1B) keeps TypedArray StructureID. GC scans d2 as TypedArray → does NOT follow d2+0x28 (m_globalObject). m_globalObject = vmv (non-GC malloc). Frame at vmv via h0 direct OOB writes. Only 1 rdr cycle (GOT read). Eliminates ALL v324k-P GC race OOMs."},
-  {date:"2026-12-08", code:"v324V", status:"done", tags:["probe","dispatch"], title:"Minimal morph validated: OK389 + RET", body:"1-byte JSType morph + close dispatch. Result: OK389 + RET — morph dispatch works with TypedArray StructureID retained. GC does NOT follow d2+0x28 when StructureID says TypedArray. Clean return."},
+  {date:"2026-12-08", code:"v324V", status:"done", tags:["probe","dispatch"], title:"Minimal morph validated: OK389 + RET", body:"1-byte JSType morph + close dispatch. Result: OK389 + RET — morph dispatch works with TypedArray StructureID retained. GC not following d2+0x28 is inferred, not GC-traced (P0 SQ24). Clean return."},
   {date:"2026-12-08", code:"v324W", status:"dead", tags:["probe","dead"], title:"nanosleep DISABLED on PS5 — crash ~2s", body:"Minimal morph + nanosleep(5s) stub at T+0xEA0 (SYS 240). Crash ~2s. User confirmed nanosleep is disabled on PS5. Standing constraint: do not use syscall 240."},
-  {date:"2026-12-08", code:"v324X", status:"done", tags:["probe","frame"], title:"FRAME VALIDITY CONFIRMED: mc_len=0x480, mc_fpformat=0x10002 ✅", body:"Minimal morph + close SROP at vmv with Orbis values. Spillover readback: mc_len at vmv+0xD8, mc_fpformat at vmv+0xE0. RESULT: T=0x81973ec10, VOFF=0xC0, MCLEN=0x480 ✓, FPFMT=0x10002 ✓. Spillover writes work via h0 OOB. VOFF=0xC0 = exactly one 192-byte allocation. FRAME IS STRUCTURALLY VALID. EINVAL ruled out."},
+  {date:"2026-12-08", code:"v324X", status:"partial", tags:["probe","frame"], title:"FRAME VALUES WRITTEN AND READ BACK: mc_len=0x480, mc_fpformat=0x10002", body:"Minimal morph + close SROP at vmv with Orbis values. Spillover readback: mc_len at vmv+0xD8, mc_fpformat at vmv+0xE0. RESULT: T=0x81973ec10, VOFF=0xC0, MCLEN=0x480 ✓, FPFMT=0x10002 ✓. Spillover writes work via h0 OOB. VOFF=0xC0 = exactly one 192-byte allocation. This proves the write/readback, not kernel acceptance (P0 B7); EINVAL is not ruled out (LEN-CTL: invalid mc_len also crashes)."},
   {date:"2026-12-08", code:"v324Y", status:"dead", tags:["probe","frame","dead"], title:"mprotect EPERM — sandbox blocks PROT_EXEC ❌", body:"mprotect(page_base,0x4000,PROT_RWX=7) via SROP at vmv. T=0x83ae3ec10, all frame values correct. OOM 2.17s after GO, no UDP packet. Third oracle: mprotect returned EPERM from WebProcess sandbox. ret→vmv+0x60 (NX data page) → page fault. CONSTRAINT: shellcode on data pages is DEAD. Need ROP-only syscall chain."},
   {date:"2026-12-08", code:"v325/v325b", status:"dead", tags:["probe","dead"], title:"sendto on existing renderer fds 3–30: ALL FAIL ❌", body:"Tested sendto() on all 28 renderer fds (3–30). Zero UDP received on port 4444. WebKit2 multi-process arch: network sockets in Network Process, renderer has only IPC pipes/unix sockets/eventfds. sendto-on-existing-fds path is DEAD."},
   {date:"2026-12-08", code:"v326a-v326w", status:"done", tags:["probe","primitive"], title:"JSGlobalObject recon + VM discovery chain", body:"Confirmed JSGlobalObject=192B (v326w). Found VM via SA→PT(+0x58)→Structure(SID≤10,JSType=0)→VM(+0x08). VM at 0x10002dea50 (STABLE when SSID=3). VT=VM+0x00 (vtable pointer). Binary .data/.bss: zero heap pointers. L2's 6TB ptrs = XOM JIT code (dead). readQ oracle DEAD after expand()."},
   {date:"2026-12-08", code:"v327i-v327n", status:"done", tags:["probe","primitive"], title:"MarkedBlock/VM deep scan", body:"MarkedBlock has NO inline m_vm (v327i). VM+0x28 (5.3TB) UNREADABLE — entire 5-6TB VA inaccessible (v327n). JIT dual-mapping injection DEAD."},
-  {date:"2026-12-08", code:"v327q", status:"done", tags:["probe","dispatch","frame"], title:"SROP via morph dispatch — entry confirmed", body:"Write sigreturn stub to d2+0x10, vmv to d2+0x28, morph JSType, call varr(). Sigreturn reads frame from RDI → syscall entry confirmed (getpid frame → GO+noRET → page crash). Register install/oracle still unproven. CONSTRAINT 31: single sigreturn per morph dispatch confirmed."},
+  {date:"2026-12-08", code:"v327q", status:"partial", tags:["probe","dispatch","frame"], title:"SROP via morph dispatch — entry-level evidence only", body:"Write sigreturn stub to d2+0x10, vmv to d2+0x28, morph JSType, call varr(). Frame read from RDI → syscall entry evidence (getpid frame → GO+noRET → page crash); no external oracle. Register install/oracle still unproven (P0 B11). CONSTRAINT 31: single sigreturn per morph dispatch confirmed."},
   {date:"2026-12-08", code:"v327s-c/v327t", status:"dead", tags:["probe","dispatch","dead"], title:"Chained sigreturn ABSOLUTELY DEAD ❌", body:"Orbis kernel blocks chained sigreturn per-thread, not just consecutive. v327s-c: sigreturn→sigreturn crashed. v327t: sigreturn→getpid→sigreturn crashed. Only ONE sigreturn per morph dispatch. CONSTRAINT 32."},
   {date:"2026-12-08", code:"v327u-v327y-b", status:"dead", tags:["probe","dispatch","dead"], title:"Morph dispatch return-to-JS BROKEN — all hypotheses exhausted ❌", body:"7 probes (v327u through v327y-b) all crash on RETURN from native call. Ruled out: d2+0x28 value (v327u/v/y), d2+0x20 NULL (v327y-b), payload complexity (v327w), try/catch (v327w), closures (v327w), allocations (v327v-b), GC during morph (v327x D3). Morph+restore without call = SAFE. Calling varr() while morphed = CRASH. v324V era returned cleanly — regression is real. CONSTRAINT 33. See OPEN QUESTION in dossier."},
   {date:"2026-12-09", code:"v329p", status:"partial", tags:["probe","dispatch","frame"], title:"SROP via corrected morph dispatch — JSFunction dispatch chain", body:"NEW DISPATCH: d2+0x05=0x1B morph, d2+0x18=R3+0x100 (fake ExecutableBase), R3+0x108=SIG (sigreturn stub). varr() dispatches as JSFunction: LLInt reads m_executable from d2+0x18, reads code entry from executable+0x08, calls code entry. SA as the SROP frame at SA+0xC0. Beacon: SA=0x10008ac900, VT=0x83e281b28, R3=0x10008a96f8, T=0x8289cec10, FD=0x6, FIRE reached, page crash ~2s later. No NOPE = dispatch entered. Crash consistent with C36 (RSP on heap). Write(6,...) delivery to beacon server unconfirmed — raw bytes into TLS session."},
@@ -729,7 +730,7 @@ const timeline = [
 {date:"2026-12-11", code:"OOM-002", status:"hypothesis", tags:["oom","spray","unproven","community-claim"], title:"Spray-too-large root cause is a hypothesis, not evidence", body:"FACE_CARRIER_COUNT=2000 + STREAM_PAIR_COUNT=1700 + stage buffer 0x20000 + DOM/CSS claimed to exceed per-page heap limit. Counter-evidence: 2026-12-10 log got 5 hits with this exact spray, so large spray is not categorically blocking."},
 {date:"2026-12-11", code:"OOM-003", status:"tested-negative", tags:["oom","calibration","spray-reduction"], title:"Smaller spray broke calibration; 0 hits not attributable to OOM", body:"faces=1200/pairs=1000: winner shifted 894/901/931, WINNER_ANCHOR=41 invalid, EARLY indices require recalibration, hit rate 0%. Reduction destabilizes heap layout; OOM causation unproven."},
 {date:"2026-12-11", code:"OOM-004", status:"untested", tags:["oom","calibration","fix"], title:"+-1 tolerance fix applied but not yet tested", body:"Math.abs(idx-expected)>1 tolerance, plan rebuild from actual idx, +1 overcorrection reverted. Forgiving only if winner stays within +-1 of anchor; blocked from testing because OOM prevents runs (2026-12-11 log)."},
-{date:"2026-12-11", code:"OOM-005", status:"observed", tags:["oom","log","2026-12-11","pre-srop"], title:"2026-12-11 log: 10 attempts, 0 hits, OOM preventing runs", body:"galberik_host_20261211_014827.log (602 lines): lines 32-302 drift +1 (got=N+1 want=N); lines 362-601 drift -1 (overcorrected); +-1 fix not yet tested. Runs fail before reaching exploit (pre-SROP)."},
+{date:"2026-12-11", code:"OOM-005", status:"observed", tags:["oom","log","2026-12-11","pre-srop"], title:"2026-12-11 log: 0 hits, OOM preventing runs (602-line snapshot)", body:"galberik_host_20261211_014827.log at the 602-line snapshot: lines 32-302 drift +1 (got=N+1 want=N); lines 362-601 drift -1 (overcorrected); +-1 fix not yet tested. Runs fail before reaching exploit (pre-SROP). The file later grew to 2212 lines / 50 VERDICTs with 0 pivots and 0 pid successes, so the attempt count is a snapshot."},
 {date:"2026-12-10", code:"OOM-006", status:"observed", tags:["oom","log","2026-12-10","userland","hit-rate"], title:"2026-12-10 log: ~320 attempts, 5 hits (~1.5%), all pre-SGDT", body:"galberik_host_20261210_125249.log (10096 lines): last hit line 4743 PID=1341 mmap=0x200b48000; userland only (uid=1, sandboxed=1); new SGDT payload 0 hits. Large spray did not prevent all hits."},
 {date:"2026-12-11", code:"OOM-007", status:"contradicted", tags:["oom","contradiction","metrics"], title:"Trigger rate conflict ~5% vs ~1.5%", body:"What Works claims WebKit exploit triggers ~5% of attempts; 2026-12-10 log shows ~1.5% (5/320). One is mismeasured or conditions differ."},
 {date:"2026-12-08", code:"OOM-008", status:"confounded", tags:["oom","post-fire","canary","v324Y"], title:"Post-FIRE OOM and canary fault are indistinguishable", body:"v324Y recorded OOM 2.17s after GO (mprotect SROP, EPERM, no UDP). Console Out of Memory after FIRE (P0 G11). Beacons alone cannot separate OOM kill from canary fault; crash RIP or OOM-proof oracle required. Separate claim from pre-SROP spray OOM."},
@@ -750,7 +751,10 @@ const timeline = [
 {date:"2026-12-11", code:"UI-DRIFT-FIX", status:"partial", tags:["primitive"], title:"arw.js +-1 drift tolerance applied (awaiting hit)", body:"Fix: Math.abs(idx-expected)>1 tolerance for string/dash checks; plan rebuild from actual idx preserving metadata; reverted overcorrecting +1 prediction. Expected to tolerate moderate spray reduction but not yet validated on console (OOM prevents runs)."},
 {date:"2026-12-12", code:"REPO-PUB", status:"done", tags:["ops","community"], title:"Our research repo is public: cloudx99/PS5-14.10-Research", body:"https://github.com/cloudx99/PS5-14.10-Research made public on 2026-12-12. It is the main research home; ZigZagBoi1's repo is reference material only. README.md, docs/FINDINGS.md, docs/WEBKIT_FINDINGS.md and docs/HANDLER_CLAIM_CORRECTIONS.md exist on main. Visibility change only: no claim changes; kernel R/W, sandbox escape and full JB stay NOT PROVEN."},
 {date:"2026-12-12", code:"DISCORD-MIGRATION", status:"done", tags:["ops","community"], title:"Research server restructured: 19 channels added, A-F claim digest migrated", body:"PS5 14.10 Research server: verification moved to AuthenticateMe (Button-Click mode fixed the Web-Link timeout); 19 channels added (tooling, snippets, symbols-signatures, test-matrix, writeups forum, replication, null-results, reading-group, glossary, advisories, vault, hardware-firmware, hardware-lab, other-consoles, media, wins, bot-commands, feedback, collab-requests) plus FINDINGS and HARDWARE categories. The A-F claim digest was posted in #writeups; area summaries in each research channel. Community migration only: no truth-state change."},
-{date:"2026-12-12", code:"PANEL-REVIEW", status:"partial", tags:["panel","review","arch"], title:"8-agent STATUS.md vs Dossier review: contradictions disposed, no kernel claim", body:"Panel (seaglass, deepseek, subq, nemotron-vl, hy4, iceman, mimo, big-pickle) reconciled STATUS.md against the Dossier. Dispositions: CAL-DRIFT reworded (the +1 object is rejected downstream at packed weak-target shape validation; identity difference inferred, not measured; residual is tableOff-linked formula plus boot variance); DRIFT-RECONCILE count corrected (0x35d0 has no +1 boots; success-vs-crash varies there); ret-rop and kernel-leak already re-scoped. Unresolved contradictions: OOM vs canary fault (G11), native_call post-pivot boundary, mmap X-bit, hit rate 5% vs 1.5%. Source: DOSSIER_UPDATE_FIXES_NEXT.md. No truth-state change; no console tests."}
+{date:"2026-12-12", code:"PANEL-REVIEW", status:"partial", tags:["panel","review","arch"], title:"8-agent STATUS.md vs Dossier review: contradictions disposed, no kernel claim", body:"Panel (seaglass, deepseek, subq, nemotron-vl, hy4, iceman, mimo, big-pickle) reconciled STATUS.md against the Dossier. Dispositions: CAL-DRIFT reworded (the +1 object is rejected downstream at packed weak-target shape validation; identity difference inferred, not measured; residual is tableOff-linked formula plus boot variance); DRIFT-RECONCILE count corrected (0x35d0 has no +1 boots; success-vs-crash varies there); ret-rop and kernel-leak already re-scoped. Unresolved contradictions: OOM vs canary fault (G11), native_call post-pivot boundary, mmap X-bit, hit rate 5% vs 1.5%. Source: DOSSIER_UPDATE_FIXES_NEXT.md. No truth-state change; no console tests."},
+{date:"2026-12-12", code:"PW-CHAIN", status:"partial", tags:["probe","webkit","oom","chain"], title:"Packed-Winnerview chain documented: SPLIT_TARGET every boot, blocked at mk=0", body:"docs/PACKED_WINNERVIEW_CHAIN_14_10.md added to the repo (with STRATEGY, TODO priority 0 and CHANGELOG updates). Second WebKit chain (galberik-userland line): MetadataTable overflow via packed-object corruption in JSC bmalloc. Flow reaches SPLIT_TARGET on every boot; the string branch passes all 7 pre-checks (add/reg/det/car/b4/b5/src) yet is blocked at mk=0: the packed object at the pivot slot lacks the expected WeakPtr shape marker (~50% of runs; 18-run log: 9x WEAKPTR_SHAPE_FIRST mk=0, 6x EARLY_PLAN_GEOMETRY_DRIFT branch=dash, 3x STAGE_ADDRESS_VALIDATION). Spray 1700 pairs / 1400 faces (OOM mitigation from 2000). Libkernel offsets aligned with 14.00 (wk_errno_got 0x3352240, lk_close 0x1c500, lk_errno 0xf890). No arbitrary read or write yet - mk=0 blocks the pivot. Not kernel R/W."},
+{date:"2026-12-12", code:"REPO-SYNC", status:"done", tags:["ops","repo","community"], title:"Public repo main advanced 4 commits: Packed-Winnerview docs, rebrand to cloudx99 URLs", body:"fork/main moved 164f6df1 -> d6104961 (23 files, +366/-103): PACKED_WINNERVIEW_CHAIN_14_10.md (200 lines), STRATEGY/TODO/CHANGELOG/progress.json updates, donation links and contributor tables removed, repo URLs rebranded ZigZagBoi1 -> cloudx99 (including SYSCALL_557 evidence permalinks). Documentation only: no claim changes; kernel R/W, sandbox escape and full JB stay NOT PROVEN."},
+{date:"2026-12-12", code:"TG-CORPUS", status:"partial", tags:["community","third-party","inventory"], title:"Telegram community corpus checked: ~230 files, one 14.10 reference, no kernel primitive", body:"Five read-only agents checked the testing-and-findings folder (nothing executed; PEMs unopened). The corpus is 14.00/14.22/13.60 community material; only kstuff.elf names 14.10 (version table @0x187b13). Top signals: A53 SDBGP command map (a53_kernel_lib.h); PH[3] anchor 0x1a9500 -> 0xffffffff81c95000; 206 sysent handlers (unlabeled FW); APNG 2044 B OOB read design (p572); blur tempBuffer onto a freed 768 B ctx vtable attempt (gauss_vtbl); bidirectional alias oracle (payload.html); createImageData(46341) integer overflow; 14.22 HV ABI map with magic 0xdecafe1cedc0ffee; an embedded peer-review email admits no kernel R/W; KerLapse offsets are internally inconsistent and unverified. No plaintext 14.10 image, symbols or primitive. Full report: TELEGRAM_CORPUS_CHECK_2026-12-12.md."}
 ];
 
 function renderTimeline(filter="all"){
@@ -778,13 +782,13 @@ document.getElementById("primitive").innerHTML = `
   <div class="grid g4">
     <div class="stat green searchable"><strong>UAF</strong><span>FONTFACE SET / PROVEN</span></div>
     <div class="stat green searchable"><strong>48-bit</strong><span>READQ / LOW 6 BYTES</span></div>
-    <div class="stat amber searchable"><strong>6+2</strong><span>W6 / 6 BYTES + 2 ZERO</span></div>
-    <div class="stat searchable"><strong>~41%</strong><span>TRIGGER / BOOT</span></div>
+    <div class="stat amber searchable"><strong>6</strong><span>W6 / HIGH 2 BYTES UNTOUCHED</span></div>
+    <div class="stat searchable"><strong>~36–41%</strong><span>TRIGGER / BOOT (OBSERVED)</span></div>
   </div>
   <div class="grid g3" style="margin-top:12px">
     <article class="card searchable"><div class="mini">CHAIN / STAGE 1</div><h3>Entry</h3><p>Guide DNS/HTTPS hijack on retail 14.10. The app shell <code>ps5.np.playstation.net</code> loads guide content from <code>manuals.playstation.net</code>. A self-signed certificate warning is accepted on-screen. No pinning was observed. Arbitrary unsigned JS runs.</p><div class="t-meta" style="margin-top:10px"><span class="tag green">PROVEN</span><span class="tag">UA: PlayStation 5/14.10</span></div></article>
-    <article class="card searchable"><div class="mini">CHAIN / STAGE 2</div><h3>Renderer primitive</h3><p>FontFaceSet UAF gives corrupted JSC objects and an arbitrary userland read/write surface as implemented. <code>readQ</code> fetches 8 bytes but combines only the low 6. <code>w6</code> writes 6 bytes and zeroes the next 2. No BigInt requirement; use number-only arithmetic.</p><div class="t-meta" style="margin-top:10px"><span class="tag green">PROVEN</span><span class="tag amber">ONE TRIGGER / REBOOT</span></div></article>
-    <article class="card searchable"><div class="mini">CHAIN / STAGE 3</div><h3>Control surface</h3><p>Two dispatch paths: (1) JSType morph (v312) — InternalFunction header copy, single-shot. (2) <b>GOT388 direct fn overwrite</b> (R11) — overwrite escape()'s m_function, scope redirect rdi=SA (R14). GOT388 bypasses morph and C33. SROP entry proven (v315/v316). Stub identity (R19) and mcontext layout remain OPEN.</p><div class="t-meta" style="margin-top:10px"><span class="tag green">GOT388 DISPATCH PROVEN</span><span class="tag amber">STUB IDENTITY OPEN</span></div></article>
+    <article class="card searchable"><div class="mini">CHAIN / STAGE 2</div><h3>Renderer primitive</h3><p>FontFaceSet UAF gives corrupted JSC objects and an arbitrary userland read/write surface as implemented. <code>readQ</code> fetches 8 bytes but combines only the low 6. <code>w6</code> writes 6 bytes and leaves bytes 6–7 untouched; pre-zero them explicitly. No BigInt requirement; use number-only arithmetic.</p><div class="t-meta" style="margin-top:10px"><span class="tag green">PROVEN</span><span class="tag amber">ONE TRIGGER / REBOOT</span></div></article>
+    <article class="card searchable"><div class="mini">CHAIN / STAGE 3</div><h3>Control surface</h3><p>Two dispatch paths: (1) JSType morph (v312) — InternalFunction header copy, single-shot. (2) <b>GOT388 direct fn overwrite</b> (R11) — overwrite escape()'s m_function, scope redirect rdi=SA (R14; route later closed by R866/R868). GOT388 bypasses the morph path (C33 scope contested, G4). SROP entry evidence (v315/v316) is confounded, not independent entry proof: the morph path crashes even with GOT388 as the target (R110/R111, R119–R123), so it is not a returning oracle. SROP entry stays PARTIAL (entry-level only, B11/G6); register install is unproven. Stub identity <code>T389+0x19B0</code> is the weakest link and UNPROVEN (B2, R19); mcontext layout remains OPEN.</p><div class="t-meta" style="margin-top:10px"><span class="tag green">GOT388 DISPATCH PROVEN</span><span class="tag amber">SROP ENTRY PARTIAL / CONFOUNDED</span><span class="tag red">STUB IDENTITY UNPROVEN</span></div></article>
   </div>
 
   <div class="section-head"><div><span class="eyebrow">SURFACE</span><h2>Primitive status and address baseline</h2></div><p>Module bases are ASLR'd per boot. Fixed addresses are cross-boot observations and must still be checked live.</p></div>
@@ -793,9 +797,9 @@ document.getElementById("primitive").innerHTML = `
       <tr><td>FontFaceSet UAF</td><td><span class="status-pill s-done">PROVEN</span></td><td>Entry to renderer arbitrary R/W as implemented</td></tr>
       <tr><td>readQ</td><td><span class="status-pill s-done">PROVEN</span></td><td>48-bit read; 8 fetched, only low 6 combined</td></tr>
       <tr><td>forgeRead</td><td><span class="status-pill s-done">PROVEN</span></td><td>Arbitrary-ish read helper</td></tr>
-      <tr><td>w6</td><td><span class="status-pill s-done">PROVEN</span></td><td>6-byte write plus 2 zero bytes</td></tr>
+      <tr><td>w6</td><td><span class="status-pill s-done">PROVEN</span></td><td>6-byte write; bytes 6–7 untouched (pre-zero them)</td></tr>
       <tr><td>rdr</td><td><span class="status-pill s-done">PROVEN</span></td><td>Data read primitive used in GOT/dynamic work</td></tr>
-      <tr><td>Trigger rate</td><td><span class="status-pill s-partial">~41%</span></td><td>Per boot; one UAF per reboot operational rule</td></tr>
+      <tr><td>Trigger rate</td><td><span class="status-pill s-partial">~36–41%</span></td><td>Observed range per boot; one UAF per reboot operational rule</td></tr>
       <tr><td>BigInt</td><td><span class="status-pill s-partial">UNRESOLVED</span></td><td>One probe reports TRUE; older handoffs say it hangs</td></tr>
       <tr><td>WASM / SAB / OffscreenCanvas</td><td><span class="status-pill s-no">UNAVAILABLE</span></td><td>Not usable in the relevant WebKit surfaces</td></tr>
     </tbody></table></div>
@@ -814,7 +818,7 @@ document.getElementById("primitive").innerHTML = `
       <tr><td>p58</td><td class="mono">0x10001cb0d0</td><td>Reclaim pointer on some boots</td></tr>
     </tbody></table></div>
   </div>
-  <div class="note amber searchable" style="margin-top:12px"><b>Address correction:</b> <code>0x1000300000</code> is the register-file base, not the VM. The old “VM at 0x1000300000 (fixed)” line is superseded. GO has been observed at two different values; any old 156c frame write must re-read it in the same boot.</div>
+  <div class="note amber searchable" style="margin-top:12px"><b>Address correction:</b> <code>0x1000300000</code> is the register-file base, not the VM. The old “VM at 0x1000300000 (fixed)” line is superseded. GO has been observed at multiple different values; any old 156c frame write must re-read it in the same boot.</div>
 
   <div class="section-head"><div><span class="eyebrow">GOT</span><h2>Counts are not interchangeable</h2></div><p>These numbers come from different scans and heuristics. “Safe” means only “did not crash in the sweep.”</p></div>
   <div class="table-wrap searchable"><table class="data"><thead><tr><th>Count</th><th>Meaning</th><th>Source / caution</th></tr></thead><tbody>
@@ -834,7 +838,7 @@ document.getElementById("primitive").innerHTML = `
 document.getElementById("frame").innerHTML = `
   <div class="section-head">
     <div><span class="eyebrow">03 / FRAME + DISPATCH</span><h2>The 156c frame, GOT388 direct dispatch, and v15 RED</h2></div>
-    <p>Two dispatch paths: (1) old morph dispatch via 156c frame at GO; (2) <b>GOT388 direct fn overwrite</b> at escape()'s NativeExecutable + scope redirect to SA (R11/R14). GOT388 bypasses morph (C33) and places the SROP frame directly at SA. Mcontext layout and stub identity remain OPEN (R15–R19).</p>
+    <p>Two dispatch paths: (1) old morph dispatch via 156c frame at GO; (2) <b>GOT388 direct fn overwrite</b> at escape()'s NativeExecutable + scope redirect to SA (R11/R14). GOT388 bypasses morph (C33) and places the SROP frame directly at SA. Mcontext layout and stub identity remain OPEN (R15–R19): the frame base is contested (B8/G2) and <code>T389+0x19B0</code> = sigreturn is UNPROVEN (B2).</p>
   </div>
   <div class="grid g4">
     <div class="stat green searchable"><strong>156c</strong><span>POSITIVE CONTROL / LOADER</span></div>
@@ -844,8 +848,8 @@ document.getElementById("frame").innerHTML = `
   </div>
 
   <div class="grid g2" style="margin-top:12px">
-    <article class="card searchable"><div class="mini">FRAME MAP / GO-RELATIVE</div><h3>mcontext at GO+0x40 (Q198E) — CONTESTED</h3><p><code>mcontext = GO + 0x40</code> per Q198E; Q8F/v324X use <code>GO+0x10</code>; v330k uses <code>SA+0x10</code>. Never touch <code>GO+0x00</code>, <code>GO+0x08</code>, or <code>GO+0x010..0x03F</code>: those are live JSC and kill the renderer. The full table is below. <code>+0x88</code> is rbp, not rax; rax is <code>+0x078</code>.</p><div class="t-meta" style="margin-top:10px"><span class="tag red">DO NOT OVERWRITE HEADER</span><span class="tag amber">FRAME WRITE PARTIAL</span></div></article>
-    <article class="card searchable"><div class="mini">MISMATCH / Q8F VS Q198E</div><h3>Two different context contracts</h3><p>Q8F wrote <code>T389</code> to <code>GO+0xB0</code> as <code>mc_rip</code> and <code>sa+0x200</code> to <code>GO+0xC8</code> as <code>mc_rsp</code>. Q198E puts RIP at <code>GO+0xE0</code> and magic at <code>GO+0x108</code>. Both cannot be the same layout. The Q8F test proves behavior; it does not validate the 156c contract. v330k uses <code>SA+0x10</code>; the +0x10 vs +0x40 conflict is unresolved (SQ22).</p><div class="t-meta" style="margin-top:10px"><span class="tag red">UNRESOLVED</span><span class="tag">RAW VS WRAPPER</span></div></article>
+    <article class="card searchable"><div class="mini">FRAME MAP / GO-RELATIVE</div><h3>mcontext at GO+0x40 (Q198E) — CONTESTED</h3><p><code>mcontext = GO + 0x40</code> per Q198E; Q8F/v324X use <code>GO+0x10</code>; v330k uses <code>SA+0x10</code>; <code>SA+0x40</code> also circulates. All read back and none is discriminating, so the frame base stays contested (B8/G2). Never touch <code>GO+0x00</code>, <code>GO+0x08</code>, or <code>GO+0x010..0x03F</code>: those are live JSC and kill the renderer. The full table is below. <code>+0x88</code> is rbp, not rax; rax is <code>+0x078</code>.</p><div class="t-meta" style="margin-top:10px"><span class="tag red">DO NOT OVERWRITE HEADER</span><span class="tag amber">FRAME WRITE/READBACK ONLY</span><span class="tag red">BASE G2 UNRESOLVED</span></div></article>
+    <article class="card searchable"><div class="mini">MISMATCH / Q8F VS Q198E</div><h3>Two different context contracts</h3><p>Q8F wrote <code>T389</code> to <code>GO+0xB0</code> as <code>mc_rip</code> and <code>sa+0x200</code> to <code>GO+0xC8</code> as <code>mc_rsp</code>. Q198E puts RIP at <code>GO+0xE0</code> and magic at <code>GO+0x108</code>. Both cannot be the same layout. The Q8F test proves behavior; it does not validate the 156c contract. v330k uses <code>SA+0x10</code>; the +0x10 vs +0x40 conflict is unresolved (SQ22/G2).</p><div class="t-meta" style="margin-top:10px"><span class="tag red">UNRESOLVED</span><span class="tag">RAW VS WRAPPER</span></div></article>
   </div>
 
   <div class="section-head"><div><span class="eyebrow">FIELDS</span><h2>Candidate 156c frame (Q198E) — spec-to-verify</h2></div><p>Values from Q198E, contested by Q8F/v324X (+0x10 offset). The installer gates are spec-to-verify; do not conflate them with an independent 14.10 measurement.</p></div>
@@ -911,7 +915,8 @@ document.getElementById("frame").innerHTML = `
     <article class="card searchable"><div class="mini">ORACLE A</div><h3>Crash-attributed register install</h3><p>Set <code>[RSP]=0xDEAD0001</code>, <code>rax=6</code> (close), <code>rdi=999</code>. Expected: syscall executes, then ret faults at <code>0xDEAD0001</code> with RSP <code>RFSP+0x608</code>. This may reboot. It proves frame/register/syscall-entry reachability only if the fault address and register state match.</p><div class="t-meta" style="margin-top:10px"><span class="tag amber">CATEGORICAL CRASH</span><span class="tag red">NOT CLEAN RETURN</span></div></article>
     <article class="card searchable"><div class="mini">ORACLE B</div><h3>Return-safe dispatch acceptance</h3><p><code>[RSP]</code> points to a pre-mapped executable landing stub that records <code>rax</code>/<code>rdx</code> and parks. Expected: <code>close(999)</code> returns -1, <code>cerror</code> survives, and the landing stub emits a beacon. This is the only oracle that can claim controlled syscall dispatch.</p><div class="t-meta" style="margin-top:10px"><span class="tag green">ONLY CLEAN-DISPATCH CLAIM</span><span class="tag red">NEEDS A LANDING STUB</span></div></article>
   </div>
-  <div class="note red searchable" style="margin-top:12px"><b>Truth gate:</b> frame write/readback is partial/proven on v130–v132. Frame execution and register install are unproven. No <code>T4:ALIVE</code>, no syscall return, and no accepted-frame artifact exists. T374 raw setcontext vs wrapper is unresolved. ENDBR64 and <code>+0x0C</code> are unproven; <code>+0x08</code> remains plausible.</div>
+  <div class="note amber searchable" style="margin-top:12px"><b>Next: pre-registered 3-arm bisection</b> (one boot per arm; beacons committed before firing). Arm 0: <code>varr.pi</code> + <code>m_function=GOT388</code>, no morph, no frame writes. Arm 1: morph to InternalFunction + fake ExecBase <code>m_function=GOT388</code>, no frame writes. Arm 2: Arm 1 plus the usual frame writes with <code>mc_rip=GOT388</code>. “No frame writes” never meant “no h0 writes”: the morph byte and the ExecBase overwrite are themselves h0 writes. Committed beacons: <code>E1-BIS-MORPH-WR</code> (after <code>d2+0x05=0x1B</code>), <code>E1-BIS-EXEC-WR</code> (after the ExecBase write), <code>E1-BIS-PRE</code> (before the call), then <code>CALL-RETURNED</code>, <code>POST</code>, <code>DONE</code>. Crash before <code>E1-BIS-EXEC-WR</code>: the morph byte is the source; <code>E1-BIS-EXEC-WR</code> without <code>E1-BIS-PRE</code>: the ExecBase write; <code>E1-BIS-PRE</code> without <code>CALL-RETURNED</code>: the call path. If Arm 2 returns like Arm 0 (<code>CALL-RETURNED</code>, <code>POST</code>, <code>DONE</code>), the stub did not consume the frame and “sigreturn consumes the frame” is falsified. FIRE with no <code>POST</code> is consumption-consistent, not proof: OOM still explains it (G11).</div>
+  <div class="note red searchable" style="margin-top:12px"><b>Truth gate:</b> frame write/readback is partial/proven on v130–v132, but B7 write/readback (<code>mc_len</code>/<code>mc_fpformat</code>) is <b>not kernel acceptance</b> (F4): matching readbacks prove the write, not frame consumption. Frame execution and register install are unproven. No <code>T4:ALIVE</code>, no syscall return, and no accepted-frame artifact exists. T374 raw setcontext vs wrapper is unresolved. Stub identity <code>T389+0x19B0</code> = sigreturn is the weakest link and stays UNPROVEN (B2). ENDBR64 and <code>+0x0C</code> are unproven; <code>+0x08</code> remains plausible.</div>
 `;
 
 document.getElementById("symbols").innerHTML = `
@@ -940,7 +945,7 @@ document.getElementById("symbols").innerHTML = `
   </tbody></table></div>
 
   <div class=”grid g2” style=”margin-top:12px”>
-    <article class=”card searchable”><div class=”mini”>v153 / SUPERSEDED</div><h3>String search for “sigret” in .dynstr</h3><p>Historical dead-end record. The 16-byte stub table gives <code>sigreturn = T389 + (417-6)*16 = T389+0x19B0</code>; no .dynstr string search is needed. Kept so the route is not retried.</p><div class=”t-meta” style=”margin-top:10px”><span class=”tag”>SUPERSEDED</span></div></article>
+    <article class=”card searchable”><div class=”mini”>v153 / SUPERSEDED</div><h3>String search for “sigret” in .dynstr</h3><p>Historical dead-end record. The stub formula is unvalidated; it would give <code>sigreturn = T389 + (417-6)*16 = T389+0x19B0</code>. No .dynstr string search is needed. Kept so the route is not retried.</p><div class=”t-meta” style=”margin-top:10px”><span class=”tag”>SUPERSEDED</span></div></article>
     <article class=”card searchable”><div class=”mini”>DEAD ROUTES (COMPLETE)</div><h3>Everything that failed in 16 boots</h3><ul class=”list red”><li>GOT[1] = link_map: never dereferenced; Full RELRO is an inference.</li><li>DT_DEBUG → link_map in a shared library: structurally wrong (v138/v139).</li><li>Backward ELF scan: pg-0x1000, pg+0x1000, pg-0x2000 all died.</li><li>Group 1 d_vals: PLTRELSZ is a pointer, not a size (v143).</li><li>Group 2 entries: sequential tags 1-12 = .data.rel.ro (v141).</li><li>WebKit_base ELF header: XOM, unreadable (v144).</li><li>DT_NULL backward scan: garbage tags at every candidate (v145–v150).</li><li>DT_PLTGOT absolute+RVA search: not found in 4 MB (v151–v152).</li><li>PS5 likely uses non-standard SCE OELF format.</li></ul></article>
   </div>
   <div class=”note red searchable” style=”margin-top:12px”><b>.dynamic is DEAD.</b> 16 boots (v137–v152) exhausted every standard ELF .dynamic parsing strategy. The PS5 WebKit binary does not have a discoverable .dynamic section in the scanned range. The XOM blocker document's claim “.dynamic found at gBase-0x2300” is a confirmed false positive. All work now routes through the 16-byte stub table or offline image acquisition.</div>
@@ -955,42 +960,42 @@ document.getElementById("kernel").innerHTML = `
   <div class="grid g4">
     <div class="stat red searchable"><strong>0</strong><span>SUPERVISOR R/W ARTIFACTS</span></div>
     <div class="stat amber searchable"><strong>17+</strong><span>KASLR TECHNIQUES DEAD</span></div>
-    <div class="stat amber searchable"><strong>16 B</strong><span>TIMEZONE 638 / ONLY KERNEL READ</span></div>
+    <div class="stat amber searchable"><strong>16 B</strong><span>TIMEZONE 638 / KERNEL READ</span></div>
     <div class="stat red searchable"><strong>0</strong><span>SANDBOX ESCAPE ARTIFACTS</span></div>
   </div>
 
   <div class="section-head" style="margin-top:20px"><div><span class="eyebrow">KERNEL R/W ROADMAP / 7-OF-7 PANEL CONSENSUS</span><h2>What to do next, in order</h2></div><p>Unanimous panel result: kernel R/W is NOT proven and no reachable 14.10 kernel defect is known. This is a gated search, not a promise. Each phase has one pass artifact; a failed gate stops the next phase.</p></div>
-  <div class="note amber searchable"><b>Verdict (7/7):</b> the chain reaches the kernel as a one-shot syscall emitter. Two dispatch paths: (1) JSType morph → SROP (v327q); (2) <b>GOT388 direct fn overwrite + scope redirect</b> (R11/R14) — bypasses morph and C33 entirely. Neither observes, repeats, or survives a syscall. C32 (no chained sigreturn) and C36 (~2s crash, RSP on heap) still constrain. R19 tests whether T389+0x19B0 is actually sigreturn. mmap477, galberik, RTM_GET and AIO stay QUARANTINED as unverified leads; mmap returns a user VA, not a kernel-pointer leak.</div>
+  <div class="note amber searchable"><b>Verdict (7/7):</b> the chain reaches the kernel as a one-shot syscall emitter (entry evidence only: P0 B11 is PARTIAL - register install and syscall identity unproven). Two dispatch paths: (1) JSType morph → SROP (v327q); (2) <b>GOT388 direct fn overwrite + scope redirect</b> (R11/R14) — bypasses morph and C33 entirely. Neither observes, repeats, or survives a syscall. C32 (no chained sigreturn) and C36 (~2s crash, RSP on heap) still constrain. R19 tests whether T389+0x19B0 is actually sigreturn. mmap477, galberik and AIO stay QUARANTINED as unverified leads; RTM_GET is a reliable read-only leak with no RVA (slide measured; absolute base PARTIAL), never kernel R/W; mmap returns a user VA, not a kernel-pointer leak.</div>
   <div class="table-wrap searchable"><table class="data"><thead><tr><th>Phase</th><th>Goal</th><th>Concrete actions</th><th>Pass artifact (only this counts)</th><th>If it fails</th></tr></thead><tbody>
     <tr><td><b>P0</b></td><td>Evidence freeze + claim registry</td><td>One row per claim: claim / artifact or run ID / build / status (PROVEN, PARTIAL, DEAD, UNVERIFIED) / owner. Quarantine unresolved rows, do not delete them. Reconcile C32 vs v317g, K1 vs v327q, mmap477 label, SQ22/SQ24/SQ26. Define Oracle A, Track C, "mapping" and "RED".</td><td>Registry exists; every active row has a source artifact and a truth grade; zero unexplained contradictions</td><td>Stop. Later phases would measure a moving target.</td></tr>
     <tr><td><b>P1</b></td><td>Lock + run one external oracle</td><td>Pre-register before the run: syscall number, sink (pre-opened fd, file, host readback), expected observable, build pin. Paired runs differing only in syscall/arg, plus a benign negative control and a known-dead-call control. Beacon/timeline/crash time recorded. A beacon PC alone is not an oracle. v330k's ~32s timing differential does not pass.</td><td>A differential external effect attributable to the chosen syscall; not FIRE, no-NOPE, -1, TLS-only bytes, or the ~2s crash</td><td>Do not start P2; fix the oracle design and retry within the boot budget.</td></tr>
     <tr><td><b>P1.5</b></td><td>One-shot → repeatable bridge</td><td>N independent re-triggers or re-entries, one sigreturn each, distinct syscall per attempt, per-attempt logs (mapping, beacon, crash time). C32: no chaining. C36: place RSP in a mapped stack or accept a crash-marker oracle.</td><td>N independent single-shot executions with distinct external effects</td><td>K4 stays unreachable; do not claim repeatability from one run.</td></tr>
     <tr><td><b>P2</b></td><td>K2 WebContent syscall matrix</td><td>Oracle-gated. Freeze the call list and schema first: call/args/pre-state/expected observable/result class (allowed, EPERM, ENOSYS, crash, UNKNOWN)/repro count. Prefer safe or read-only variants; no risky setters (sysctl, SO_*, proc, kevent, MAP_FIXED) without a rollback plan.</td><td>Renderer-only matrix with provenance and categorical results; UNKNOWN where errno is unobservable</td><td>If no kernel-touching call is allowed, Track C/offline becomes primary.</td></tr>
     <tr><td><b>P3</b></td><td>K3 candidate hunt (offline first)</td><td>Start image acquisition at P0 in parallel. Build-matched plaintext 14.10 image + symbols + checksums; diff 13.60; audit only P2-reachable handlers; rank candidates; validate one at a time with read-only reachability. Fallback if no image: exit as a hypothesis; do not promote 13.60/14.22 facts.</td><td>One reachable defect producing a read or write of a chosen kernel address</td><td>Report a negative result. No substitution of unverified leads.</td></tr>
-    <tr><td><b>P3B</b></td><td>Runtime kernel base / KASLR</td><td>A leak or a slide-independent addressing path that can target two kernel addresses. 17+ leak routes are dead, so this is an explicit gate, not an assumption.</td><td>Verified runtime base or fixed-address target</td><td>K4 is unreachable. Stop; no kernel R/W claim.</td></tr>
+    <tr><td><b>P3B</b></td><td>Runtime kernel base / KASLR</td><td>A leak or a slide-independent addressing path that can target two kernel addresses. 17+ leak routes are dead, and the RTM_GET leak is reliable but has no RVA (slide measured; absolute base PARTIAL), so this is an explicit gate, not an assumption. The cross-unit low-12-bit match with PR #350 is corroboration with unverified provenance, not a shared RVA.</td><td>Verified runtime base or fixed-address target</td><td>K4 is unreachable. Stop; no kernel R/W claim.</td></tr>
     <tr><td><b>P4</b></td><td>K4 supervisor R/W proof</td><td>Primitive bridge first: userland R/W → one supervisor R/W candidate. Then a designated writable scratch symbol: read original → write a known distinct value → independent readback → restore → verify restore. Negative controls: wrong value and unmapped kernel VA. Per-attempt re-exploit; panic/reboot recovery path.</td><td>Read/write two chosen supervisor addresses in different pages, with independent validation and verified restore</td><td>Kernel R/W stays unproven. No sandbox-escape/full-JB claim.</td></tr>
   </tbody></table></div>
   <div class="grid g2" style="margin-top:12px">
-    <article class="card searchable"><div class="mini" style="color:var(--lime)">DO THIS NEXT</div><h3>Next 5 actions</h3><ol class="list green"><li><b>R19 stub identity test</b>: run R19v2 on PS5. If sig stub writes to [rdi] → NOT sigreturn; re-derive stub table. If SA unchanged → consistent with sigreturn; fix mcontext layout next.</li><li><b>Mcontext layout</b>: R18 C-X with mo=0 is the only behavioral change. Try mc_rip at mcontext+0xB0 AND +0xC0 with mo=0 (no ucontext header). One should produce a controlled crash at the written RIP.</li><li>P1: pre-register A/B with an external sink (pipe/file/host readback) plus benign and dead-call controls. No timing-only pass.</li><li>Start P3 image acquisition now (offline, no console).</li><li>Queue SO_SNDBUF TOCTOU as the cheap Track C backup only.</li></ol></article>
+    <article class="card searchable"><div class="mini" style="color:var(--lime)">DO THIS NEXT</div><h3>Next 5 actions</h3><ol class="list green"><li><b>Offline D5 inner-layer attempt (priority)</b>: every kernel path - base from the leak, a K3 candidate, the K4 validator - is blocked on one RVA. Parse the inner SELF of the extracted kernel.bin; pass = entropy ~6.4-6.6, anchors, valid prologues, symbols → resolve the +0x110 RVA and check base = leaked − RVA is identical for all four text pointers. Fail = D5 stays BLOCKED; never manufacture RVAs from 13.60.</li><li><b>R19 stub identity test</b>: run R19v2 on PS5. If sig stub writes to [rdi] → NOT sigreturn; re-derive stub table. If SA unchanged → consistent with sigreturn; fix mcontext layout next. Pre-register the 3-arm bisection beacons (E1-BIS-MORPH-WR/EXEC-WR/PRE, CALL-RETURNED, POST) first.</li><li><b>Mcontext layout</b>: R18 C-X with mo=0 is the only behavioral change. Try mc_rip at mcontext+0xB0 AND +0xC0 with mo=0 (no ucontext header). One should produce a controlled crash at the written RIP.</li><li>P1: pre-register A/B with an external sink (pipe/file/host readback) plus benign and dead-call controls. No timing-only pass.</li><li>Queue SO_SNDBUF TOCTOU as the cheap Track C backup only.</li></ol></article>
     <article class="card searchable"><div class="mini" style="color:var(--red)">STOP RULES</div><h3>When to stop or pivot</h3><ul class="list red"><li>Oracle A RED 3 times with 3 distinct mappings → stop renderer kernel work; pivot to Track C/offline.</li><li>No categorical P1 oracle within the boot budget → P2 stays unstarted; never infer syscall success from timing.</li><li>No plaintext 14.10 image → K3 stays a hypothesis; 13.60/14.22 diffs are not 14.10 facts.</li><li>No runtime base or fixed-address target → K4 is unreachable.</li><li>Never count FIRE, no-NOPE, -1, TLS-only bytes, the ~2s crash, or v330k's ~32s timing as kernel R/W.</li></ul></article>
   </div>
 
   <div class="grid g2" style="margin-top:12px">
-    <article class="card searchable"><div class="mini">CURRENT POSITION</div><h3>What is actually proven</h3><ul class="list green"><li>Userland R/W in the renderer.</li><li>GOT/data reads and per-boot libkernel base estimation by fault oracle.</li><li>Syscall 638 reads 16 bytes of public timezone data. That is the only confirmed kernel read.</li><li>JSType morph dispatch (v312) + GOT388 direct fn overwrite (R11) + scope redirect rdi=SA (R14).</li><li>SROP entry via morph (v315/v316/v327q). GOT388 R18 C-X = first behavioral change.</li><li>Loader-context thread creation. Not renderer proof.</li></ul></article>
-    <article class="card searchable"><div class="mini">THE GAP</div><h3>What is missing</h3><ul class="list red"><li>A reachable kernel handler with a security defect.</li><li>A controlled kernel info leak/OOB/UaF primitive.</li><li>A kernel pointer or slide-independent exploit.</li><li>A supervisor read and write with independent validation.</li><li>A persistent privilege change with recovery-safe validation.</li><li>A full chain: userland + escape + kernel + persistence.</li></ul></article>
+    <article class="card searchable"><div class="mini">CURRENT POSITION</div><h3>What is actually proven</h3><ul class="list green"><li>Userland R/W in the renderer.</li><li>GOT/data reads and per-boot libkernel base estimation by fault oracle (C8 PARTIAL: address estimate, not K4-usable).</li><li>Syscall 638 reads 16 bytes of public timezone data; AF_ROUTE RTM_GET leaked kernel text, stack, canary and stack guard (read-only, 2/2 chain runs).</li><li>JSType morph dispatch (v312) + GOT388 direct fn overwrite (R11) + scope redirect rdi=SA (R14).</li><li>SROP entry via morph (v327q, P0 B11 PARTIAL): entry evidence only. v315/v316 are confounded - the morph path crashes even with GOT388 as the fake target (R110/R111, R119-R123); no frame consumption or register install artifact. GOT388 R18 C-X = first behavioral change.</li><li>Loader-context thread creation. Not renderer proof.</li></ul></article>
+    <article class="card searchable"><div class="mini">THE GAP</div><h3>What is missing</h3><ul class="list red"><li>A reachable kernel handler with a security defect.</li><li>A controlled kernel info leak/OOB/UaF primitive.</li><li>A slide-independent target; the RTM_GET leak is reliable but has no RVA (D6).</li><li>A supervisor read and write with independent validation.</li><li>A persistent privilege change with recovery-safe validation.</li><li>A full chain: userland + escape + kernel + persistence.</li></ul></article>
   </div>
 
   <div class="section-head"><div><span class="eyebrow">STRATEGY</span><h2>Three tracks, one backup</h2></div><p>Primary is browser -> verified dispatch -> WebProcess kernel surface. Offline image work runs in parallel. Socket races are the backup.</p></div>
   <div class="grid g3">
     <article class="card searchable"><div class="mini" style="color:var(--lime)">TRACK A / PRIMARY</div><h3>Browser -> kernel surface</h3><p>Userland R/W is proven; dispatch/argument control is partial; K1 is incomplete; the renderer kernel surface is untested. This is the strongest available route, not a proven one.</p><div class="t-meta" style="margin-top:9px"><span class="tag amber">K1 INCOMPLETE</span><span class="tag red">K2 NOT STARTED</span></div></article>
-    <article class="card searchable"><div class="mini" style="color:var(--cyan)">TRACK B / OFFLINE</div><h3>Acquire a 14.10 kernel image</h3><p>Resolve handler RVAs, diff against 13.60, audit reachable handlers, and stop treating 13.60 as 14.10 truth. Highest-leverage non-console work. No image is on disk.</p><div class="t-meta" style="margin-top:9px"><span class="tag cyan">NO BOOTS REQUIRED</span><span class="tag red">NO IMAGE</span></div></article>
+    <article class="card searchable"><div class="mini" style="color:var(--cyan)">TRACK B / OFFLINE</div><h3>Acquire a 14.10 kernel image</h3><p>Resolve handler RVAs, diff against 13.60, audit reachable handlers, and stop treating 13.60 as 14.10 truth. Highest-leverage non-console work. The local 14.10 PUP is encrypted and its kernel.bin is opaque (7.999994 bits/byte, no ELF/FreeBSD magic; P0 D5). Every kernel path - base from the leak, a K3 candidate, the K4 validator - is blocked on one RVA, so this is the priority.</p><div class="t-meta" style="margin-top:9px"><span class="tag cyan">NO BOOTS REQUIRED</span><span class="tag red">NO IMAGE</span></div></article>
     <article class="card searchable"><div class="mini" style="color:var(--amber)">TRACK C / BACKUP</div><h3>Socket-layer races</h3><p><code>SO_SNDBUF</code> resize TOCTOU is untested. <code>PKTINFO</code> proper-spray retest was measured negative under INP_WLOCK; one queued retest only. Poll/close is dormant until a same-sub-zone reclaim source exists.</p><div class="t-meta" style="margin-top:9px"><span class="tag amber">LOW ODDS</span><span class="tag">CHEAP</span></div></article>
   </div>
 
   <div class="section-head"><div><span class="eyebrow">GATES</span><h2>K0–K4 and the kernel truth table</h2></div><p>The plan is a gated search. It does not promise that a bug exists on 14.10 and attaches no likelihood or deadline to K3/K4.</p></div>
   <div class="table-wrap searchable"><table class="data"><thead><tr><th>Stage</th><th>Goal</th><th>Pass artifact</th><th>State</th></tr></thead><tbody>
     <tr><td>K0</td><td>Evidence freeze and baseline</td><td>Evidence table; no withdrawn claim in an active experiment; every experiment has categorical pass/fail</td><td><span class="status-pill s-done">DONE / PAPER</span></td></tr>
-    <tr><td>K1</td><td>Finish renderer dispatch proof</td><td>Two paths: morph SROP (v327q) + GOT388 direct fn overwrite (R11/R14). GOT388 bypasses morph/C33. R19 tests stub identity. Register-install + categorical oracle still missing</td><td><span class="status-pill s-partial">INCOMPLETE / GOT388 R19</span></td></tr>
+    <tr><td>K1</td><td>Finish renderer dispatch proof</td><td>Two paths: morph SROP (v327q) + GOT388 direct fn overwrite (R11/R14). GOT388 bypasses morph/C33. R19 tests stub identity - the weakest link; v315/v316 entry evidence is confounded by the morph-path breakage. Register-install + categorical oracle still missing</td><td><span class="status-pill s-partial">INCOMPLETE / GOT388 R19</span></td></tr>
     <tr><td>K1.1</td><td>Instrumentation A2</td><td>One parseable timeline naming the exact failure stage</td><td><span class="status-pill s-partial">PARTIAL</span></td></tr>
     <tr><td>K1.2</td><td>Dynamic symbol resolution A3</td><td>Nonzero DT_STRTAB/DT_SYMTAB; close resolves to expected stub</td><td><span class="status-pill s-no">DEAD / SCE OELF</span></td></tr>
     <tr><td>K1.3</td><td>Canary preflight A4</td><td>All written 156c offsets readable/writable; no forbidden region</td><td><span class="status-pill s-partial">OLD PATH ONLY</span></td></tr>
@@ -999,13 +1004,13 @@ document.getElementById("kernel").innerHTML = `
     <tr><td>K2</td><td>Enumerate renderer/WebProcess kernel surface</td><td>Renderer-only matrix of reachable calls with provenance</td><td><span class="status-pill s-no">NOT STARTED</span></td></tr>
     <tr><td>K3</td><td>Candidate discovery</td><td>One reachable kernel defect producing read or write</td><td><span class="status-pill s-no">OPEN / NO CANDIDATE</span></td></tr>
     <tr><td>K3A</td><td>Offline image and static audit</td><td>Plaintext 14.10 image plus symbol map; handler audit</td><td><span class="status-pill s-no">NO IMAGE</span></td></tr>
-    <tr><td>K3B</td><td>Runtime kernel base / KASLR</td><td>Verified runtime base or slide-independent addressing for two kernel addresses</td><td><span class="status-pill s-no">NOT STARTED</span></td></tr>
+    <tr><td>K3B</td><td>Runtime kernel base / KASLR</td><td>Verified runtime base or slide-independent addressing for two kernel addresses</td><td><span class="status-pill s-partial">RELIABLE LEAK / NO RVA</span></td></tr>
     <tr><td>K4</td><td>Primitive engineering</td><td>Read/write two chosen supervisor addresses in different pages; independent validation + verified restore</td><td><span class="status-pill s-no">NOT STARTED</span></td></tr>
   </tbody></table></div>
 
   <div class="grid g2" style="margin-top:12px">
     <article class="card searchable"><div class="mini">K1 / ORACLES</div><h3>Dispatch entry vs frame RIP</h3><p><b>Dispatch path:</b> the setcontext installer at <code>base+0xa0ac60</code>, or a verified mapped dispatch stub. <b>Frame RIP:</b> K1 uses the syscall instruction at <code>T389+0x09</code> (v315 mc_rip=T+9); v330k uses the stub base <code>T389+0xCB0</code>. These are not interchangeable: landing at the base executes <code>mov eax,N</code>; landing at +9 requires <code>mc_rax=N</code>. Pin one with a disassembly/readback artifact before any run. Oracle A uses <code>[RSP]=0xDEAD0001</code>. Oracle B uses a pre-mapped executable landing stub. If no landing stub exists, claim only Oracle A.</p><p style="margin-top:8px"><b>Stop rule:</b> if Oracle A is RED three times with three different dispatch mappings, stop renderer kernel work and pivot to Track C/offline. This is an operational heuristic, not evidence.</p></article>
-    <article class="card searchable"><div class="mini">K1 / FRAME COMPLETENESS</div><h3>The 156c test frame</h3><p><b>mcontext offset CONTESTED:</b> <code>GO+0x40</code> (Q198E) vs <code>GO+0x10</code> (Q8F/v324X). v330k uses <code>SA+0x10</code>. Resolve SQ22 with a canary/readback before relying on either. For the 156c layout: <code>rax=6</code> (close); <code>rdi=999</code>; <code>magic=0x480</code>; <code>flags=0</code>; <code>type=0x10000</code>; <code>rfl=0x202</code>; <code>ss=0x3B</code>; <code>[RSP]</code> either the crash marker or a return-safe landing. Never write <code>GO+0x00..0x3F</code> and never <code>jR+0x4000</code>.</p><p style="margin-top:8px"><b>Canary preflight:</b> every written offset readable/writable; <code>GO+0x108</code> holds the expected live pointer before overwrite; <code>RFSP+0x600</code> and <code>RFSP+0x700</code> readable/writable; <code>GO+0x210</code> sentinel untouched.</p></article>
+    <article class="card searchable"><div class="mini">K1 / FRAME COMPLETENESS</div><h3>The 156c test frame</h3><p><b>mcontext offset CONTESTED:</b> <code>GO+0x40</code> (Q198E) vs <code>GO+0x10</code> (Q8F/v324X). v330k uses <code>SA+0x10</code>. Resolve SQ22 with a canary/readback before relying on either. For the 156c layout: <code>rax=6</code> (close); <code>rdi=999</code>; <code>magic=0x480</code>; <code>flags=0</code>; <code>type=0x10000</code>; <code>rfl=0x202</code>; <code>ss=0x3B</code>; <code>[RSP]</code> either the crash marker or a return-safe landing. Never write <code>GO+0x00..0x3F</code> and never <code>jR+0x4000</code>.</p><p style="margin-top:8px"><b>Canary preflight:</b> every written offset readable/writable; <code>GO+0x108</code> holds the expected live pointer before overwrite; <code>RFSP+0x600</code> and <code>RFSP+0x700</code> readable/writable; <code>GO+0x210</code> sentinel untouched.</p><p style="margin-top:8px"><b>OOM confound (G11):</b> OOM and canary fault are indistinguishable from beacons alone, so post-FIRE fast restarts prove nothing; no frame-consumption claim until they are separated.</p></article>
   </div>
 
   <div class="section-head"><div><span class="eyebrow">SYSCALLS</span><h2>Renderer behavior, loader behavior, and known blocks</h2></div><p>Timing-only oracles are invalid. Use categorical side effects or crash markers.</p></div>
@@ -1013,20 +1018,20 @@ document.getElementById("kernel").innerHTML = `
     <tr><td>getpid</td><td class="mono">20</td><td><span class="status-pill s-done">PROVEN</span></td><td>Renderer via T389+8; categorical beacon</td></tr>
     <tr><td>close</td><td class="mono">6</td><td><span class="status-pill s-done">PROVEN</span></td><td>Renderer; close(999) usable as categorical marker</td></tr>
     <tr><td>socket</td><td class="mono">97</td><td><span class="status-pill s-no">MAC-BLOCKED</span></td><td>No AF_INET socket in WebKit renderer/WebContent. Loader can create SOCK_DGRAM and /system_tmp connects</td></tr>
-    <tr><td>mprotect</td><td class="mono">74</td><td><span class="status-pill s-no">RWX BLOCKED</span></td><td>PROT_EXEC stripped; bit 0x4 blocked</td></tr>
+    <tr><td>mprotect</td><td class="mono">74</td><td><span class="status-pill s-no">RWX BLOCKED</span></td><td>PROT_EXEC denied (EPERM, v324Y); bit 0x4 blocked</td></tr>
     <tr><td>nanosleep</td><td class="mono">240</td><td><span class="status-pill s-partial">BLOCKED/NO-OP</span></td><td>Historically blocked; timing-only oracle invalid</td></tr>
     <tr><td>poll</td><td class="mono">209</td><td><span class="status-pill s-partial">NO-OP</span></td><td>Historically blocked/no-op in tested context</td></tr>
     <tr><td>aio_submit</td><td class="mono">661</td><td><span class="status-pill s-no">ENOSYS</span></td><td>AIO dead on 14.10</td></tr>
     <tr><td>aio_create</td><td class="mono">668</td><td><span class="status-pill s-no">ENOSYS</span></td><td>AIO dead on 14.10</td></tr>
     <tr><td>sigreturn</td><td class="mono">417</td><td><span class="status-pill s-partial">DISTINCT</span></td><td>Separate from 422/423/430 installer family</td></tr>
     <tr><td>installer family</td><td class="mono">422/423/430</td><td><span class="status-pill s-info">RVA 0xa0ac60</span></td><td>Identify by symbol/address, never NR-delta</td></tr>
-    <tr><td>timezone</td><td class="mono">638</td><td><span class="status-pill s-partial">16 B READ</span></td><td>Only confirmed kernel read; public data</td></tr>
+    <tr><td>timezone</td><td class="mono">638</td><td><span class="status-pill s-partial">16 B READ</span></td><td>Public data; RTM_GET is a separate read-only kernel leak</td></tr>
     <tr><td>is_in_sandbox</td><td class="mono">585</td><td><span class="status-pill s-info">DISTINCT</span></td><td>Not the same mechanism as 0x800D0219</td></tr>
     <tr><td>GPU dispatch</td><td class="mono">532</td><td><span class="status-pill s-info">SUBCMD 0x20</span></td><td>0x800D0219 SANDBOXED is this inner status</td></tr>
-    <tr><td>fstat</td><td class="mono">189</td><td><span class="status-pill s-partial">LOADER-PROVEN</span></td><td>Retest in renderer with valid fd</td></tr>
+    <tr><td>fstat</td><td class="mono">189</td><td><span class="status-pill s-partial">LOADER-PROVEN</span></td><td>K2-MATRIX-2: fstat(1)=0 in renderer</td></tr>
     <tr><td>getrlimit</td><td class="mono">194</td><td><span class="status-pill s-partial">LOADER-PROVEN</span></td><td>Retest in renderer</td></tr>
     <tr><td>pipe</td><td class="mono">42</td><td><span class="status-pill s-partial">LOADER-PROVEN</span></td><td>Retest in renderer</td></tr>
-    <tr><td>mmap</td><td class="mono">477</td><td><span class="status-pill s-partial">LOADER-PROVEN</span></td><td>Anonymous flags; retest in renderer</td></tr>
+    <tr><td>mmap</td><td class="mono">477</td><td><span class="status-pill s-partial">RENDERER-REACHABLE</span></td><td>K2-MATRIX-2: returns a user VA; X unproven</td></tr>
     <tr><td>query_memory_protection</td><td class="mono">547</td><td><span class="status-pill s-partial">INCONCLUSIVE</span></td><td>Kernel VA, out24 returns -1 on all tested kernel VAs</td></tr>
   </tbody></table></div>
   <div class="note red searchable" style="margin-top:12px"><b>Lethal / no-sweep list:</b> 601 cmds 0x03/0x04 process-kill; 622 0x400–0x493 kills on successful copyin; 631/561/573 nosys-kill; 628 container 0xFFFFFFFF panics the console; 390 kenv blocks the loader forever. Do not probe these in a sweep.</div>
@@ -1034,7 +1039,7 @@ document.getElementById("kernel").innerHTML = `
   <div class="section-head"><div><span class="eyebrow">KERNEL HISTORY</span><h2>AIO, Prolapse, Relapse, CVEs, hypervisor</h2></div><p>Public 14.x kernel work is either patched, stubbed, rumor, or gated behind a sandbox escape we do not have.</p></div>
   <div class="grid g2">
     <article class="card searchable"><div class="mini">AIO / PROLAPSE</div><h3>Dead twice over on 14.10</h3><ul class="list red"><li>Relapse <code>aio_multi_wait</code> UaF patched in 14.00.</li><li>Boot tunables gate the submit path and never open it.</li><li>Delete never drops the table lock.</li><li><code>663 mode 0 &amp;&amp; count&gt;1</code> returns EINVAL.</li><li><code>aio_submit(661)</code> and <code>aio_create(668)</code> return ENOSYS.</li><li>“Doubles” in probe 65l were double-STATUS reports, not double frees.</li></ul><p style="margin-top:8px">Prolapse’s AIO kernel stage is dead. The Canvas UAF/CVE-2026-43720 is live and blocked at the info leak. Prolapse overall is blocked, not dead.</p></article>
-    <article class="card searchable"><div class="mini">PUBLIC / HYPERVISOR</div><h3>No ready candidate</h3><ul class="list red"><li>Highest fully public jailbreak: 13.60 via Relapse.</li><li>14.00 patched the Relapse AIO UaF.</li><li>No public 14.10 userland or kernel exploit.</li><li>Private/announced 14.x exploits are rumors, not evidence.</li><li>14.10 S3-resume HV status is contested: status report says patched per Sonic_Iso; repo retraction says no source states fixed. Unresolved until an artifact.</li><li>Byepervisor-Reborn README says could work on 14.00 with modifications; untested.</li></ul></article>
+    <article class="card searchable"><div class="mini">PUBLIC / HYPERVISOR</div><h3>No ready candidate</h3><ul class="list red"><li>Highest fully public jailbreak: 13.60 via Relapse.</li><li>14.00 patched the Relapse AIO UaF.</li><li>No public 14.10 kernel exploit; the galberik userland chain is a community bench report (P0 E3), not confirmed on our unit.</li><li>Private/announced 14.x exploits are rumors, not evidence.</li><li>14.10 S3-resume HV status is contested: status report says patched per Sonic_Iso; repo retraction says no source states fixed. Unresolved until an artifact.</li><li>Byepervisor-Reborn README says could work on 14.00 with modifications; untested.</li></ul></article>
   </div>
 
   <div class="section-head"><div><span class="eyebrow">SUCCESS</span><h2>When “kernel R/W” is allowed to be claimed</h2></div><p>Three conditions. All three. No exceptions for crashes, timing, userland -1, or controlled syscall dispatch.</p></div>
@@ -1102,7 +1107,9 @@ const deadEnds = [
   ["GOT overwrite for dispatch","DEAD","Full RELRO confirmed: GOT is hardware read-only. Write faults on all entries.","JSType morph bypasses GOT entirely."],
   ["NativeExecutable dispatch (v200+)","DEAD","NativeExecutable pointer chains too indirect for the TypedArray layout.","InternalFunction morph is simpler."],
   ["GOT-index = syscall-number","DEAD","Import table not NR-sorted. The stub formula T389+(N-6)*16 is NOT validated: 2026-12-10 returning oracle returned only for T389 and GOT388; T+0xE0/+0x110/+0x120/+0x210 crashed.","Offline libkernel disassembly."],
+  ["T389+0x19B0 = sigreturn from the stub formula","UNPROVEN","Formula stub(N)=T389+(N-6)*16 only; no bytes. Predicted stubs T+0xE0/+0x110/+0x120/+0x210 crashed; only T389 and GOT388 returned (P0 B2/B4).","Offline build-matched disassembly showing SYS 417 plus a crash-RIP differential; any single arm stays PARTIAL."],
   ["Morph dispatch for SROP","SUPERSEDED","C33 (return crash) blocks morph dispatch. GOT388 direct fn overwrite (R11) + scope redirect (R14) bypasses morph entirely using real JSC thunk mechanism.","GOT388 direct fn overwrite (R11/R14)."],
+  ["v315/v316 SROP entry as evidence","CONFOUNDED","The morph path crashes even with GOT388 as the fake ExecBase target (R110/R111); R119-R123 also crash. Only T389 and GOT388 have ever returned through the returning path.","Grade confounded, not entry-level; run the pre-registered 3-arm bisection (E1-BIS-* beacons) before any stub-identity boot."],
   ["v330k timing probe as P1","DEAD","7-model review 6 AMEND / 1 REJECT. ~32s is timing-only, not a categorical external effect. 2026-12-10 poll differential showed no timeout effect at either base.","Proper P1 A/B design (blocked)."],
   ["m_scope hijack via morph","SUPERSEDED","Old claim that rdi is CallFrame, not m_scope. GOT388 R14 proves scope redirect DOES control rdi via real JSC scope walk.","GOT388 scope redirect (R14)."],
   ["SROP mc_rip at mcontext+0xB0 (PS5 model)","DEAD","R15-R17: 20+ mc_len values all returned normally with mc_rip at +0xB0.","Try mc_rip at +0xC0 or probe mcontext layout with mo=0."],
@@ -1112,13 +1119,20 @@ const deadEnds = [
 ["Widening the index tolerance as the drift fix","DEAD","All +1 acceptances failed downstream; exact tableOffs carry all 76 numeric successes; the dash branch has no measured-base gate (arw.js:1067-1073)","Fix the index prediction/geometry, not the tolerance"],
 ["+1 prediction formula correction","WITHDRAWN","2026-12-11 early boots at exact tableOff 0x3800 gave got=1510 want=1511 (overcorrection signature); arw.js:682 now has no +1","Use a tableOff-fitted shift instead"],
 ["Auto-reload as the OOM cause","UNPROVEN","0 OOM lines in the three host logs; the OOM artifact is the post-SROP console dialog (LOGBOOK 2026-12-10 (m)); the galberik tree has reload disabled (boot.js:444-445) while the walk0 probe copy reloads at 800 ms and the logs cycle ~2.2 s/boot","Per-stage OOM beacon with a cycle counter and memory sentinel"],
+["Post-FIRE fast restart as frame consumption","UNPROVEN","OOM and canary fault are indistinguishable from beacons alone (P0 G11); the console reports Out of Memory (P0 F2).","Crash RIP or another in-band oracle; no frame-consumption claim until they are separated."],
 ["ZigZag kernel.js 'likely kernel R/W' as proof","NOT PROVEN","142.7K file unread/not in local tree; STATUS speculation, not an artifact; D5/D6/D7 gates unmet.","Offline static read + hash/provenance; no citation until reviewed; still gated on plaintext image, RVAs, K4 validator."],
 ["ZigZag kprobe.js as kernel primitive","UNPROVEN","5.6K file unread/not local; purpose unknown.","Acquire offline, static read only; label community-sourced."],
 ["ZigZag payload.js PROVEN on 14.10","WRONG","STATUS 'PROVEN on 14.00' is cross-build; our 14.10 unit: mmap reachable PARTIAL, X UNPROVEN, SGDT 0 hits.","Treat as community/14.00 claim; prove mmap X + SGDT on our unit first."],
 ["Next Steps 6: kernel R/W via KASLR slide","WRONG","A slide/base is an address, not a write primitive; D1 NOT PROVEN, P4 requires two-address write+restore+controls, 0 artifacts.","Needs a validated kernel write primitive and K4; do not infer write from a leak."],
-["GDT base kernel VA = KASLR leaked","UNPROVEN","A high-half descriptor value is not a base/slide; absolute base needs 14.10 GDT RVA (D6 PARTIAL) and plaintext image (D5 BLOCKED).","Derive 14.10 GDT RVA offline before calling any VA a slide."],
+["GDT base kernel VA = KASLR leaked","UNPROVEN","A high-half descriptor value is not a base/slide; absolute base needs a 14.10 GDT RVA (D6: reliable leak, no RVA) and a plaintext image (D5 BLOCKED).","Derive 14.10 GDT RVA offline before calling any VA a slide."],
+["Cross-unit low-12-bit leak match as a shared RVA","UNPROVEN","PR #350's unit leaked 0xffffffffd3643db7, ours 0xffffffff83ae3db7 - same low 12 bits; a second console is testimony, not an artifact.","Corroboration with unverified provenance only; derive the RVA from a build-matched image."],
 ["krecon.js AF_ROUTE as our proof","WITHDRAWN","Third-party claim, unread; our unit already reproduced read-only RTM_GET leak (P0 E4/D6, 0x1c8 B, 2/2 runs).","Cite the project artifact; diff krecon offline only if parity matters."],
-["Next Steps 2 '+-1 drift FIXED'","CONTESTED","2026-12-11: 40/40 +1 boots ended PACKED_CLEANUP_UNSAFE|WEAKPTR_SHAPE_FIRST, 0 hits; geometry check compares copied metadata.","Do not assume fix holds; re-derive winner/table/early indices at reduced spray."]
+["Next Steps 2 '+-1 drift FIXED'","CONTESTED","2026-12-11: 40/40 +1 boots ended PACKED_CLEANUP_UNSAFE|WEAKPTR_SHAPE_FIRST, 0 hits; geometry check compares copied metadata.","Do not assume fix holds; re-derive winner/table/early indices at reduced spray."],
+["Stub-byte readback / disassembly from userland","DEAD","libkernel .text is XOM; every userland byte-read attempt faulted (v134-v136; P0 A7).","Offline 14.10 libkernel image required; do not retry byte reads."],
+["Poll timeout as a frame-consumption oracle","DEAD","2026-12-10 R104-R107: 30 s and 3 s arms all fast-restarted ~0.8-1.1 s at A10 and B40; no timeout tracking (P0 B12).","Do not retry as-is; needs crash RIP or another in-band oracle."],
+["17+ kernel-pointer leak routes","DEAD","KASLR deep dives exhausted; timezone gives 16 B and query_memory_protection(547) returns -1 for kernel VAs (P0 C7).","P3B stays an explicit gate; AF_ROUTE RTM_GET is a reliable read-only leak with no RVA (P0 E4/D6), not a base."],
+["Local 14.10 PUP as a plaintext image","BLOCKED","SLB2/SELF encrypted; extracted kernel.bin opaque at 7.999994 bits/byte with no ELF/FreeBSD magic (P0 D5).","Inner-layer SELF parse: pass = entropy ~6.4-6.6, anchors, valid prologues, symbols → RVA; fail = D5 stays BLOCKED, never manufacture RVAs from 13.60."],
+["Chained sigreturn / multi-syscall SROP","DEAD","C32: Orbis blocks chained sigreturn per thread (v327s/v327t); the v317g 3-call report is unreproduced (P0 C1/G7).","One sigreturn per dispatch; do not design chains."]
 ];
 
 document.getElementById("dead").innerHTML = `
@@ -1187,14 +1201,14 @@ const tasks = [
   {id:"lua-loader", title:"Lua loader userland code execution", desc:"Artemis embedded Lua plus TCP 9026 worker. Separate process from WebProcess. Artifacted.", status:"done", area:"ENTRY"},
   {id:"fontface-uaf", title:"FontFace UAF renderer R/W", desc:"Arbitrary userland read/write as implemented. Not kernel access.", status:"done", area:"PRIMITIVE"},
   {id:"read-primitives", title:"readQ / forgeRead / rdr / rdV / w6", desc:"48-bit CSS oracle read, TypedArray redirect read (no null truncation), 6-byte write.", status:"done", area:"PRIMITIVE"},
-  {id:"got-dump", title:"GOT dump and module clustering", desc:"389 libkernel entries. gBase = VT+0x106000. T389 = close (low12=0xC10, 90+ boots).", status:"done", area:"GOT"},
+  {id:"got-dump", title:"GOT dump and module clustering", desc:"389 libkernel entries. gBase = VT+0x106000. T389 = close (low12=0xC10, multi-boot; boot-count discrepancy per P0 G1).", status:"done", area:"GOT"},
   {id:"protection-sweep", title:"Full mprotect / W^X sweep", desc:"65,536 values; exactly the 32,768 without bit 0x4 accepted. RWX is dead.", status:"done", area:"MEMORY"},
   {id:"xom-proof", title:"XOM proof on libkernel/WebProcess text", desc:"rdr(T389,16) died; adjacent pages unreadable. Runtime prologue reads are invalid.", status:"done", area:"MEMORY"},
   {id:"t389-close", title:"T389 = close (NR 6) anchor", desc:"90+ observations, all low 12 bits 0xC10. 16-byte stub layout confirmed: ENDBR64+mov+syscall+ret.", status:"done", area:"GOT"},
   {id:"q8f-behavior", title:"Q8F behavioral setcontext PoC", desc:"FIRE then controlled crash. Superseded by JSType morph (v312).", status:"done", area:"DISPATCH"},
   {id:"jstype-morph", title:"JSType morph native dispatch (v312)", desc:"Copy InternalFunction header (JSType=27) onto TypedArray. LLInt reads fn ptr from +0x10, calls it. close() dispatched. BREAKTHROUGH.", status:"done", area:"DISPATCH"},
-  {id:"sigreturn-callable", title:"Sigreturn callable (v313)", desc:"T389+0x19B0 (SYS 417) entered the kernel. Crashed from garbage frame, NOT from EINVAL.", status:"done", area:"DISPATCH"},
-  {id:"stub-table", title:"Syscall stub table mapped", desc:"stub(N)=T389+(N-6)*16 is UNVALIDATED: only T389 and GOT388 returned; T+0xE0, +0x110, +0x120, +0x210 crashed. Needs offline libkernel disassembly.", status:"active", area:"GOT"},
+  {id:"sigreturn-callable", title:"Sigreturn callable (v313)", desc:"T389+0x19B0 dispatched and crashed from a garbage frame. Stub identity (B2) and frame consumption (B9) are UNVERIFIED; 'entered the kernel' and 'not EINVAL' are not artifacted. G11 (OOM vs canary) unresolved.", status:"active", area:"DISPATCH"},
+  {id:"stub-table", title:"Syscall stub table mapped", desc:"stub(N)=T389+(N-6)*16 is UNVALIDATED: only T389 and GOT388 returned; T+0xE0, +0x110, +0x120, +0x210 crashed. Needs offline libkernel disassembly.", status:"blocked", area:"GOT"},
   {id:"go-discovery", title:"JSGlobalObject discovery", desc:"0x10004fdb68 observed (JSType=51); cross-boot stability NOT established (other runs: 0x10004f8d68 / 0x10004fe868). Read live. Butterfly at +0x08.", status:"done", area:"PRIMITIVE"},
   {id:"got-relro", title:"Full RELRO confirmed", desc:"GOT is hardware read-only. Bypassed by JSType morph.", status:"done", area:"GOT"},
   {id:"bigint-confirmed", title:"BigInt confirmed DEAD", desc:"Hangs the PS5 browser. All arithmetic Number-only (48-bit). Standing constraint.", status:"done", area:"PRIMITIVE"},
@@ -1211,7 +1225,7 @@ const tasks = [
   {id:"dual-review", title:"DUAL-RDR blocker review verified", desc:"Initial 3 CONFIRM / 4 AMEND / 0 REJECT; final 7/7 CONFIRM. Scope corrections recorded.", status:"done", area:"PANEL"},
   {id:"critique-review", title:"V129–V136 critique review", desc:"Two rounds: 0/5/2 then 0/4/3. Record is pre-v129 and materially outdated; stronger labels rejected.", status:"done", area:"PANEL"},
   {id:"v140-symbol", title:"v140-v152 .dynamic symbol-name route", desc:"16 boots exhausted: Group 1 false (v143), WebKit_base XOM (v144), DT_NULL false positives (v145-v150), DT_PLTGOT not found (v151-v152). DEAD.", status:"dead", area:"DEAD"},
-  {id:"srop-proof", title:"v315/v316 SROP entry proof", desc:"ENTRY PROVEN: v315 close(999) + v316 getpid(20) both consumed by sigreturn (GO→crash, no RET). Register-install oracle still missing. Do not call this full SROP proof.", status:"done", area:"SROP"},
+  {id:"srop-proof", title:"v315/v316 SROP entry proof", desc:"PARTIAL and CONFOUNDED (2026-12-12): v315 close(999) + v316 getpid(20) crashed after dispatch, but the morph path crashes even with GOT388 as target, so entry evidence is not independent. Register install and syscall identity unproven (B11); G11 OOM-vs-canary unresolved. Do not call this SROP proof.", status:"active", area:"SROP"},
   {id:"srop-chain-v317g", title:"v317g SROP chain (contested)", desc:"Reported getpid→sigreturn→close(998) from one trigger on 2026-12-07. Later v327s-c/v327t show C32: Orbis blocks chained sigreturn per thread. Treat as unreproduced; no return/errno artifact.", status:"dead", area:"SROP"},
   {id:"xom-confirmed", title:"v322h XOM confirmed", desc:"Arbitrary read of code pages → OOM (not data, not crash). Data pages readable, code pages execute-only (AMD PKU/PKRU). ROP gadget scanning is DEAD.", status:"done", area:"MEMORY"},
   {id:"minimal-morph", title:"v324R-V minimal morph + vmv frame", desc:"1-byte JSType change (d2+0x05=27) keeps TypedArray StructureID. GC ignores m_globalObject. Frame at vmv via h0 direct writes. Zero rdr for frame. Eliminates all v324k-P OOMs.", status:"done", area:"SROP"},
@@ -1219,15 +1233,15 @@ const tasks = [
   {id:"mprotect-shellcode", title:"v324Y mprotect + UDP shellcode", desc:"mprotect(page_base,0x4000,PROT_RWX) SROP + 58-byte shellcode. RESULT: OOM 2.17s, no UDP. mprotect EPERM — sandbox blocks PROT_EXEC. ret→vmv+0x60 (NX data page)→page fault. Shellcode needs ROP-only approach.", status:"dead", area:"SROP"},
   {id:"sendto-fds", title:"v325/v325b sendto on existing fds", desc:"sendto via SROP on fds 3-30 (28/28). Zero DGRAM sockets in WebProcess. Network sockets in Network Process.", status:"dead", area:"SROP"},
   {id:"vm-discovery", title:"v326-v327m VM discovery chain", desc:"SA→PT(+0x58)→Structure(SID≤10)→VM(+0x08). VM at 0x10002dea50. VT=VM+0x00. gBase=VT+0x106000. JSGlobalObject=192B.", status:"done", area:"PRIMITIVE"},
-  {id:"srop-morph", title:"v327q SROP via morph dispatch", desc:"v327q: sigreturn stub reached via morph; syscall entry confirmed (getpid frame → GO+noRET → crash). Register install/oracle and faithful return remain unproven. v330k is timing-only.", status:"done", area:"SROP"},
+  {id:"srop-morph", title:"v327q SROP via morph dispatch", desc:"B11 PARTIAL: sigreturn stub reached via morph and crashed after dispatch (getpid frame), with no external oracle. The morph path never returns (R119-R123), register install is unproven, and v330k is timing-only. G11 unresolved.", status:"blocked", area:"SROP"},
   {id:"chained-sigreturn", title:"v327s-c/t chained sigreturn", desc:"Orbis kernel blocks chained sigreturn per-thread. Only ONE sigreturn per morph dispatch. DEAD.", status:"dead", area:"SROP"},
   {id:"return-crash", title:"v327u-v327y-b return-to-JS crash", desc:"Morph dispatch crashes on RETURN (R119-R123 2026-12-10: never returns; R3+0x108 unstable). C33 is a standing constraint; the varr.pi path returns but has fixed rdi.", status:"blocked", area:"DISPATCH"},
-  {id:"intel-integration", title:"External intel integrated", desc:"KRECON sysctl map (0 kptrs), 13.60↔14.22 kernel diff (31 fixes), SMAP OFF, RTM_GET KASLR leak candidate (unverified), cap bit 62.", status:"done", area:"Intel"},
-  {id:"p0-freeze", title:"P0 evidence freeze + claim registry", desc:"P0_CLAIM_REGISTRY.md created 2026-12-10: graded rows across primitives/frame/constraints/kernel/quarantine/timing; Oracle A, Track C, mapping and RED defined; G2/G3/G4 accepted as open blockers. Quarantine unresolved rows, do not delete them.", status:"done", area:"ROADMAP"},
+  {id:"intel-integration", title:"External intel integrated", desc:"KRECON sysctl map (0 kptrs), 13.60↔14.22 kernel diff (31 fixes), SMAP OFF, RTM_GET KASLR leak later reproduced read-only on our unit (P0 E4/D6), cap bit 62.", status:"done", area:"Intel"},
+  {id:"p0-freeze", title:"P0 evidence freeze + claim registry", desc:"P0_CLAIM_REGISTRY.md created 2026-12-10: graded rows across primitives/frame/constraints/kernel/quarantine/timing; Oracle A, Track C, mapping and RED defined; G2/G3/G4 accepted as OPEN blockers - acceptance is recorded, not resolution (all three stay unresolved and must not be ticked as closed). Quarantine unresolved rows, do not delete them.", status:"done", area:"ROADMAP"},
   {id:"p1-oracle", title:"P1 external oracle (pre-registered A/B)", desc:"v330k is timing-only, NOT P1. 2026-12-10: returning oracle exists (T389/GOT388) but rdi is fixed at ExecState* and no external sink is identified. BLOCKED on argument control or a sink. Pass = differential external effect, not FIRE/no-NOPE/-1/TLS/~2s.", status:"blocked", area:"ROADMAP"},
   {id:"v330-review", title:"v330h–v330k 7-model review", desc:"6 AMEND / 1 REJECT / 0 CONFIRM. v330k ~32s is timing-only, not P1. Blockers: RDI/SA pivot, SA+0x10 overlap, JSType header-vs-pointer, stub base vs T389+0x09, d2 restore, wr6 high bytes, R3/fexe. Written to V330H_V330K_REVIEW.md.", status:"done", area:"PANEL"},
   {id:"got388-fn-overwrite", title:"GOT388 direct fn overwrite (R11)", desc:"Overwrite escape() NativeExecutable m_function (+0x20) with GOT stub address. JSC uses real thunk/scope/return. BREAKTHROUGH — bypasses morph and C33.", status:"done", area:"DISPATCH"},
-  {id:"got388-scope-redirect", title:"GOT388 scope redirect rdi=SA (R14)", desc:"Overwrite escape JSFunction m_scope (+0x10) to SA. PS5 scope walk ignores JSType, walks m_next until NULL. SA+0x10=0 terminates -> rdi=SA.", status:"done", area:"DISPATCH"},
+  {id:"got388-scope-redirect", title:"GOT388 scope redirect rdi=SA (R14)", desc:"Overwrite escape JSFunction m_scope (+0x10) to SA. PS5 scope walk ignores JSType, walks m_next until NULL. SA+0x10=0 terminates -> rdi=SA (R14). 2026-12-10 R866/R868: m_scope=SA crashed even for GOT388; no survivable rdi=SA call, route closed.", status:"done", area:"DISPATCH"},
   {id:"got388-stub-identity", title:"R19 stub identity diagnostic", desc:"2026-12-10: only T389 and GOT388 returned; T+0xE0, T+0x110, T+0x120, T+0x210 crashed. The linear stub formula is unvalidated; identity needs an offline image. BLOCKED.", status:"blocked", area:"SROP"},
   {id:"got388-mcontext", title:"Resolve mcontext layout for mo=0", desc:"2026-12-10: A10/B40, canary, mc_len, target, poll and hang controls all non-discriminating; no crash RIP channel. Needs offline image or a new oracle. BLOCKED.", status:"blocked", area:"SROP"},
   {id:"got388-gc-window", title:"GC-safe scope redirect pattern", desc:"R19v1 died from GC walking redirected scope chain. R19v2 fix: redirect only during 3-line escape() call, restore immediately. Pattern writes/reads outside redirect.", status:"done", area:"DISPATCH"},
@@ -1238,7 +1252,7 @@ const tasks = [
   {id:"srop-chain-multi", title:"Chain multiple syscalls via sigreturn", desc:"BLOCKED by C32: chained sigreturn is dead per-thread. Do not retry. Design any multi-syscall work as one sigreturn per dispatch with an external oracle.", status:"blocked", area:"SROP"},
   {id:"k15-syscalls", title:"K1.5 controlled syscall execution via SROP", desc:"Needs two distinct syscalls with two categorical external artifacts. Entry only today (v315/v316/v327q); v330k is timing-only, not a categorical oracle. No errno. Gate: P1.", status:"blocked", area:"KERNEL"},
   {id:"k2-matrix", title:"K2 renderer syscall capability matrix via POC oracle", desc:"Batches 1-4 ran via the returning POC (rax + __error pointer, not errno). No kernel write primitive found; rdi is fixed at ExecState*.", status:"blocked", area:"KERNEL"},
-  {id:"kernel-leak", title:"Kernel pointer leak from WebProcess", desc:"RTM_GET read-only kernel leak reproduced on our unit: kernel text, stack, canary and &__stack_chk_guard (2/2 chain runs). Read-only - NOT kernel R/W.", status:"done", area:"KERNEL"},
+  {id:"kernel-leak", title:"Kernel pointer leak from WebProcess", desc:"RTM_GET read-only kernel leak reproduced on our unit: kernel text, stack, canary and &__stack_chk_guard (2/2 chain runs). E4 PROVEN (read-only info leak); D6 PARTIAL - reliable leak, no RVA (the gap is an RVA, not credibility). Read-only - NOT kernel R/W.", status:"done", area:"KERNEL"},
   {id:"k3-hunt", title:"K3 kernel defect candidate hunt", desc:"Requires P2 matrix + plaintext 14.10 image; rank candidates and validate one at a time (read-only reachability first). One null is not proof of absence.", status:"blocked", area:"KERNEL"},
   {id:"offline-image", title:"Acquire a plaintext 14.10 kernel image", desc:"2026-12-10: the local 14.10 PUP is encrypted and its extracted kernel.bin is opaque (7.999994 bits/byte, no ELF). No plaintext 14.10 image exists on this PC. Needs inner decryption or a live 14.10 kernel dump. BLOCKED.", status:"blocked", area:"KERNEL"},
   {id:"so-sndbuf", title:"SO_SNDBUF resize TOCTOU", desc:"Cheap Track C backup, not a primary path. Test reachability only after P1; do not spend the oracle budget on it. BLOCKED until P1.", status:"blocked", area:"KERNEL"},
@@ -1255,14 +1269,15 @@ const tasks = [
   {id:"oracle-b", title:"Build Oracle B return-safe landing stub", desc:"SUPERSEDED: morph dispatch is the return-safe path.", status:"dead", area:"DEAD"},
   {id:"renderer-156c", title:"Transfer 156c from loader to renderer", desc:"SUPERSEDED: morph dispatch works directly in the renderer.", status:"dead", area:"DEAD"},
   {id:"old-go-frame", title:"Old 156c frame at a stable GO", desc:"SUPERSEDED: morph+SROP replaces old frame. GO is not fixed; observed 0x10004fdb68 / 0x10004f8d68 / 0x10004fe868. Re-read live.", status:"dead", area:"DEAD"},
-  {id:"plus08", title:"Confirm close() syscall offset", desc:"RESOLVED: 16-byte stub, syscall at +0x09.", status:"dead", area:"DEAD"},
+  {id:"plus08", title:"Confirm close() syscall offset", desc:"CONTESTED: syscall at +0x08 vs +0x09 (P0 B5/G3). Needs offline libkernel disassembly; tracked by stub-table.", status:"dead", area:"DEAD"},
   {id:"offline-close", title:"Offline-verify close() and ENDBR64", desc:"RESOLVED: stub layout confirmed by morph dispatch + IBT.", status:"dead", area:"DEAD"},
   {id:"live-go", title:"Validate a live-GO discovery method", desc:"NO FIXED VALUE: 0x10004fdb68 / 0x10004f8d68 / 0x10004fe868 observed. Read live each boot; butterfly at +0x08 is dynamic.", status:"dead", area:"DEAD"},
   {id:"got-counts", title:"Reconcile GOT counts", desc:"SUPERSEDED: GOT mapped directly. 389 libkernel entries.", status:"dead", area:"DEAD"},
   {id:"bigint-check", title:"Re-verify BigInt", desc:"RESOLVED: hangs the browser. Confirmed definitively.", status:"dead", area:"DEAD"},
   {id:"heap-measure", title:"Measure per-phase heap", desc:"PARTIALLY RESOLVED: PF=150, K=512, SZ=192 work reliably.", status:"dead", area:"DEAD"},
-  {id:"oom-root", title:"Explain and fix probe OOM", desc:"OOM still confounds post-FIRE restarts; STATUS.md spray-size root cause is unproven and pre-SROP vs post-FIRE is not separated (no OOM line in host logs; console dialog is post-SROP). Needs crash RIP or an OOM-proof oracle.", status:"active", area:"DEAD"},
+  {id:"oom-root", title:"Explain and fix probe OOM", desc:"G11 (OOM vs canary fault) is UNRESOLVED and load-bearing: every post-FIRE fast restart is consistent with an OOM kill, so no frame-consumption claim is available until the two are separated. STATUS.md spray-size root cause is unproven and pre-SROP vs post-FIRE is not separated (no OOM line in host logs; console dialog is post-SROP). Needs crash RIP or an OOM-proof oracle.", status:"active", area:"DEAD"},
   {id:"mprotect-rwx", title:"mprotect -> RWX / shellcode", desc:"W^X hypervisor-enforced; bit 0x4 blocked; JSC heap RW/NX. Do not retry.", status:"dead", area:"DEAD"},
+  {id:"mmap-x", title:"mmap RWX / MAP_FIXED X-bit", desc:"Returned VA is not X: only 0x200b48000 from the old pre-SGDT payload; MAP_FIXED 0x300000000 never reached a pivot. Measure entry prot with 547 and run a mov-eax exec canary before SGDT. W^X stands in tested routes.", status:"blocked", area:"MEMORY"},
   {id:"jit-code", title:"JIT pool executable write", desc:"VM+0x20 claim unverified/NULL. No executable user page demonstrated.", status:"dead", area:"DEAD"},
   {id:"ret-rop", title:"ret-ROP in WebProcess", desc:"Ret-ROP from the CSS-setter pivot is proven in this pivot (batched chains returned to JS). Scoped: not a ret into an attacker-writable page; the old shadow-stack reason does not apply here.", status:"done", area:"DEAD"},
   {id:"public-cve", title:"Public kernel CVEs as a route", desc:"Blocked/stubbed on 14.10; no reachable kernel R/W primitive found.", status:"dead", area:"DEAD"},
@@ -1309,7 +1324,7 @@ function updateProgress(){
   const tb = document.getElementById("taskBar");
   if(tb) tb.style.width = pct+"%";
   const tc = document.getElementById("taskCount");
-  if(tc) tc.textContent = done+" / "+tracked.length+" tracked complete";
+  if(tc) tc.textContent = done+" / "+tracked.length+" tracked items checked (tracker, not evidence)";
 }
 function renderTasks(){
   const mount = document.getElementById("taskMount");
@@ -1343,7 +1358,7 @@ function setTaskFilter(f){
 document.getElementById("tasks").innerHTML = `
   <div class="section-head">
     <div><span class="eyebrow">08 / TASK BOARD</span><h2>Every gate, one checklist</h2></div>
-    <p>Checkboxes persist in this browser. Dead tasks are excluded from the completion percentage.</p>
+    <p>Checkboxes persist in this browser. Dead tasks are excluded from the completion percentage. The percentage also counts non-artifact items (closed routes, panel ratifications, ops moves) - it is a project tracker, <b>NOT research progress</b>.</p>
   </div>
   <div class="taskbar">
     <div class="task-progress"><strong id="taskPct">0%</strong><div class="bar"><i id="taskBar" style="width:0%"></i></div><small id="taskCount">0 / 0</small></div>
@@ -1356,8 +1371,8 @@ document.getElementById("tasks").innerHTML = `
     <button class="chip" data-taskfilter="dead">DEAD</button>
   </div>
   <div class="task-list" id="taskMount"></div>
-  <div class="legend"><span><i style="background:var(--lime)"></i>DONE = artifacted</span><span><i style="background:var(--cyan)"></i>ACTIVE = current work</span><span><i style="background:var(--amber)"></i>NEXT = queued</span><span><i style="background:var(--red)"></i>BLOCKED = needs prerequisite</span><span><i style="background:#7b2525"></i>DEAD = do not retry</span></div>
-  <div class="note amber searchable" style="margin-top:16px"><b>Manual only:</b> every console task waits for explicit user go-ahead. One UAF per reboot. “Checkbox complete” is a project tracker, not evidence. Evidence lives in the value index and archive.</div>
+  <div class="legend"><span><i style="background:var(--lime)"></i>DONE = artifacted OR milestone (route closed / panel / ops)</span><span><i style="background:var(--cyan)"></i>ACTIVE = current work</span><span><i style="background:var(--amber)"></i>NEXT = queued</span><span><i style="background:var(--red)"></i>BLOCKED = needs prerequisite</span><span><i style="background:#7b2525"></i>DEAD = do not retry</span></div>
+  <div class="note amber searchable" style="margin-top:16px"><b>Manual only:</b> every console task waits for explicit user go-ahead. One UAF per reboot. “Checkbox complete” is a project tracker, not evidence. Status pills are tracker states, not grades - grades live in the claim registry as PROVEN (scope, evidence form). Evidence lives in the value index and archive.</div>
 `;
 document.querySelectorAll("[data-taskfilter]").forEach(b=>b.addEventListener("click",()=>setTaskFilter(b.dataset.taskfilter)));
 renderTasks();
@@ -1393,6 +1408,7 @@ const values = [
   ["FRAME","flags","0","Gate 2, must be at most 7"],
   ["FRAME","type","0x10000","Gate 3; 0x10002 also allowed"],
   ["FRAME","subtype","0","Only for type 0x10002"],
+  ["FRAME","mc_fpformat","0x10002","A10/B40 and v324X readback (vmv+0xE0); write/readback proven, kernel acceptance unverified (P0 B7)"],
   ["FRAME","RIP","T389 + 0x08","Plausible; +0x0C not proven"],
   ["FRAME","RSP","RFSP + 0x600","May stay zero in sleep oracle"],
   ["FRAME","SS","0x3B","RPL 3"],
@@ -1424,11 +1440,12 @@ const values = [
   ["GOT","GOT[387]","T389 - 0x90","Page offset 0xB80"],
   ["GOT","GOT[374]","T389 - 0x380","Page offset 0x890"],
   ["GOT","libkernel entries","374, 386, 387, 388, 389","5 named libkernel GOT hits"],
+  ["GOT","libkernel GOT entries mapped","389","TypedArray redirect mapping (v230-v280; Q11); gBase = VT+0x106000"],
   ["GOT","GOT[0]","0x82f534e10","v136 readable qword"],
   ["GOT","GOT[1]","0x82f544710","v136 readable qword"],
   ["GOT","GOT[2]","0x82f52a640","v136 readable qword"],
   ["GOT","GOT[415]","disputed","Q128 said sigreturn; Q198E says not libkernel"],
-  ["GOT","pop rdi; ret","T389 + 0xB","Suspected; may be jb displacement"],
+  ["GOT","pop rdi; ret","T389 + 0xB","RESOLVED NO (Q14): part of the syscall sequence, not a gadget"],
   ["GOT","syscall","T389 + 0x08","Plausible"],
   ["GOT","jb cerror","T389 + 0x0A","FreeBSD RSYSCALL"],
   ["GOT","ret","T389 + 0x0C","13-byte stub"],
@@ -1515,7 +1532,7 @@ const values = [
   ["SYSCALL","sigreturn","417","distinct from installer"],
   ["SYSCALL","installer","422/423/430","RVA 0xa0ac60"],
   ["SYSCALL","thr_new","455","loader thread"],
-  ["SYSCALL","timezone read","638","16 bytes; only kernel read"],
+  ["SYSCALL","timezone read","638","16 bytes read-only; not the only kernel read (AF_ROUTE RTM_GET, P0 E4)"],
   ["SYSCALL","is_in_sandbox","585","distinct mechanism"],
   ["SYSCALL","GPU dispatch","532","subcommand 0x20"],
   ["SYSCALL","fstat","189","loader-proven"],
@@ -1540,8 +1557,8 @@ const values = [
   ["MEMORY","Q137 survivor","+0x38 and above","Frame boundary"],
   ["MEMORY","XOM pages","pg-0x1000 / pg / pg+0x1000 / pg-0x2000","All unreadable"],
   ["KERNEL","supervisor R/W","none","Not proven"],
-  ["KERNEL","KASLR techniques","17+ dead","No current leak"],
-  ["KERNEL","timezone read","16 bytes","638 only"],
+  ["KERNEL","KASLR techniques","17+ dead","No base/slide from these routes; RTM_GET read-only leak (P0 E4/D6)"],
+  ["KERNEL","timezone read","16 bytes","638; read-only (RTM_GET is a separate read-only leak, P0 E4)"],
   ["KERNEL","installer RVA","0xa0ac60","430/422/423 converge"],
   ["KERNEL","installer call sites","0x437dd1 / 0xc379d2 / 0xc37b4c","Static disassembly"],
   ["KERNEL","13.60 image size","0xE6E5C0 bytes","Partial proxy"],
@@ -1585,6 +1602,7 @@ const values = [
   ["GOT","GOT indexing","GOT[i] = gBase + i*8","Measured 2026-12-10: CHK388 == CHK388W on every run"],
   ["GOT","GOT[388] live","T389 - 0x190","Measured 2026-12-10 (not just inferred)"],
   ["GOT","stub formula","UNVALIDATED","Only T389 returned; T+0xE0/+0x110/+0x120/+0x210 crashed"],
+  ["GOT","syscall stub stride","16 bytes","ENDBR64(4)+mov eax,N(5)+syscall(2)+ret(1)+pad(4); stub(N)=T389+(N-6)*16 is inferred, not validated (P0 B4)"],
   ["PROBE","returning dispatch","varr.pi + m_function","T389 and GOT388 return; dead target faults; original returns"],
   ["PROBE","hang canary","T+0x2A0 (sigsuspend candidate)","No hang 2026-12-10; blocked or not consumed"],
   ["PROBE","OOM","Out of Memory dialog","Post-SROP restarts OOM-confounded; no crash RIP"],
@@ -1702,13 +1720,21 @@ renderValues();
 /* PART5 */
 const docs = [
   ["MASTER_ALL_FINDINGS_STAGES_NEXT.md","Consolidated authority: truth gate, stages, dead ends, §17–§20 reviews","AUTHORITY"],
+  ["P0_CLAIM_REGISTRY.md","Graded claim registry: primitives, frame, constraints, kernel gates, quarantine, timing traps","AUTHORITY"],
+  ["TELEGRAM_CORPUS_CHECK_2026-12-12.md","Telegram community corpus check: ~230 files, top signals, contradictions, safety notes","CHECK"],
   ["LOGBOOK.md","Chronological raw record from T7 through v140","RAW LOG"],
+  ["CLASS_SESSION_2026-12-12.md","Class session 2026-12-12: 4 members, 2 rounds on the master dossier; truth gate unchanged","SESSION"],
   ["V129_V136_CRITIQUE_REVIEW.md","Two-round 7-agent review of the critique; corrected claim table","REVIEW"],
+  ["V330H_V330K_REVIEW.md","7-model review of v330h–v330k: 6 AMEND / 1 REJECT; v330k timing-only","REVIEW"],
+  ["MASTER_UPDATE_v330h_v330k.md","v330h–v330k update: morph dispatch SROP chain record","UPDATE"],
+  ["REPLY_TO_MASTER_UPDATE_v330h_v330k.md","7-model panel synthesis reply to the v330 update","REVIEW"],
   ["DUAL_RDR_OOM_BLOCKER.md","Original blocker claim: callback length, second rdr, OOM","CLAIM"],
   ["DUAL_RDR_OOM_BLOCKER_REVIEW.md","Corrected review; GO variability, h0 geometry, +0x08 caveat","REVIEW"],
   ["DUAL_RDR_OOM_BLOCKER_REVIEW_VERIFICATION.md","Verification: 3/4/0 initial, 7/7 final","RECORD"],
   ["KERNEL_RW_PLAN_14_10.md","Gated K0–K4 kernel R/W search plan","PLAN"],
   ["KERNEL_RW_PLAN_VERIFICATION.md","Three-round 7/7 CONFIRM record","RECORD"],
+  ["KERNEL_RW_ROADMAP_CONSENSUS.md","7-model consensus (7/7 AMEND): gated roadmap and stop rules","AUTHORITY"],
+  ["KERNEL_RW_ROADMAP_14_10.json","Machine-readable roadmap phases, prereqs and stop conditions","PLAN"],
   ["XOM_BLOCKER_AND_SETCONTEXT_PATH.md","v137–v140 .dynamic/symbol route; correction note; not ratified as written","WORKING"],
   ["Q198E_CONSENSUS.md","156c frame, installer gates, 17.5 s oracle, caveats","AUTHORITY"],
   ["Q200N_RECONCILED_SPEC.md","Resolved 156c frame and merged boot sequence","AUTHORITY"],
@@ -1732,6 +1758,9 @@ const docs = [
   ["HANDOFF_Q198.md","Session handoff: frame/layout question","HANDOFF"],
   ["HANDOFF_Q198d.md","Q198d results: invalid frame, no delay","HANDOFF"],
   ["Q200N_CONSENSUS.md","Merged .dynamic/156c boot consensus and plan","AUTHORITY"],
+  ["ADDRESS_NEURAL_MAP_2026-12-09.md","Address neural map (markdown source)","MAP"],
+  ["ADDRESS_NEURAL_MAP_2026-12-09.html","Address neural map (HTML view)","MAP"],
+  ["ADDRESS_NEURAL_MAP_2026-12-09.canvas","Address neural map (JSON canvas)","MAP"],
   ["PS5_14_10_COMPLETE_DOSSIER.html","This single-file browsable dossier","THIS FILE"],
   ["sc_listener.py","Small local listener helper in the project folder","TOOL"],
   ["MCONTEXT_INSTALL_14_10.md","Measured 156c mcontext installer layout and gates","AUTHORITY"]
@@ -1747,7 +1776,10 @@ const panels = [
   ["Q202","Briefing2 plan A0–A6","7-agent, 4 rounds, 28 turns","7/7 RATIFY; 7/7 100_PROVEN: NO","Ratified"],
   ["KERNEL","Kernel R/W search plan","7-agent, 3 rounds","Final 7/7 CONFIRM","Ratified"],
   ["DUAL","DUAL-RDR OOM blocker","7-agent, 2 passes","3/4/0 initial -> 7/7 CONFIRM final","Verified"],
-  ["V129","V129–V136 critique","7-agent, 2 rounds","0/5/2 -> 0/4/3; record stale; strong labels rejected","Review"]
+  ["V129","V129–V136 critique","7-agent, 2 rounds","0/5/2 -> 0/4/3; record stale; strong labels rejected","Review"],
+  ["STATUS8","STATUS.md vs Dossier contradictions","8-agent","Dispositions recorded; open items remain","Review"],
+  ["CLASS","PS5 14.10 research class session (2026-12-12)","4 members, 2 rounds","No truth-gate movement; ranked next: D5 offline image, pre-registered 3-arm bisection, conjunctive evidence forms, registry sync","Convened"],
+  ["AUDIT","Dossier tab-audit recheck (2026-12-12)","7 agents","SQ23/SQ24 keep green pills though the recheck says only PARTIALLY SUPPORTED / WEAKLY","Review"]
 ];
 
 document.getElementById("archive").innerHTML = `
@@ -1756,8 +1788,8 @@ document.getElementById("archive").innerHTML = `
     <p>The complete local corpus. Every file is represented in the dossier, even when its claim was later amended.</p>
   </div>
   <div class="grid g3">
-    <div class="stat searchable"><strong>34</strong><span>CORPUS FILES INDEXED</span></div>
-    <div class="stat searchable"><strong>11</strong><span>7-AGENT PANEL ROUNDS</span></div>
+    <div class="stat searchable"><strong>45</strong><span>CORPUS FILES INDEXED</span></div>
+    <div class="stat searchable"><strong>13</strong><span>PANEL ROUNDS</span></div>
     <div class="stat searchable"><strong>0</strong><span>CONSOLE TESTS IN THIS BUILD</span></div>
   </div>
   <div class="section-head"><div><span class="eyebrow">PANELS</span><h2>Votes and outcomes</h2></div><p>Confirmations are document checks only. They never prove kernel R/W or a jailbreak.</p></div>
@@ -1858,13 +1890,14 @@ function renderCommunity(){
   const repos = [
     {name:"ZigZagBoi1/PS5-14.10-Research", url:"https://github.com/ZigZagBoi1/PS5-14.10-Research", status:"ACTIVE", lastPush:"2026-11-28", prs:18, issues:12, stars:"~40",
      findings:[
-       {tag:"BREAKTHROUGH",color:"var(--lime)",title:"galberik-userland chain COMPLETES on 14.00",body:"Andrew-dll commit f453bcf: setter-write ARW, pivot, native calls proven across 11+ boots by sanechkin79. PIVOT_POST+SETTER_RETURN. Issue #339 (49 comments) details retail 14.00 bench work."},
+       {tag:"COMMUNITY / QUARANTINED",color:"var(--amber)",title:"galberik-userland chain: 14.00 bench + our 14.10 unit",body:"Andrew-dll commit f453bcf: setter-write ARW, pivot, native calls proven across 11+ boots by sanechkin79 on 14.00 (Issue #339, 49 comments; PIVOT_POST+SETTER_RETURN). The userland chain also completed on our 14.10 unit (LOGBOOK 2026-12-10 ab, VERDICT 13529/13533) - P0 E3's 'our unit not tested' is stale. Userland stage only: no kernel primitive."},
        {tag:"INTEL",color:"var(--cyan)",title:"Corrected base anchor: BASE = VT - 0x324DB28",body:"Updated anchor formula confirmed across multiple boots. Our VT+0x106000=gBase is consistent."},
-       {tag:"INTEL",color:"var(--cyan)",title:"E9 thunk table anchoring for stripped kernels (PR #345)",body:"8-byte E9 linker thunks in registration records locate handlers in stripped kernel builds. All network kernel parsers clean (ICMPv6/ND, frag6, TCP, IPv4)."},
-       {tag:"INTEL",color:"var(--cyan)",title:"Syscall ID corrections (PR #345)",body:"0x86=shutdown, 0x27=recvmsg, 0x8e is NOT getpeername. Corrects earlier assumptions."},
+       {tag:"INTEL",color:"var(--cyan)",title:"E9 thunk table anchoring for stripped kernels (PR #345, 14.22 kernel ELF)",body:"8-byte E9 linker thunks in registration records locate handlers in stripped kernel builds. All network kernel parsers clean (ICMPv6/ND, frag6, TCP, IPv4)."},
+       {tag:"INTEL",color:"var(--cyan)",title:"Syscall ID corrections (PR #345, 14.22 kernel ELF)",body:"0x86=shutdown, 0x27=recvmsg, 0x8e is NOT getpeername. Corrects earlier assumptions."},
        {tag:"LEAD / UNVERIFIED",color:"var(--amber)",title:"GPU mmap(477) from WebContent with fixed hints (PR #337)",body:"External PR claims mmap(0x30000000, ...) lands at the requested hint from browser context. NOT reproduced by this dossier: mmap(477) is loader-proven only (syscall table). A fixed user VA is not a kernel-pointer leak. Needs a renderer artifact before use."},
        {tag:"LEAD / UNVERIFIED",color:"var(--amber)",title:"thr_create child threads from WebContent (PR #337)",body:"External PR claims thread creation from WebContent. This dossier's own artifact is loader-context only (TID 0x18E3D); renderer/JSC thread creation is NOT proven. Retest before use."},
-       {tag:"INTEL",color:"var(--amber)",title:"Sandbox: AF_INET=EAFNOSUPPORT, UDP sendto=fabricated EFAULT (PR #337)",body:"Confirms our v325/v325b sendto dead end. Network sockets not available from renderer."}
+       {tag:"INTEL",color:"var(--amber)",title:"Sandbox: AF_INET=EAFNOSUPPORT, UDP sendto=fabricated EFAULT (PR #337)",body:"Confirms our v325/v325b sendto dead end. Network sockets not available from renderer."},
+       {tag:"LEAD / COMMUNITY",color:"var(--amber)",title:"krecon.js AF_ROUTE KASLR leak (unread third-party claim)",body:"ZigZag exploit/native/krecon.js is listed as an AF_ROUTE KASLR leak (single-threaded; 'safe' is a third-party label; V14.00-v14.23 range). Not local, not read, not executed. Our own unit already reproduced a read-only RTM_GET leak (P0 E4/D6, 2/2 chain runs, 0x1c8 bytes); krecon is not our proof and adds no kernel R/W. A leak is not a write."}
      ]},
     {name:"pastawithpesto/PS5-14.10-Jailbreak-Research", url:"https://github.com/pastawithpesto/PS5-14.10-Jailbreak-Research", status:"ISSUES ACTIVE", lastPush:"2026-11-05", prs:3, issues:12, stars:"~20",
      findings:[
@@ -1905,19 +1938,21 @@ function renderCommunity(){
   const crossRepoIntel = `
     <div class="section-head" style="margin-top:24px"><div><span class="eyebrow">CROSS-REPO SYNTHESIS</span><h2>What this means for our chain</h2></div></div>
     <div class="grid g3">
-      <article class="card searchable" style="border:2px solid var(--lime)"><div class="mini" style="color:var(--lime)">OPPORTUNITY</div><h3>galberik-userland completes on 14.00</h3><p>Andrew-dll proves setter-write ARW + pivot + native calls on retail 14.00 across 11+ boots. If this works on 14.10, it is an alternative to our SROP chain. Key question: does it depend on JIT features absent on 14.10?</p></article>
+      <article class="card searchable" style="border:2px solid var(--lime)"><div class="mini" style="color:var(--lime)">OPPORTUNITY</div><h3>galberik-userland completes on 14.00</h3><p>Andrew-dll proves setter-write ARW + pivot + native calls on retail 14.00 across 11+ boots. The userland chain has since completed on our 14.10 unit too (LOGBOOK 2026-12-10 ab: VERDICT 13529/13533), so it is a live alternative to our SROP chain (userland stage only). P0 E3's 'our unit not tested' is stale - resolve it against the LOGBOOK. Whether it depends on JIT features absent on 14.10 is still unverified.</p></article>
       <article class="card searchable" style="border:2px solid var(--cyan)"><div class="mini" style="color:var(--amber)">LEAD / UNVERIFIED</div><h3>GPU mmap(477) fixed hint (external PR #337)</h3><p>External claim only: fixed-hint mmap from WebContent. NOT reproduced here — dossier mmap(477) is loader-proven only. If renderer-proven it could give RW staging or a landing stack for C36. It is a user VA, NOT a kernel VA leak. Test before relying on it.</p></article>
       <article class="card searchable" style="border:2px solid var(--amber)"><div class="mini" style="color:var(--amber)">CONSTRAINT CONFIRMED</div><h3>Browser is the ONLY kernel path</h3><p>Game process mprotect(74) = no-op stub. All useful syscalls blocked in game context. pastawithpesto #65 independently confirms what we found: kernel work routes through browser WebContent only.</p></article>
       <article class="card searchable"><div class="mini" style="color:var(--cyan)">VALIDATED</div><h3>FontFace UAF cross-unit confirmed</h3><p>pastawithpesto #72: second retail 14.10 unit reproduces our FontFace UAF. Not a one-console fluke.</p></article>
       <article class="card searchable"><div class="mini" style="color:var(--red)">DEAD CONFIRMED</div><h3>Canvas/stateStack routes dead everywhere</h3><p>stateStack AB-reclaim dead on 14.10 AND 14.23. Canvas UAF reclaim blocked by munmap. 14.23 CVE battery all negative. These are not alternatives to FontFace.</p></article>
       <article class="card searchable"><div class="mini" style="color:var(--amber)">OPEN LEAD</div><h3>AIO double-free reclaim unsolved</h3><p>kuzibelit confirms aio_multi_delete double-free on same ID (r=0 twice) on 14.00. Reclaim not solved. Low priority but a backup kernel primitive if someone solves reclaim.</p></article>
+      <article class="card searchable" style="border:2px solid var(--amber)"><div class="mini" style="color:var(--amber)">UNVERIFIED INTEL</div><h3>KRECON build string is testimony, not verification law</h3><p>intel/KRECON-14.10-RESULTS.md is a third-party live-console run, not our unit and not in P0. It supplies the only exact 14.10 build string in our corpus (r230171 ... Sep 28 2026 02:18:33) and a zero-kernel-pointer sysctl map. Until a local artifact (PUP metadata or console log) reproduces r230171 it may constrain dump parsing as a hypothesis only - never serve as verification law (class session 2026-12-12).</p></article>
+      <article class="card searchable" style="border:2px solid var(--amber)"><div class="mini" style="color:var(--amber)">CORROBORATION ONLY</div><h3>Cross-unit low-12-bit match is not a shared RVA</h3><p>PR #350's unit leaked 0xffffffffd3643db7; ours leaked 0xffffffff83ae3db7 - same low 12 bits. A second console is testimony, not an artifact: corroboration with unverified provenance, nothing stronger. Our own leak is PROVEN read-only (P0 E4/D6, 2/2 runs, 0x1c8 bytes); it is not kernel R/W, and no RVA follows from the match.</p></article>
     </div>`;
   mount.innerHTML = `
     <div class="section-head">
       <div><span class="eyebrow">11 / COMMUNITY INTEL</span><h2>Cross-repo research survey</h2></div>
       <p>Intelligence gathered from four GitHub repositories. Surveyed 2026-12-09. Findings are attributed to their source repos; conclusions are cross-referenced against our own dossier evidence.</p>
     </div>
-    <div class="note amber searchable" style="margin-bottom:16px"><b>Provenance:</b> All findings below are from public GitHub repos. Claims are NOT independently verified unless marked CONFIRMED against our own probes. Use as leads, not as proven facts.</div>
+    <div class="note amber searchable" style="margin-bottom:16px"><b>Provenance:</b> All findings below are from public GitHub repos and third-party intel docs. Claims are NOT independently verified unless marked CONFIRMED against our own probes. INTEL is a provenance label, not a truth grade - only P0 registry grades count. Use as leads, not as proven facts (class session 2026-12-12).</div>
     <div class="grid g2">${repoCards}</div>
     ${crossRepoIntel}
   `;
@@ -1937,7 +1972,7 @@ const neuralNodes = [
   {id:'fontface', label:'FontFace UAF', group:'entry', status:'proven', note:'CVE-2026-43715 trigger; cross-unit confirmed (pasta #72, lead-confirmatory).'},
   {id:'rw', label:'Arbitrary R/W (rdr/h0)', group:'primitive', status:'proven', note:'Userland R/W via OOB/TypedArray primitives.'},
   {id:'morph', label:'JSType morph dispatch', group:'dispatch', status:'proven', note:'TypedArray -> callable/native dispatch path (v312+); v324R-Y minimal morph.'},
-  {id:'srop', label:'SROP syscall exec', group:'srop', status:'proven', note:'v315/v316 single-syscall entry; v317g chain contested/dead (C32); v327q morph-dispatch entry. Register install unproven.'},
+  {id:'srop', label:'SROP syscall exec', group:'srop', status:'partial', note:'v315/v316 entry evidence is confounded: the morph path crashes even with GOT388, so it is not independent (P0 B11 PARTIAL); v317g chain contested/dead (C32); v327q morph-dispatch entry. Register install unproven; stub identity unverified.'},
   {id:'v329p', label:'v329p JSFunction dispatch', group:'dispatch', status:'partial', note:'FIRE/no-NOPE entry observed; v330k timing-only; write success unconfirmed (SQ32/SQ39).'},
   {id:'v330', label:'v330k review', group:'srop', status:'blocked', note:'7-model review: 6 AMEND / 1 REJECT. v330k ~32s is timing-only, not P1; RDI/SA pivot, frame overlap, JSType, stub, restore gaps.'},
   {id:'c32', label:'C32 chained sigreturn dead', group:'blocker', status:'dead', note:'One sigreturn per thread/dispatch; cannot chain sigreturns.'},
@@ -1948,13 +1983,13 @@ const neuralNodes = [
   {id:'jit', label:'JIT/RW-X dual-map', group:'deadend', status:'dead', note:'JIT pages XOM; 5.3TB VA unreadable (v327n).'},
   {id:'oracle', label:'P1 external oracle', group:'kernel', status:'blocked', note:'Pre-registered differential side-effect oracle. Gate before K2/K4; a beacon PC alone is not enough.'},
   {id:'kbase', label:'Runtime kernel base', group:'kernel', status:'blocked', note:'No runtime base or fixed-address target yet; K4 is unreachable without it.'},
-  {id:'k2', label:'K2 syscall matrix', group:'kernel', status:'blocked', note:'Oracle-gated WebContent matrix: allowed/EPERM/ENOSYS/crash/UNKNOWN, safe/read-only first.'},
-  {id:'kleak', label:'Kernel ptr/slide leak', group:'kernel', status:'blocked', note:'17+ routes dead; timezone 16B public only; no 14.10 image (SQ34).'},
+  {id:'k2', label:'K2 syscall matrix', group:'kernel', status:'blocked', note:'Name collision: K2 as the K0-K4 roadmap gate (P0 D8: not started, UNVERIFIED) vs the "K2 syscall matrix" batches 1-4 that ran via the POC (dossier: PARTIAL; no kernel write; errno not dereferenced). Separate the two meanings before citing either status.'},
+  {id:'kleak', label:'Kernel ptr/slide leak', group:'kernel', status:'blocked', note:'17+ routes dead; timezone 16B public only; no 14.10 image (SQ34). The AF_ROUTE RTM_GET read-only leak (E4) is the one kernel artifact: reliable, slide-only, no RVA.'},
   {id:'krw', label:'Kernel R/W', group:'goal', status:'blocked', note:'Not proven. Needs leak+write primitive+survival/oracle.'},
   {id:'escape', label:'Sandbox escape/full JB', group:'goal', status:'blocked', note:'Not proven; out of scope without kernel R/W artifacts.'},
-  {id:'galberik', label:'galberik 14.00 chain', group:'lead', status:'lead', note:'Public 14.00 userland ARW/pivot/native calls; 14.10/JIT dependency unverified (SQ37).'},
+  {id:'galberik', label:'galberik 14.00 chain', group:'lead', status:'lead', note:'Public 14.00 userland ARW/pivot/native calls; the userland chain also completed on our 14.10 unit (LOGBOOK 2026-12-10 ab, VERDICT 13529/13533), so the P0 E3 row saying "our unit not tested" is stale - resolve it against the LOGBOOK, not the community report. Userland stage only; JIT dependency still unverified (SQ37).'},
   {id:'mmap477', label:'GPU mmap(477) fixed hint', group:'lead', status:'lead', note:'PR #337 claims WebContent fixed-hint; dossier loader-proven only. User VA, not kptr (SQ38).'},
-  {id:'rtmget', label:'RTM_GET / SA-26:05', group:'lead', status:'lead', note:'Unverified; PF_ROUTE reachability/multi-syscall/sandbox unknown (SQ34).'},
+  {id:'rtmget', label:'RTM_GET read-only leak', group:'kernel', status:'proven', note:'PROVEN read-only info leak on our unit (P0 E4/D6, 2/2 chain runs, 0x1c8 bytes: kernel text, stack, canary, &__stack_chk_guard) - NOT kernel R/W, not a write. Cross-unit low-12-bit match with PR #350 (0xffffffffd3643db7 vs 0xffffffff83ae3db7) is corroboration with unverified provenance, not a shared RVA. Absolute base needs 14.10 RVAs; no two-address write.'},
   {id:'aio', label:'AIO double-free', group:'lead', status:'lead', note:'14.00 claim; reclaim unsolved; AIO ENOSYS/not transferable on 14.10.'},
   {id:'browseronly', label:'Browser/WebContent-only path', group:'constraint', status:'proven', note:'Game sandbox blocks useful syscalls (pasta #65 corroborates).'},
   {id:'got388', label:'GOT388 direct fn overwrite', group:'dispatch', status:'proven', note:'R11: overwrite escape() m_function with stub addr. R14: scope redirect rdi=SA. Bypasses morph and C33. R19 tests stub identity.'},
@@ -1966,10 +2001,10 @@ const neuralNodes = [
 {id:"nm-driftfix",label:"+-1 drift tolerance fix",group:"heap",status:"partial",note:"arw.js abs(idx-expected)>1 on string/dash checks + plan rebuild from actual idx; NOT YET TESTED, OOM prevents runs",evidence:"STATUS.md:29-39,117"},
 {id:"nm-mmapfixed",label:"MAP_FIXED mmap at 0x300000000",group:"rop",status:"blocked",note:"Payload slot 3 (MAP_FIXED|ANON|PRIVATE, prot 7) NOT RUN; only confirmed return is 0x200b48000 from non-fixed old payload, X unproven",evidence:"STATUS.md:42,121-122,130"},
 {id:"nm-sgdt",label:"SGDT shellcode execution",group:"kernel",status:"blocked",note:"Plan: write 0xC307010F to mapped page, call it, read GDT base at stage+0xD000; new SGDT payload has 0 hits; not run",evidence:"STATUS.md:43,123,131-132,178"},
-{id:"nm-afroute",label:"AF_ROUTE KASLR leak (ZigZag)",group:"lead",status:"lead",note:"COMMUNITY CLAIM: ZigZag krecon.js single-threaded AF_ROUTE leak proven on 14.10 read-only; not run here; payload socket slots 5-6 untested",evidence:"STATUS.md:45,133-134,139"},
-{id:"nm-zigzag-kernel",label:"ZigZag kernel.js 142.7K",group:"lead",status:"lead",note:"COMMUNITY CLAIM: unread; likely kernel R/W techniques; kprobe.js 5.6K also unread; not adopted or verified",evidence:"STATUS.md:140-141,180"},
+{id:"nm-afroute",label:"AF_ROUTE KASLR leak (ZigZag)",group:"lead",status:"lead",note:"COMMUNITY CLAIM: ZigZag krecon.js single-threaded AF_ROUTE leak reported over the V14.00-v14.23 range; file unread/unexecuted here; our own RTM_GET read-only leak is the project artifact (P0 E4/D6), not this claim",evidence:"STATUS.md:45,133-134,139"},
+{id:"nm-zigzag-kernel",label:"ZigZag kernel.js 142.7K",group:"lead",status:"lead",note:"COMMUNITY CLAIM: unread; purpose unknown ('likely kernel R/W' is STATUS speculation); kprobe.js 5.6K also unread; not adopted or verified",evidence:"STATUS.md:140-141,180"},
 {id:"nm-nativecall",label:"native_call broken post-pivot",group:"blocker",status:"dead",note:"[rsp]=0x74 after pivot; used only for boot; forces all syscalls through batched poc_run()",evidence:"STATUS.md:61,172-173"},
-{id:"nm-jslimits",label:"JS runtime limits",group:"constraint",status:"proven",note:"No BigInt (hangs PS5 browser), no nanosleep (syscall 240 disabled), ASCII-only comments, manual reload only (auto-reload OOMs)",evidence:"STATUS.md:166-171"}
+{id:"nm-jslimits",label:"JS runtime limits",group:"constraint",status:"proven",note:"Older SROP-path limits: BigInt unreliable, nanosleep(240) no-op, ASCII-only comments, manual reload. Later scoped: nanosleep returned 0 (LOGBOOK 12-10 ab); walk0 auto-reloads; galberik tree uses BigInt",evidence:"STATUS.md:166-171"}
 ];
 const neuralEdges = [
   {from:'fontface', to:'rw', type:'enables', note:'UAF yields read/write primitive.'},
@@ -2001,14 +2036,14 @@ const neuralEdges = [
   {from:'c36', to:'k2', type:'blocks', note:'Post-syscall crash prevents survival-based K2 matrix collection.'},
   {from:'c33', to:'k2', type:'blocks', note:'No return/errno oracle for clean K2 per-syscall results.'},
   {from:'v329p', to:'c36', type:'blocked-by', note:'v329p reached FIRE then ~2s crash; C36 still open.'},
-  {from:'galberik', to:'rw', type:'alternative', note:'14.00 userland ARW alternative; no 14.10 proof.'},
-  {from:'mmap477', to:'c36', type:'mitigates', note:'Possible fixed RW staging/RSP landing if renderer-retset true (unverified).'},
+  {from:'galberik', to:'rw', type:'alternative', note:'Userland ARW alternative; completed on our 14.10 unit (LOGBOOK 2026-12-10 ab) - userland stage only, no kernel proof; the P0 E3 row is stale.'},
+  {from:'mmap477', to:'c36', type:'weak-lead', note:'UNSUPPORTED as mitigation: the fixed-hint claim (PR #337) is unverified; if renderer-proven it could give RW staging/RSP landing, but it is a user VA, not a kernel lead.'},
   {from:'mmap477', to:'kleak', type:'weak-lead', note:'User VA only; not a kernel-pointer leak by itself.'},
-  {from:'rtmget', to:'kleak', type:'lead', note:'SA-26:05 candidate; sandbox/multi-syscall constraints unresolved.'},
+  {from:'rtmget', to:'kleak', type:'lead', note:'PROVEN read-only leak on our unit (P0 E4/D6; 0x1c8 bytes, 2/2 runs), not a write. Cross-unit low-12-bit match is corroboration with unverified provenance, not a shared RVA; absolute base still needs 14.10 RVAs.'},
   {from:'aio', to:'krw', type:'weak-lead', note:'14.00 double-free lead; reclaim unsolved / 14.10 not transferable.'},
   {from:'fontface', to:'browseronly', type:'confirms', note:'Exploit path is browser/WebContent context.'},
   {from:'rw', to:'got388', type:'enables', note:'R/W used to overwrite escape() m_function and m_scope.'},
-  {from:'got388', to:'srop', type:'enables', note:'GOT388 dispatches sigreturn stub with rdi=SA (SROP frame).'},
+  {from:'got388', to:'srop', type:'enables', note:'GOT388 dispatches the T389+0x19B0 stub with rdi=SA (SROP frame); stub identity unproven (P0 A5, R19).'},
   {from:'got388', to:'stubid', type:'leads-to', note:'R19 tests whether T389+0x19B0 is actually sigreturn.'},
   {from:'stubid', to:'oracle', type:'depends', note:'Stub identity must be confirmed before P1 oracle design.'},
   {from:'c33', to:'got388', type:'bypassed-by', note:'GOT388 uses real JSC thunk, not morph dispatch; C33 does not apply.'},
@@ -2016,7 +2051,7 @@ const neuralEdges = [
 {from:"nm-thenable",to:"rw",type:"enables",note:"thenable/getter confusion + CSS property manipulation yields arbitrary userland R/W",evidence:"STATUS.md:6-7"},
 {from:"rw",to:"nm-rop",type:"enables",note:"R/W captures CSS setter stack (rsp/return address) to build the single-pivot ROP chain",evidence:"STATUS.md:8,80-84"},
 {from:"nm-nativecall",to:"nm-rop",type:"constrains",note:"[rsp]=0x74 breaks native_call; all syscalls must route through batched poc_run()",evidence:"STATUS.md:61,172-173"},
-{from:"nm-jslimits",to:"nm-rop",type:"constrains",note:"BigInt hangs browser, nanosleep(240) disabled, ASCII-only comments, manual reload only",evidence:"STATUS.md:166-171"},
+{from:"nm-jslimits",to:"nm-rop",type:"constrains",note:"Older SROP-path limits: BigInt unreliable, nanosleep(240) no-op, ASCII-only comments, manual reload",evidence:"STATUS.md:166-171"},
 {from:"nm-thenable",to:"nm-oom",type:"blocked-by",note:"browser runs out of memory before/during the spray-based trigger",evidence:"STATUS.md:13-20"},
 {from:"nm-oom",to:"nm-spraycal",type:"constrains",note:"OOM forces spray reduction, but smaller sprays invalidate winner anchor and early indices",evidence:"STATUS.md:22-27"},
 {from:"nm-spraycal",to:"nm-thenable",type:"blocks",note:"reduced spray (1200/1000) destabilized winner idx; hit rate dropped to 0%",evidence:"STATUS.md:23-27"},
@@ -2026,8 +2061,8 @@ const neuralEdges = [
 {from:"nm-mmapfixed",to:"nm-sgdt",type:"depends",note:"SGDT stub (0xC307010F) needs the fixed page at 0x300000000; store/call hardcode the address",evidence:"STATUS.md:42-43,130-132"},
 {from:"nm-sgdt",to:"kbase",type:"weak-lead",note:"GDT base is a kernel-VA candidate for KASLR; unrun, 0 SGDT hits; slide also needs link-time RVA",evidence:"STATUS.md:44,123,178-179"},
 {from:"nm-sgdt",to:"kleak",type:"lead",note:"second leak route alongside AF_ROUTE; not yet executed",evidence:"STATUS.md:43-45"},
-{from:"nm-afroute",to:"kleak",type:"lead",note:"ZigZag krecon.js AF_ROUTE leak claimed proven on 14.10 read-only; COMMUNITY CLAIM, untested here",evidence:"STATUS.md:45,139"},
-{from:"nm-zigzag-kernel",to:"krw",type:"weak-lead",note:"kernel.js 142.7K unread, likely kernel R/W; community repo, not adopted; no 14.10 proof",evidence:"STATUS.md:140,180"},
+{from:"nm-afroute",to:"kleak",type:"lead",note:"ZigZag krecon.js AF_ROUTE leak is an unread COMMUNITY CLAIM; our RTM_GET read-only leak is the project artifact (P0 E4/D6); no base without RVAs",evidence:"STATUS.md:45,139"},
+{from:"nm-zigzag-kernel",to:"krw",type:"weak-lead",note:"kernel.js 142.7K unread; 'likely kernel R/W' is speculation, not evidence; community repo, not adopted; no 14.10 proof",evidence:"STATUS.md:140,180"},
 {from:"nm-rop",to:"k2",type:"enables",note:"batched poc_run() can execute K2 matrix syscalls in one pivot; POC_RES readback gives per-slot results",evidence:"STATUS.md:9,87,127-135"},
 {from:"nm-rop",to:"oracle",type:"enables",note:"poc_post() reads POC_RES slots from stage buffer = return-value readback; not yet a differential/errno oracle",evidence:"STATUS.md:85-88"},
 {from:"nm-thenable",to:"browseronly",type:"confirms",note:"post-exploit readback pid=1341 uid=1 sandboxed=1 confirms WebContent/sandbox context",evidence:"STATUS.md:11"}
@@ -2252,8 +2287,8 @@ function renderQuestions(){
     <div class="grid g2">${oqHtml}</div>
     <div class="section-head"><div><span class="eyebrow">SHORTEST PATH</span><h2>Current probe and next steps</h2></div><p>One UAF per reboot. Manual reboot. Console execution gated on user.</p></div>
     <div class="grid g3">${spHtml}</div>
-    <div class="section-head" style="margin-top:24px"><div><h3 style="font-size:15px;letter-spacing:.05em">SUBAGENT QUESTIONS (SQ21–SQ39)</h3></div>
-    <p>Questions posed to consensus panel. SQ21–SQ38 answered; <strong>SQ39 is the v330h–v330k review</strong> (answered 2026-12-09). See Replies tab for consensus text.</p></div>
+    <div class="section-head" style="margin-top:24px"><div><h3 style="font-size:15px;letter-spacing:.05em">SUBAGENT QUESTIONS (SQ21–SQ40)</h3></div>
+    <p>Questions posed to consensus panel. SQ21–SQ39 have consensus replies (<strong>SQ39 is the v330h–v330k review</strong>, 2026-12-09); <strong>SQ40 is pending</strong> (OOM/spray reduction, 2026-12-11). See Replies tab for consensus text.</p></div>
     <div class="note amber searchable" style="margin-bottom:16px"><b>For AI agents:</b> grep this file for <code>DOSSIER_QUESTIONS</code> to find the JSON array. Edit the JSON block directly — the browser reads it on load.</div>
     ${sqHtml}
   `;
