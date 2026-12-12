@@ -2,7 +2,7 @@
 
 ## Source and saved output
 
-The official recovery PUP is stored privately on `marwanserver` as `/var/lib/ps5-research/pup-source/PS5UPDATE_14.10_RECOVERY.PUP`, SHA-256 `9f3a0b8811c00ab52b092d2e9f0f13dd4515f018361ff38e4be43fd8c18b21de`. The completed run is `/var/lib/ps5-research/pup-runs/manual-sdk-updaterid-20261020/`.
+The official recovery PUP is stored privately on the research server as `/var/lib/ps5-research/pup-source/PS5UPDATE_14.10_RECOVERY.PUP`, SHA-256 `9f3a0b8811c00ab52b092d2e9f0f13dd4515f018361ff38e4be43fd8c18b21de`. The completed run is `/var/lib/ps5-research/pup-runs/manual-sdk-updaterid-20261020/`.
 
 The PS5 payload's log ends with `RESEARCH EXTRACTION SUCCESS` after a successful credential restore. The two decrypted PUP entries are 1,261,406,781 and 157,481,653 bytes. The server kept both `.dec` files, the payload log, `status.json`, extracted files, and `extraction_report.json`. No installation or firmware write was performed by this collector.
 

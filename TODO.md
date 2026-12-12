@@ -5,7 +5,25 @@
 
 ---
 
-## ★★★ PRIORITY 0 — KERNEL PANIC VIA thr_create(430) — ROOT CAUSE IDENTIFIED
+## ★★★ PRIORITY 0 — WEBKIT PACKED-WINNERVIEW mk=0 BLOCKER
+
+**STATUS: SPLIT_TARGET reached consistently, all pre-checks pass, blocked at mk=0.**
+The MetadataTable overflow chain reaches the split-target stage on every boot. String
+branch fires with all 7 pre-checks passing (add/reg/det/car/b4/b5/src). The packed
+object at the pivot address lacks the expected WeakPtr shape marker byte (mk=0).
+
+- [ ] ★★★ **Resolve mk=0** — the target slot gets a non-WeakPtr allocation. Options:
+  - Adjust face spray timing to place WeakPtr in the target slot
+  - Scan multiple slots instead of one fixed slot
+  - Try ZigZag's smaller spray (800/300) for a cleaner heap layout
+- [ ] ★★ **Reduce CalIndex drift** — currently 1498-1598 across runs. ZigZag overwrite helps but heap variability remains
+- [ ] ★ **OOM further mitigation** — face count at 1400 (down from 2000), may need further reduction
+
+See `docs/PACKED_WINNERVIEW_CHAIN_14_10.md`.
+
+---
+
+## ★★★ PRIORITY 0.1 — KERNEL PANIC VIA thr_create(430) — ROOT CAUSE IDENTIFIED
 
 **STATUS: ROOT CAUSE FOUND (13.60 decompile, PRs #30 + #31).**
 The panic happens because `set_mcontext()` copies CS=0 from the zeroed ucontext into tf_cs. `ISPL(0) = 0` makes the kernel treat the child thread's fault as a KERNEL-MODE fault → `pcb_onfault == NULL` → `trap_fatal()` → `panic("page fault")`.

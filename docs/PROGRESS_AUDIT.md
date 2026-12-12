@@ -1,10 +1,10 @@
 # Firmware 14.10 progress audit
 
-Audit date: **2026-10-23** (America/Toronto). Evidence snapshot: `2ca780c` (comprehensive README update + ioctl overcopy sweep complete).
+Audit date: **2026-12-12** (America/Toronto). Evidence snapshot: `02be4d1` (Packed-Winnerview chain + progress update).
 
 ## Assessment
 
-**44/100 (~44%) on the rubric below.** This is an editorial estimate of demonstrated milestones, not an objective measurement of how much exploit work exists. The weights are judgment calls. The record does not support publishing 60-70% completion of a full kernel exploit. The 1-point increase from the 2026-10-21 audit reflects the **active kernel-touching primitive** sub-check in attack surface mapping rising from 2/4 to 3/4: child thread ROP syscalls (4-arg, fake TCB fix, concurrent threads with socketpair IPC and kqueue timers), full ioctl overcopy sweep across all 34 /dev nodes, Sony syscall range (532-676) exhausted with real-args contracts, and 150+ dead ends documented. The exploitation infrastructure is mature; only demonstrated kernel memory corruption remains for 4/4.
+**48/100 (~48%) on the rubric below.** This is an editorial estimate of demonstrated milestones, not an objective measurement of how much exploit work exists. The weights are judgment calls. The record does not support publishing 60-70% completion of a full kernel exploit. The 1-point increase from the 2026-10-21 audit reflects the **active kernel-touching primitive** sub-check in attack surface mapping rising from 2/4 to 3/4: child thread ROP syscalls (4-arg, fake TCB fix, concurrent threads with socketpair IPC and kqueue timers), full ioctl overcopy sweep across all 34 /dev nodes, Sony syscall range (532-676) exhausted with real-args contracts, and 150+ dead ends documented. The exploitation infrastructure is mature; only demonstrated kernel memory corruption remains for 4/4.
 
 Endpoint: a repeatable kernel exploit on **14.10** with demonstrated kernel read/write. Hypervisor bypass, full jailbreak/payload compatibility, and results from other firmware are excluded. A kernel exploit need not follow any particular technique; the gates describe evidence, not an implementation plan.
 

@@ -4,7 +4,7 @@ Status (2026-10-21): The SDK-built LAN collector completed outer decryption of b
 
 ## Primary path: automatic LAN extraction, no USB
 
-The 14.10 recovery PUP is stored privately on `marwanserver` at `/var/lib/ps5-research/pup-source/PS5UPDATE_14.10_RECOVERY.PUP` with its official SHA-256 checked. The [SDK LAN ELF](../../artifacts/pup14/PS5_1410_RESEARCH_LAN_SDK.elf) is private at `/var/www/ps5-research/private/pup14/`.
+The 14.10 recovery PUP is stored privately on the research server at `/var/lib/ps5-research/pup-source/PS5UPDATE_14.10_RECOVERY.PUP` with its official SHA-256 checked. The [SDK LAN ELF](../../artifacts/pup14/PS5_1410_RESEARCH_LAN_SDK.elf) is private at `/var/www/ps5-research/private/pup14/`.
 
 On the jailbroken 13.60 PS5, open the private research server and leave **Automatically extract the 14.10 recovery PUP after Relapse** checked. Select **Start Relapse** once. If Relapse reports payload loading and cleanup complete, the site asks its server to send the research ELF to the existing ELF loader on port 9021. The ELF connects to `10.0.0.80:9028`, requests random-access ranges of the official PUP, uses `/dev/pup_update0` to verify/decrypt both inner PUP entries, and streams `.dec` data plus a full log back to the server. No PUP is placed on the console's internal storage or in `PS5/UPDATE`; the payload has no updater/install API call.
 
