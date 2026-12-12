@@ -1,0 +1,93 @@
+{
+  "verdict": "Kernel R/W is NOT proven on PS5 14.10. The only kernel-reaching capability is single-shot syscall dispatch from WebProcess via JSType morph -> SROP (v315/v316/v327q); v329p reached FIRE (dispatch entered) then ~2s C36 crash, write(6) to beacon unconfirmed. C32 (one sigreturn per thread/dispatch), C33 (no clean return-to-JS), C36 (~2s post-syscall heap-RSP crash) restrict every phase to single-shot, fire-and-forget or crash-marker/side-effect oracles. Truth gate for claiming kernel R/W (all three, no exceptions): (1) read 8 bytes from two chosen supervisor VAs, (2) write 8 bytes, read back, restore at two kernel addresses, (3) same primitive, categorical console evidence. Full JB, sandbox escape, persistence are out of scope.",
+  "prereqs": [
+    "Console 10.99.99.73 on FW 14.10; explicit user go-ahead before every boot; manual reboot only (~2 min); one FontFace UAF per reboot (~36-41% trigger); treat each trigger as precious",
+    "Beacon PC 10.99.99.78:443 restarted manually per batch; max 8 entries per beacon batch",
+    "Proven primitives in hand: FontFace UAF userland R/W (readQ/w6/rdr), JSType morph dispatch (v312/v324R-Y minimal morph), SROP frame at vmv structurally valid (v324X: mc_len=0x480, mc_fpformat=0x10002), sigreturn syscall dispatch proven (T389+0x19B0, SYS 417; close(999)/getpid(20) consumed), stub table stub(N)=T389+(N-6)*16, T389=close low12=0xC10",
+    "Live per-boot re-derivation required: gBase=VT+0x106000, T389, JSGlobalObject (re-read live; two historical values observed, not fixed), frame values (CS=0x43, SS=0x3B, mc_len=0x480, mc_fpformat=0x10002, mc_rip=T389+0x08)",
+    "Never sweep lethal NRs: 601/622/628/631/561/573/390, 628 container, 390 kenv; timing-only oracles invalid; mprotect PROT_EXEC dead (v324Y EPERM); sendto/AF_INET dead in renderer (v325/v325b 28/28); no .dynamic (16 boots, SCE OELF); no plaintext 14.10 kernel image on disk",
+    "SQ32-SQ38 (v329p follow-up blocker questions): replies not yet recorded in dossier; treat as pending leads only, do not assume answers"
+  ],
+  "roadmap": [
+    {
+      "phase": "P0",
+      "name": "Stabilize single-shot SROP dispatch & close K1 gaps",
+      "goal": "Repeatable, artifacted single syscall execution from WebProcess with live-per-boot address re-derivation; K1 complete for crash-marker oracle (register install not required per dossier truth gate).",
+      "steps": [
+        "Re-derive T389/gBase and re-read JSGlobalObject live each boot; confirm T389 low12=0xC10 and stub(N)=T389+(N-6)*16 before firing (K1.2/K1.3 canary preflight on vmv frame only; never write GO+0x00..0x3F or jR+0x4000)",
+        "Fire single-shot sigreturn SROP via minimal morph (d2+0x05=0x1B, frame at vmv, Orbis frame CS=0x43 SS=0x3B mc_len=0x480 mc_fpformat=0x10002 mc_rip=T389+0x08, rax=6/rdi=999 close(999)); replicate v329p JSFunction-dispatch variant (d2+0x18=fake ExecutableBase R3+0x100, R3+0x108=sigreturn stub, frame at SA+0xC0) as the current dispatch path under test",
+        "Record categorical artifact per attempt: GO->crash, no RET = frame consumed by sigreturn; log failure stage (dispatch-entered vs frame-rejected vs kernel-crash) per attempt (K1.1 instrumentation A2); no timing-based claims",
+        "Repeat >=5 boots to establish per-boot reproducibility (~41% trigger, one UAF per reboot)"
+      ],
+      "success_artifact": "Console logs from >=5 boots showing close(999)/getpid(20) consumed by sigreturn (crash at mc_rip, no RET), each with live-derived T389/JSGlobalObject",
+      "failure_meaning": "Dispatch not repeatable -> revert to v324R minimal morph + vmv frame; if still unstable, kernel work is blocked before K1 and the roadmap stops here",
+      "blocks": ["P1"]
+    },
+    {
+      "phase": "P1",
+      "name": "Fix or accept C36 post-syscall crash (survival)",
+      "goal": "Determine whether a dispatched syscall can survive past ~2s by placing RSP on a valid mapped writable landing page (RFSP+0x600/RFSP+0x700 or community-lead mmap(477) fixed-hint RW page from WebContent), not the heap; otherwise lock the roadmap to fire-and-forget probing.",
+      "steps": [
+        "Set frame RSP=RFSP+0x600 (mapped writable per v15) and RSP=RFSP+0x700 (timespec area) in separate boots; fire close(999) and measure survival past 2s",
+        "Test community lead mmap(477) fixed-hint RW mapping (PR #337) as RSP landing/staging: mmap anonymous fixed hint from WebContent, then sigreturn with RSP into that page; confirm result is user VA only, not a kernel-pointer leak (SQ38 lead, unverified)",
+        "If any landing survives: fire a side-effect syscall (close on invalid fd -> EBADF, or write to a pre-opened IPC fd) as categorical oracle; C33 means no JS return value/errno is observable",
+        "If no landing survives: accept C36 as structural; all later probes are single-shot fire-and-forget with crash-marker/side-effect oracles only"
+      ],
+      "success_artifact": "Either a surviving post-syscall boot with observable side effect (>=1), or a documented C36 structural block across >=3 RSP candidates",
+      "failure_meaning": "C36 unfixable -> P2-P4 use crash-marker/side-effect oracles only; no errno readback, no multi-syscall chains (C32/C33 already bar those)",
+      "blocks": ["P2"]
+    },
+    {
+      "phase": "P2",
+      "name": "K2 renderer/WebProcess syscall capability matrix",
+      "goal": "Enumerate which kernel-touching syscalls are reachable from the WebProcess sandbox via single-shot SROP, classed by outcome with provenance (success/EPERM/ENOSYS/EFAULT/EINVAL/SIGSYS/crash).",
+      "steps": [
+        "Probe safe stateless batch per trigger (5-8 calls): getpid(20), close(6), fstat(189), getrlimit(194), pipe(42), mmap(477) anonymous, clock_gettime, timezone(638), query_memory_protection(547)",
+        "Log categorical class per call with provenance; batch with sentinel buffers/beacons; repeat across boots (~41% trigger, one per reboot); EPERM = MAC/sandbox denial, ENOSYS = unimplemented, only 0/success = reachable",
+        "Prioritize candidate kernel-info-leak calls for P3: mmap(477) return value, timezone(638) 16-byte public data, fstat/getrlimit on known fds, RTM_GET via PF_ROUTE (only if socket calls prove reachable; sandbox reachability unknown)",
+        "Never probe lethal NRs (601/622/628/631/561/573/390, 628, 390); never assume GO fixed; never use timing as evidence"
+      ],
+      "success_artifact": "Per-syscall matrix table with provenance for every candidate leak/syscall, built from console artifacts",
+      "failure_meaning": "No reachable kernel-info-leak syscall -> P3 cannot start from console; pivot to offline 14.10 image audit (K3A) and community leads (galberik 14.00 chain port, AIO double-free reclaim) without console boots",
+      "blocks": ["P3"]
+    },
+    {
+      "phase": "P3",
+      "name": "K3 kernel pointer/slide leak discovery (+ offline image audit)",
+      "goal": "Find one reproducible kernel pointer or slide leak observable from WebProcess; in parallel acquire a plaintext 14.10 kernel image for handler RVA/static audit (K3A, no boots).",
+      "steps": [
+        "Console: test RTM_GET (PF_ROUTE) KASLR leak (SA-26:05) via single-shot SROP -- requires socket reachability from P2 and is multi-syscall unless a one-call leak exists; classify sandbox reachability first (C32 bars chained sigreturn)",
+        "Console: inspect mmap(477) fixed-hint mapping return and syscall outputs for kernel VAs; treat as user VA unless a kernel address is categorically read back (weak lead per dossier)",
+        "Console: fstat(189)/getrlimit(194)/timezone(638) on known fds for any kernel-address side effect",
+        "Offline (K3A): obtain plaintext 14.10 kernel image, resolve handler RVAs, diff 13.60<->14.22 (31 fixes: syscall gate detector #27, struct file UAF #3, budget race #4, MSG_PEEK OOB #8), audit reachable handlers; never treat 13.60 as 14.10 truth",
+        "Cross-reference offline audit with P2 matrix: select defects reachable via single-shot syscalls from WebProcess"
+      ],
+      "success_artifact": "Reproducible kernel pointer/slide leak from WebProcess with categorical readback, or a ranked list of single-shot-reachable kernel defects from the 14.10 image audit",
+      "failure_meaning": "No leak and no reachable defect -> K4 cannot start; roadmap stops at K2 matrix + offline audit recommendation; kernel R/W unproven",
+      "blocks": ["P4"]
+    },
+    {
+      "phase": "P4",
+      "name": "K4 kernel R/W engineering (truth-gated)",
+      "goal": "Build one read and one write primitive at chosen supervisor addresses using the K3 leak + a single-shot-reachable kernel defect; validate all three truth-gate conditions.",
+      "steps": [
+        "Convert K3 leak into an arbitrary supervisor read: read 8 bytes from two chosen kernel VAs",
+        "Build matching write: write 8 bytes, read back, restore original contents at two kernel addresses (same primitive as the read)",
+        "Validate independently each boot (readback + restore), categorical evidence only; log per-boot survival (C36) and outcome class",
+        "If achieved: claim kernel R/W per dossier truth gate; do NOT claim sandbox escape, persistence, or full JB (independent gates, unproven)",
+        "If not: stop -- kernel R/W unproven on 14.10; record blockers (C32/C33/C36, no leak, no reachable defect) for the next session"
+      ],
+      "success_artifact": "Console artifacts showing read 8B from two supervisor VAs and write 8B/readback/restore at two kernel addresses with the same primitive",
+      "failure_meaning": "No validated primitive after exhausting K3 candidates -> kernel R/W not proven; stop conditions apply",
+      "blocks": []
+    }
+  ],
+  "stop_conditions": [
+    "C32 hard limit: chained sigreturn dead -- one sigreturn per morph dispatch per thread; no multi-syscall chains per boot, so K2/K3/K4 must use single-shot syscalls only",
+    "C33 hard limit: no clean return-to-JS -- no errno/return-value oracle in JS; oracles are crash markers, side effects (fd state, IPC), or beacon delivery only",
+    "C36 hard limit: ~2s post-syscall heap-RSP crash -- no survival-based probing without a valid RSP landing page; each trigger is precious (~41%, one UAF per reboot, ~2 min manual reboot)",
+    "mprotect PROT_EXEC dead (EPERM) and sendto/AF_INET dead in renderer -- no shellcode or network-beacon path from WebProcess",
+    "No .dynamic / no plaintext 14.10 kernel image on disk -- static symbol resolution unavailable offline; rely on live stub table and image acquisition",
+    "Hard stop: if P2 yields no reachable kernel-info-leak syscall and P3 yields no leak or reachable defect, stop; kernel R/W is unproven, no 100% claim permitted"
+  ]
+}
