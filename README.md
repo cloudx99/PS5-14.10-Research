@@ -1,8 +1,8 @@
 # PS5 Firmware 14.10 - Kernel Research
 
-Open community kernel exploit research on PlayStation 5 firmware **14.10**. This project attacks the PS5 security stack from two directions: a **Lua 5.1 loader** (TCP 9026, via game save exploit) for direct kernel/syscall research, and a **WebKit FontFace UAF exploit chain** (CVE-2026-43715) that has achieved **arbitrary WebProcess read/write and native function dispatch on-device**. 3,300+ probes written, 3,400+ result captures, 264 technical documents, 235+ merged PRs, 180+ documented dead ends, 58 research phases.
+Open community kernel exploit research on PlayStation 5 firmware **14.10**. This project attacks the PS5 security stack from three directions: a **Lua 5.1 loader** (TCP 9026, via game save exploit) for direct kernel/syscall research, a **WebKit FontFace UAF exploit chain** (CVE-2026-43715) that has achieved **arbitrary WebProcess read/write and native function dispatch on-device**, and a **WebKit Packed-Winnerview exploit chain** (MetadataTable overflow) that consistently reaches the split-target stage with all pre-checks passing. 3,300+ probes written, 3,400+ result captures, 265+ technical documents, 235+ merged PRs, 180+ documented dead ends, 58 research phases.
 
-> **Goal:** Userland code execution → kernel R/W → hypervisor bypass. Kernel read/write on 14.10 is **not demonstrated yet**. The WebKit FontFace UAF exploit chain is the **active primary vector**: arbitrary read (CSS oracle + TypedArray redirect), arbitrary write (OOB via corrupted ArrayBuffer), KASLR defeat, GOT mapping, and **arbitrary native function dispatch via JSType morph** (confirmed on-device). SROP (sigreturn-oriented programming) chain toward kernel syscall execution is in progress.
+> **Goal:** Userland code execution → kernel R/W → hypervisor bypass. Kernel read/write on 14.10 is **not demonstrated yet**. Two WebKit exploit chains are active: the **FontFace UAF chain** (CVE-2026-43715) has arbitrary R/W, KASLR defeat, GOT mapping, and native function dispatch via JSType morph (SROP in progress); the **Packed-Winnerview chain** (MetadataTable overflow) consistently reaches split-target with all pre-checks passing but is blocked at the WeakPtr shape marker (mk=0).
 
 ---
 
@@ -119,6 +119,33 @@ FontFace UAF → heap spray reclaim → CSS oracle (arbitrary 48-bit read)
 
 See [docs/WEBKIT_FINDINGS.md](docs/WEBKIT_FINDINGS.md), [docs/WEBKIT_CORPUS.md](docs/WEBKIT_CORPUS.md).
 
+### Entry Vector 3: WebKit Packed-Winnerview (MetadataTable Overflow)
+
+A second browser exploit chain targeting the same PS5 WebKit engine via a different vulnerability class: **MetadataTable overflow via packed object corruption** in JSC's bmalloc infrastructure. Uses the same DNS hijack infrastructure (`manuals.playstation.net`) but a different exploit mechanism.
+
+#### Current status
+
+```
+MetadataTable overflow -> heap spray (1700 string pairs + 1400 faces)
+  -> calibrated slot reclaim -> SPLIT_TARGET (string/dash branch)
+    -> packed self-read (BLOCKED: mk=0 WeakPtr shape marker)
+```
+
+- **SPLIT_TARGET** fires consistently on every boot (both string and dash branches)
+- **All pre-checks pass** on string branch: `add=1|reg=1|det=1|car=1|b4=1|b5=1|src=1`
+- **Blocked at mk=0**: the packed object at the target slot lacks the expected WeakPtr shape marker byte
+- **OOM mitigated**: FACE_CARRIER_COUNT reduced from 2000 to 1400
+
+#### Verdict breakdown (18 runs, 2026-12-12)
+
+| Verdict | Count | Branch |
+|---------|-------|--------|
+| `WEAKPTR_SHAPE_FIRST (mk=0)` | 9 | string |
+| `EARLY_PLAN_GEOMETRY_DRIFT` | 6 | dash |
+| `STAGE_ADDRESS_VALIDATION` | 3 | string |
+
+See [docs/PACKED_WINNERVIEW_CHAIN_14_10.md](docs/PACKED_WINNERVIEW_CHAIN_14_10.md).
+
 ---
 
 <!-- RESEARCH_PROGRESS:START -->
@@ -128,15 +155,16 @@ See [docs/WEBKIT_FINDINGS.md](docs/WEBKIT_FINDINGS.md), [docs/WEBKIT_CORPUS.md](
 
 | Milestone | Points earned / weight | Notes |
 |---|---:|---|
-| 14.10 research environment | 10/10 | Lua loader + WebKit probe infrastructure |
+| 14.10 research environment | 10/10 | Lua loader + WebKit probe infrastructure + DNS hijack |
 | Probe tooling and captured evidence | 10/10 | 3,300+ probes, 3,400+ captures |
 | Target characterization | 15/15 | Full memory map, 20 TLS modules, GOT layout |
 | Kernel attack surface mapping | 9/10 | 676 syscalls measured, 34/76 dev nodes |
-| WebProcess exploit chain | 12/15 | FontFace UAF → arb R/W → JSType morph dispatch → SROP in progress |
-| WebProcess → kernel bridge | 7/25 | Syscall stub table mapped, sigreturn callable, SROP frame construction proven |
-| Repeatable complete kernel exploit | 0/15 | Blocked on SROP frame validation |
+| WebProcess exploit chain (FontFace) | 12/15 | FontFace UAF -> arb R/W -> JSType morph dispatch -> SROP in progress |
+| WebProcess exploit chain (Packed-WV) | 4/15 | MetadataTable overflow -> SPLIT_TARGET reached, all pre-checks pass, mk=0 blocker |
+| WebProcess -> kernel bridge | 7/25 | Syscall stub table mapped, sigreturn callable, SROP frame construction proven |
+| Repeatable complete kernel exploit | 0/15 | Blocked on SROP frame validation (FontFace) / mk=0 (Packed-WV) |
 
-Updated 2026-12-07. [Evidence and counting rules](docs/PROGRESS_AUDIT.md) · [Machine-readable rubric](docs/progress.json) · [Website](https://marwanmohamed.ca/researchps5#research-progress)
+Updated 2026-12-12. [Evidence and counting rules](docs/PROGRESS_AUDIT.md) · [Machine-readable rubric](docs/progress.json)
 <!-- RESEARCH_PROGRESS:END -->
 
 ---
@@ -186,12 +214,20 @@ These are the tools we can use right now on 14.10:
 
 ## Hard Walls (What's Blocking Us)
 
-### WebKit chain (current blockers)
+### WebKit FontFace UAF chain (current blockers)
 
 | Wall | Detail | Status |
 |------|--------|--------|
 | **SROP frame validation** | sigreturn enters the kernel but the crafted ucontext_t frame causes a crash — either the frame fields are wrong for Orbis mcontext_t, or the return address after nanosleep is invalid. v314c timing diagnostic will distinguish. | ⚡ Active |
 | **.text is XOM** | Both WebKit and libkernel .text are execute-only — cannot read gadgets or verify stub contents. All code addresses computed from known offsets. | Permanent |
+
+### WebKit Packed-Winnerview chain (current blockers)
+
+| Wall | Detail | Status |
+|------|--------|--------|
+| **WeakPtr shape marker (mk=0)** | String branch hits consistently, all 7 pre-checks pass, but the packed object at the target slot lacks the expected WeakPtr shape marker byte. The spray layout is correct but a non-WeakPtr allocation lands in the target slot. | ⚡ Active |
+| **CalIndex drift** | The calibration index drifts between 1498-1598 across runs. The ZigZag-style overwrite (`early_string_index = idx`) partially compensates but heap layout variability remains. | Investigating |
+| **OOM pressure** | PS5 browser heap is ~256 MiB. Face spray at 2000 caused OOM; reduced to 1400. Further reduction may be needed if larger spray experiments are tried. | Mitigated |
 | **Full RELRO (hardware-enforced)** | GOT is read-only. Cannot overwrite GOT entries to redirect calls. JSType morph bypasses this entirely. | Bypassed ✅ |
 | **JIT compiler dead** | JIT pool stays RW, never transitions to RX. No JIT spraying possible. | Permanent |
 | **mprotect(PROT_EXEC) blocked** | Kernel MAC policy prevents making any page executable. All code execution must use existing code (ROP/SROP). | Permanent |

@@ -1,8 +1,38 @@
 # Exploit Strategy Assessment — PS5 14.10
 
-> **Last updated:** 2026-10-25 (consolidated review)
+> **Last updated:** 2026-12-12 (added Packed-Winnerview chain)
 
-## Current Position (2026-10-25) — Direct KASLR Spray via AIO Free
+## Current Position (2026-12-12) — Two Active WebKit Chains + AIO KASLR Spray
+
+The goal is unchanged: userland code execution → kernel R/W → hypervisor bypass.
+
+### Parallel Vector: Packed-Winnerview Chain (2026-12-12)
+
+A second WebKit exploit chain running alongside the walk0 FontFace UAF. Uses a
+MetadataTable overflow in JSC's bmalloc to corrupt packed object metadata, achieving
+calibrated heap reclaim via FontFace + string pair spray.
+
+**Status:** SPLIT_TARGET reached consistently. All 7 string-branch pre-checks pass
+(`add=1|reg=1|det=1|car=1|b4=1|b5=1|src=1`). **Blocked at mk=0**: the packed object
+at the pivot address lacks the expected WeakPtr shape marker byte.
+
+**Spray params:** 1700 string pairs, 1400 faces, earlyStringIdx=1509.
+OOM mitigated by reducing face count from 2000 to 1400.
+
+**Verdict distribution (18 runs, 2026-12-12):**
+- 9x WEAKPTR_SHAPE_FIRST (mk=0) — string branch, correct region, wrong object type
+- 6x EARLY_PLAN_GEOMETRY_DRIFT — dash branch fallback
+- 3x STAGE_ADDRESS_VALIDATION — string branch, address mismatch
+
+**Next steps:** Resolve mk=0 by either (a) adjusting the face spray timing to place
+a WeakPtr object in the target slot, (b) scanning multiple slots instead of one, or
+(c) adopting ZigZag's smaller spray (800/300) which may produce a cleaner heap layout.
+
+See `docs/PACKED_WINNERVIEW_CHAIN_14_10.md` for full details.
+
+---
+
+## Lua Loader Position (2026-10-25) — Direct KASLR Spray via AIO Free
 
 The goal is unchanged: userland code execution → kernel R/W → hypervisor bypass.
 
