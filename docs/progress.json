@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "audit_date": "2026-10-23",
+  "audit_date": "2026-12-12",
   "firmware": "14.10",
   "evidence_revision": "2ca780c",
   "label": "Evidence-weighted milestone estimate",
@@ -113,6 +113,33 @@
           "label": "Active kernel-touching primitive identified with exploitation path",
           "weight": 4,
           "earned": 3
+        }
+      ]
+    },
+    {
+      "id": "webkit_packed_wv",
+      "title": "WebKit Packed-Winnerview exploit chain",
+      "weight": 15,
+      "earned": 4,
+      "note": "Second WebKit exploit chain via MetadataTable overflow. SPLIT_TARGET reached consistently, all pre-checks pass on string branch. Blocked at mk=0 WeakPtr shape marker. OOM mitigated (face count 2000->1400). ZigZag comparison: same offsets, different spray.",
+      "evidence": [
+        "docs/PACKED_WINNERVIEW_CHAIN_14_10.md"
+      ],
+      "checks": [
+        {
+          "label": "MetadataTable overflow triggers and spray calibration working",
+          "weight": 5,
+          "earned": 3
+        },
+        {
+          "label": "Packed self-read (arbitrary R/W) achieved",
+          "weight": 5,
+          "earned": 0
+        },
+        {
+          "label": "Native function dispatch via ROP from packed pivot",
+          "weight": 5,
+          "earned": 1
         }
       ]
     },

@@ -1,3 +1,14 @@
+## 2026-12-12: Packed-Winnerview exploit chain documented
+
+Second WebKit exploit chain (galberik-userland) targeting 14.10 via MetadataTable
+overflow in JSC bmalloc. Uses DNS hijack of `manuals.playstation.net` to serve exploit
+pages. Spray: 1700 string pairs + 1400 FontFace objects. SPLIT_TARGET reached on every
+boot; all 7 string-branch pre-checks pass. **Blocked at mk=0**: the packed object at the
+target slot lacks the expected WeakPtr shape marker. Verdict breakdown across 18 runs:
+9x WEAKPTR_SHAPE_FIRST, 6x EARLY_PLAN_GEOMETRY_DRIFT, 3x STAGE_ADDRESS_VALIDATION.
+OOM mitigated by reducing face count from 2000 to 1400. ZigZag comparison: same offsets,
+different spray (800/300 vs 1700/1400). See `docs/PACKED_WINNERVIEW_CHAIN_14_10.md`.
+
 ## 2026-10-23: The post-cut crash corpus reproduces as hangs
 
 232 `LayoutTests` files added by commits after the 17.0 branch point, each wrapped as a standalone

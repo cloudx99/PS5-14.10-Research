@@ -4,7 +4,7 @@
 
 Status: offline source review and payload build, 2026-10-20. No PS5 was contacted.
 
-The official 14.10 recovery PUP is saved locally at `artifacts/pup14/PS5UPDATE_14.10_RECOVERY.PUP` (SHA-256 `9f3a0b8811c00ab52b092d2e9f0f13dd4515f018361ff38e4be43fd8c18b21de`). Guarded USB and LAN ELFs plus unpack/inventory tools are documented in [`tools/pup14/README.md`](../tools/pup14/README.md). The LAN route was deployed to `marwanmohamed.ca/ps5/`. Hardware later confirmed outer decryption; the inner kernel component remained opaque.
+The official 14.10 recovery PUP is saved locally at `artifacts/pup14/PS5UPDATE_14.10_RECOVERY.PUP` (SHA-256 `9f3a0b8811c00ab52b092d2e9f0f13dd4515f018361ff38e4be43fd8c18b21de`). Guarded USB and LAN ELFs plus unpack/inventory tools are documented in [`tools/pup14/README.md`](../tools/pup14/README.md). The LAN route was deployed to a private server. Hardware later confirmed outer decryption; the inner kernel component remained opaque.
 
 ## Short answer
 
