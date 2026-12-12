@@ -358,7 +358,7 @@ Returns ENOSYS. Adjacent GPU context code potentially re-enableable via sysent t
 5. **PRIORITY 5**: Probe sys 588 — what page attributes are modifiable without auth?
 6. **PRIORITY 6**: Probe sys 622 — enumerate accessible unchecked command codes
 
-All probes are callable from the Lua loader (ZigZagBoi1's entry vector) or from WebKit (user's entry vector) once arbitrary syscall calling is achieved.
+All probes are callable from the Lua loader entry vector or from WebKit once arbitrary syscall calling is achieved.
 
 ---
 

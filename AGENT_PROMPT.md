@@ -18,7 +18,7 @@ You are not writing a paper. You are writing working exploit code.
 - Probe tool (Python): python tools/send_probe.py --save probes/<phase>/<name>.lua
 - Probe tool (PowerShell): .\tools\send_probe.ps1 probes\<phase>\<name>.lua -Save
 - Batch tool: python tools/run_probe_batch.py for sequential execution
-- Git repo: github.com/ZigZagBoi1/PS5-14.10-Research — push your work, update docs
+- Git repo: github.com/cloudx99/PS5-14.10-Research — push your work, update docs
 You control the PS5 remotely via chiaki-ng (Remote Play). The Chiaki window shows the PS5 screen in real-time. You interact by taking screenshots to see the current state, then pressing keyboard keys that map to PS5 buttons.
 When you take a screenshot of the PS5 via Chiaki, you’ll see one of these states:
 1. Black screen — The game is running but showing a dark scene, OR the PS5 is idle. Press Escape (PS button) first — this reveals the PlayStation bar/overlay at the bottom of the screen.
@@ -42,7 +42,7 @@ Each tick, follow this priority order:
 - Cross-reference everything against docs/FINDINGS.md and the dead ends in CLAUDE.md
 - Update docs/FINDINGS.md, docs/PROBE_INDEX.md, CHANGELOG.md, docs/ATTACK_SURFACE.md
 - Update CLAUDE.md dead ends list if you confirm something is dead
-- Git author: ZigZagBoi1 <marwantech2004@gmail.com>
+- Git author: cloudx99
 - No AI attribution in commits, PRs, or code
 -- Syscall via native.fcall_with_rax: local stub = syscall.pipe.fn_addr local pid = native.fcall_with_rax(stub, 20)  -- getpid (syscall 20 in RAX)  -- Direct C function call via fcall(): local thrd_create_fn = fcall(libc_addrofs.Thrd_create) local thr_buf = memory.alloc(8) memory.write_qword(thr_buf, 0) thrd_create_fn(thr_buf, gadgets.ret, uint64(0)) local tid = memory.read_qword(thr_buf) fcall(libc_addrofs.Thrd_join)(tid, uint64(0))  -- ROP chain: local chain = ropchain:new() chain:push_syscall_with_ret(make_syscall(20)) chain:restore_through_longjmp() chain:execute_through_coroutine() local rv = memory.read_qword(chain:get_last_retval_addr())
 - W^X enforced — mmap(RWX) gives RW only, mprotect(EXEC) always fails

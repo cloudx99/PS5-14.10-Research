@@ -9,7 +9,7 @@
 #   - Marks nosys stubs with a NOSYS prefix
 #
 # @category PS5
-# @author ZigZagBoi1
+# @author cloudx99
 
 import json
 import os

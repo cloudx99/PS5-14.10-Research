@@ -8,25 +8,13 @@ Open community kernel exploit research on PlayStation 5 firmware **14.10**. This
 
 ## License
 
-This work is licensed under [CC BY-NC 4.0](LICENSE). You are free to share and adapt it, but you **must give credit** (link to this repository and name the author) and you **may not use it commercially**. If you post findings from this research, credit [@ZiggyVall](https://x.com/ZiggyVall) and link back to this repo.
+This work is licensed under [CC BY-NC 4.0](LICENSE). You are free to share and adapt it, but you **must give credit** (link to this repository and name the author) and you **may not use it commercially**. If you post findings from this research, link back to this repo.
 
 ---
 
-## Funding — PLEASE DONATE
+## Support
 
-<a href="https://www.paypal.me/SalwanStudios">
-<img src="https://img.shields.io/badge/DONATE-PayPal-blue?style=for-the-badge&logo=paypal&logoColor=white" alt="Donate via PayPal" height="60"/>
-</a>
-
-> **When donating via PayPal, please send as Friends & Family** (not Goods & Services) to avoid payment holds and fees.
-
-### Thank You to Our Donors
-
-These people believed in this research and put their money where their mouth is. It means the world <3
-
-```
-Ivan Milinski  ·  Felix Dietz  ·  Brian Alejandro Camacho  ·  Jonathan Moreau  ·  Frank Munsche  ·  Mohammed Kazi  ·  Ismael Jesus  ·  Cassidy Poynter  ·  Mohammad Islam  ·  Flix Rely  ·  Paul E Fox  ·  K Lam  ·  Sean Verkempinck  ·  Jacob Maurer  ·  Benjamin Höglinger
-```
+This research is funded out of pocket. If you find it useful, consider contributing code, testing, or analysis.
 
 ---
 
@@ -530,7 +518,7 @@ All research data is in this repo so anyone can feed it to their AI model of cho
 ## Related Research
 
 ### V13.60 Kernel Research
-The companion [PS5 V13.60 Research](https://github.com/ZigZagBoi1/PS5-V13.60-Research) repository maintains the firmware 13.60 Relapse and Byepervisor-Reborn research. Relapse's 13.60 support does not imply support on 14.10 (AF_ROUTE KASLR is confirmed dead here).
+The companion PS5 V13.60 Research repository maintains the firmware 13.60 Relapse and Byepervisor-Reborn research. Relapse's 13.60 support does not imply support on 14.10 (AF_ROUTE KASLR is confirmed dead here).
 
 ### WebKit Research (pastawithpesto)
 [pastawithpesto/PS5-14.10-Jailbreak-Research](https://github.com/pastawithpesto/PS5-14.10-Jailbreak-Research) covers the browser side of the same 14.10 chain:
@@ -555,19 +543,9 @@ The companion [PS5 V13.60 Research](https://github.com/ZigZagBoi1/PS5-V13.60-Res
 
 ---
 
-## Contributors
+## Acknowledgments
 
-- **[ng643](https://github.com/ng643)** (Rithik Janarthanan) - 64 PRs (#6-8, #11-18, #21-27, #37, #39-40, #44, #55-57, #60-62, #65-69, #71-72, #75, #77, #79-81, #83-94, #96, #98-100, #106-107, #109-110, #113-116): Evidence corrections, Tier 1/2/3 handler claim audits, CVE assessments, thr_create(430) full decode + user-mode proof, kevent timeout matrix, syscall label table, WebKit OOB audit, 14.10 WebKit fingerprint, JSC crash corpus (harvester + on-console replay), device inventory (34/76 nodes) + ioctl space end-to-end measurement, UMTX high ops, netcontrol UAF closure (leak not free), Sony object family sweep (all families closed), thread budget measurement, sysent presence mapping + absence rule correction, jail mapping, 13.60 argument contract index (145 handlers), AIO batch with contract args, physhm_open measurement, sys 532/601/654 contract probes, per-process object table measurement, native syscall chains from thread context, game file encryption confirmation, Relapse browser stage dead on 14.10, system socket mapping, msync gate confirmation, thr_create stack-init unreachable proof
-- **[AJV20](https://github.com/AJV20)** - PRs #47-54: PowerShell capture path fixes, CI bounded hardware-free verification, ledger JSON validation, p161 chunk regression coverage, ledger-to-artifact binding, AIO/kevent evidence reconciliation, colliding capture preservation, failed evidence pair cleanup
-- **[4TheDoctor](https://github.com/4TheDoctor)** (The Doc) - PRs #19-20, #28, #64, #101-105, #117: CVE assessments (49418/58093/49427/49428/49424/49422/49412/45257), thr_* family survey, child thread ROP execution (arbitrary 4-arg syscalls from child), UMTX PI mutex races, SROP + 83-probe exhaustive KASLR scan (zero kernel pointers), UMTX_OP_SHM stub confirmation (CVE-2024-43102 dead), IPV6_MSFILTER/KTLS dead, ioctl overcopy full sweep (all 34 /dev nodes clean), child thread fake TCB fix
-- **[pastawithpesto](https://github.com/pastawithpesto)** - PRs #4-5: Complete kernel handler reverse engineering (145/145 syscalls fw 13.60), WebKit entry vector analysis
-- **[cobrajet302gt](https://github.com/cobrajet302gt)** - PRs #30, #32-33, #36, #46: CS=0/iretq thr_create(430) panic hypothesis + probes, live 14.10 WebKit stage-1 test, WebKit canary battery (11 probes), browser entry infrastructure, unattended console control via Remote Play
-- **[Unkown607](https://github.com/Unkown607)** - PRs #9, #31, #34-35, #58: 13.60 syscall name maps, compat-table capture identification, static thr_create(430) panic root-cause analysis (13.60 decompile), exploit surface analysis (3 CVEs + 5 race windows), CVE-2019-5607 binary verification (fhold confirmed at TEXT+0x53c5f2, no fdrop in error path)
-- **[Portablelle](https://github.com/Portablelle)** - PRs #41-43, #45: umtx 454 evidence correction (phase 1-2 probes called syscall 557 not 454), corrected probes, UMTX_OP_SHM/ROBUST_LISTS reachability probe, WebKit cross-link refresh, p161 blob fix
-- **[DEM9N101](https://github.com/DEM9N101)** - PRs #70, #95: msync syscall number correction (226 nosys → 65 real, kernel-dump verified), second-console confirmation results (device-mmap write path hard-crash intel, UMTX_SHM ENOSYS matrix, ktimer sweep, thr_create confirm)
-- **[0x7067](https://github.com/0x7067)** - PR #76: 13.60 ioctl NID command code extraction + probe 271a preparation
-- **[kaydzer0305-png](https://github.com/kaydzer0305-png)** - PR #10: Offline evidence auditing framework
-- **[wsjardijn](https://github.com/wsjardijn)** - Early research contributions
+Thanks to the community researchers who contributed probes, analysis, and corrections to this project.
 
 ---
 
@@ -606,8 +584,6 @@ The companion [PS5 V13.60 Research](https://github.com/ZigZagBoi1/PS5-V13.60-Res
 By publishing every probe, every finding, and every commit publicly, this project is permanently disqualified from Sony's PlayStation Bug Bounty Program. That's a deliberate choice.
 
 This research is for the community. When a kernel primitive is found, it won't be sold, it won't be held back, and it won't be gatekept. It'll be published here, for free, for anyone to use.
-
-Everything here has been funded out of pocket. Donations help offset that cost, but they're never mandatory. This is a research project, not a product. It takes as long as it takes.
 
 **Contributors welcome.** Whether you have the hardware or just want to analyze FreeBSD kernel code, there's work to do. See [CONTRIBUTING.md](CONTRIBUTING.md).
 

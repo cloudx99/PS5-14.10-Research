@@ -556,14 +556,6 @@ The handler has NO credential check. The EACCES return from the sub-function is 
 
 ---
 
-## Contributors
-
-| GitHub | Contribution |
-|--------|-------------|
-| @ZigZagBoi1 | Lead researcher, all probes 01-79f, findings, tooling |
-| @Unkown607 | thr_create panic root-cause analysis (13.60 Ghidra decompile, PR #31) |
-| @cobrajet302gt | CS=0/iretq hypothesis, probes seg/79a-79b, race/79c, Ghidra scripts (PR #30) |
-
 ---
 
 *Last updated: 2026-10-19 — thr_create root cause IDENTIFIED: CS=0 → kernel-mode fault (PRs #30, #31)*

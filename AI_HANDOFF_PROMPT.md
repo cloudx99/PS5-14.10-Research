@@ -6,7 +6,7 @@ Historical handoff notes follow. For current scope, read [the ledger guide](docs
 
 ## ROLE
 
-You are continuing PS5 firmware 14.10 kernel exploit research. The repo is at `https://github.com/ZigZagBoi1/ps5-14.10-research`. Clone it first. Read `CLAUDE.md` thoroughly — it has all environment constraints, probe patterns, and dead ends.
+You are continuing PS5 firmware 14.10 kernel exploit research. The repo is at `https://github.com/cloudx99/PS5-14.10-Research`. Clone it first. Read `CLAUDE.md` thoroughly — it has all environment constraints, probe patterns, and dead ends.
 
 ## WHAT EXISTS
 
@@ -115,7 +115,7 @@ These need a `kernel_base` value filled in from the leak. The sysent table is at
 3. **Every address must be re-derived per connection.** Never hardcode addresses. Use dynlib_get_info or tostring(syscall.pipe).
 4. **pcall everything.** XO page reads and bad syscall args kill the process.
 5. **Kernel pointers: h >= 0xFFFF8000 AND h < 0xFFFFFFFF.** Values like 0xFFFFFFFF_00000000 are bitmasks/sentinels, NOT pointers.
-6. **No AI attribution in commits, PRs, or code.** Author: ZigZagBoi1 <marwantech2004@gmail.com>
+6. **No AI attribution in commits, PRs, or code.**
 7. **Don't repeat dead ends** — the list in CLAUDE.md is extensive. Read it.
 8. **Be honest about what is verified vs. speculative.** The previous AI session was too optimistic in places.
 

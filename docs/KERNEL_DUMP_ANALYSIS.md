@@ -3,7 +3,7 @@
 Analysis of the live RAM capture from PS5 firmware 13.60 (FreeBSD r230171).
 
 ## Dump Source
-- Repository: `zigzagboi1/ps5-13.60-kernel-dump` on GitHub
+- Repository: ps5-13.60-kernel-dump on GitHub
 - File: `kernel-13.60-live.bin` (103,546,880 bytes)
 - SHA-256: `c3f745e25dc25ee7afef89eb418b295b6334bbefe8aa17e6886483c35d78cddd`
 

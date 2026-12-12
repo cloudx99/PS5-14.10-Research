@@ -37,14 +37,14 @@ Endpoint: a repeatable kernel exploit on **14.10** with demonstrated kernel read
 - 5/5: Firmware identified in a captured session
 - 5/5: Lua/userland experiments produce observable output
 
-Evidence: [results/phase1_identity_layout/01_identity_20261015_184244.txt](https://github.com/ZigZagBoi1/PS5-14.10-Research/blob/master/results/phase1_identity_layout/01_identity_20261015_184244.txt).
+Evidence: [results/phase1_identity_layout/01_identity_20261015_184244.txt](https://github.com/cloudx99/PS5-14.10-Research/blob/master/results/phase1_identity_layout/01_identity_20261015_184244.txt).
 
 #### Probe tooling and captured evidence (10/10)
 
 - 5/5: Probe runner and source available
 - 5/5: Dated raw outputs retained
 
-Evidence: [tools/send_probe.py](https://github.com/ZigZagBoi1/PS5-14.10-Research/blob/master/tools/send_probe.py), [docs/PROBE_INDEX.md](https://github.com/ZigZagBoi1/PS5-14.10-Research/blob/master/docs/PROBE_INDEX.md).
+Evidence: [tools/send_probe.py](https://github.com/cloudx99/PS5-14.10-Research/blob/master/tools/send_probe.py), [docs/PROBE_INDEX.md](https://github.com/cloudx99/PS5-14.10-Research/blob/master/docs/PROBE_INDEX.md).
 
 #### Target characterization (15/15)
 

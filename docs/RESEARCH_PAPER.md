@@ -11,7 +11,7 @@
 **Target:** PlayStation 5, Firmware 14.10  
 **Kernel:** FreeBSD r230171 (Sep 28 2026)  
 **Status:** Userland Lua execution, heap access, module-base disclosure, and tested raw syscall invocation are documented. Kernel read/write, KASLR defeat, and native code execution are not demonstrated.
-**Repository:** https://github.com/ZigZagBoi1/PS5-14.10-Research
+**Repository:** https://github.com/cloudx99/PS5-14.10-Research
 
 ---
 
