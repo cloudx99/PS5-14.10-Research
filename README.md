@@ -6,6 +6,18 @@ Open community kernel exploit research on PlayStation 5 firmware **14.10**. This
 
 ---
 
+## Community · المجتمع
+
+Join the Discord server for live updates, the complete research Dossier (English / العربية / Deutsch), and discussion:
+
+**https://discord.gg/NhUwNErxpj**
+
+انضم إلى سيرفر ديسكورد للمتابعة الحية، والملف الشامل الكامل (إنجليزي / عربي / ألماني)، والنقاش:
+
+**https://discord.gg/NhUwNErxpj**
+
+---
+
 ## License
 
 This work is licensed under [CC BY-NC 4.0](LICENSE). You are free to share and adapt it, but you **must give credit** (link to this repository and name the author) and you **may not use it commercially**. If you post findings from this research, link back to this repo.
