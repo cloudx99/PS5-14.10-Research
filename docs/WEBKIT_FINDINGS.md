@@ -444,6 +444,13 @@ section has nothing to build on: no object is freed to groom, and no reclaimable
 client's type is shown. CVE-2026-43715 is therefore **a denial of service against the guide's
 WebProcess on 14.10**, the same shape as Findings 7-9, not a route to memory disclosure or control.
 
+**Scope (2026-12-13).** This conclusion is specific to the font-loading trigger measured here on
+2026-10-22. The same CSSFontFace line is the basis of the exploit chain's userland artifacts through
+other triggers - arbitrary WebProcess read, TypedArray-backed read/write, JSType-morph native dispatch
+and SROP-via-morph dispatch are documented in README's chain table (walk0 v137-v327q). Those are
+WebProcess-userland results only: kernel R/W, sandbox escape and a full 14.10 jailbreak remain
+**NOT PROVEN**.
+
 **To reproduce**, serve `probes/phase13_webkit/p450-layout-in-getter.js` as the default page
 (`tools/webkit_server.py --port 443 --tls --cert ug_cert.pem --key ug_key.pem --dns --dns-domains
 manuals.playstation.net --dns-log-queries --default p450-layout-in-getter.js`) and open the User's
@@ -521,7 +528,7 @@ that the obvious replay does not reproduce them.
 
 - **p156 "reproduction" on a second console — same false positive (corrected 2026-10-20):** the 14/14 `.length` = 81400 reports were the literal string length (814-char chunk × 100), not corruption. The OOM-death-vs-beacon-ordering data from that console's 17 runs remains valid ([issue #6](https://github.com/pastawithpesto/PS5-14.10-Jailbreak-Research/issues/6)).
 - **p160 (Relapse primitives) also confirmed dead on the second console** — independent reproduction of our PR #32 result (54/54, scope receiver `undefined`).
-- **CSSFontFace (CVE-2026-43715) measured on the console — a hang, not a crash (2026-10-22):** the trigger is reachable from the guide (probes p446-p450), but where the write-up predicts a use-after-free the WebProcess runs out of memory and dies. The fix's client snapshot holds strong references, so nothing is freed mid-iteration; see **Finding 10**. This lead is closed.
+- **CSSFontFace (CVE-2026-43715) measured on the console — a hang, not a crash (2026-10-22):** the trigger is reachable from the guide (probes p446-p450), but where the write-up predicts a use-after-free the WebProcess runs out of memory and dies. The fix's client snapshot holds strong references, so nothing is freed mid-iteration; see **Finding 10**. This trigger path is closed.
 - **Kernel audit published** (their [KERNEL_AUDIT.md](https://github.com/pastawithpesto/PS5-14.10-Jailbreak-Research/blob/master/docs/KERNEL_AUDIT.md)): Tier-1 candidates CVE-2026-7270 (assessed in this repo), CVE-2026-45251 (poll/select UAF, not yet assessed here), and CVE-2024-43102 (umtx — patch status reopened by our PR #41: `_umtx_op` is 454 and alive; earlier "umtx" tests hit 557).
 - **Length-window audit** ([WEBKIT_LENGTH_WINDOW_AUDIT.md](WEBKIT_LENGTH_WINDOW_AUDIT.md)) — analyzed the false positive; its capacity question dissolves. The p161 probe it inspired remains correct (PR #43 fixed its blob construction) and now tests whether the correct-strings groom corrupts at all.
 

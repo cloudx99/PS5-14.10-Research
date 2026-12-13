@@ -24,7 +24,7 @@ You are continuing PS5 firmware 14.10 kernel exploit research. The repo is at `h
 - No fn_addr/ROP execution established; later selected CClosure results are separate userland evidence
 - W^X enforced (mmap RWX → RW only, mprotect EXEC always fails)
 - XOM on system libs (reading .text crashes process; eboot is RX)
-- No threading (fork/rfork/thr_new all blocked)
+- fork/rfork blocked; thr_new(455) and thr_create(430) DO start userland threads via make_syscall (the loader's resolve() wrapper blocks them) - see CLAUDE.md and docs/THREADING_ALIVE_14_10.md
 - No kernel pointers found in any test so far
 - KASLR defeat NOT achieved
 

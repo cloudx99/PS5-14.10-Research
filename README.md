@@ -84,7 +84,7 @@ The game **Hamidashi Creative** (Artemis/Lua engine) loads a modified save file 
 
 The PS5's built-in browser runs a WebKit engine (Safari 17.0 fork, JIT disabled, LLInt only). **CVE-2026-43715 (CSSFontFace use-after-free)** is the active exploit vector with a **working exploit chain confirmed on-device across 90+ reboots**.
 
-#### Proven exploit chain (walk0.html)
+#### Proven exploit chain (private probe walk0.html - not published; the public subset is in `probes/`)
 
 ```
 FontFace UAF → heap spray reclaim → CSS oracle (arbitrary 48-bit read)
@@ -425,7 +425,7 @@ probes/                              # 3,300+ probe scripts across 58 phases
   phase12_kernel_dump/              # Kernel dump analysis tools
   phase13_52batch/                  # 52a-52b: Sony syscall survey 627-676 + 624 oracle
   phase13_53batch/                  # 53a-53d: evidence-audit retests
-  phase13_webkit/                   # 329 browser probes: FontFace UAF exploit chain (walk0.html), data-gather, corpus runner
+  phase13_webkit/                   # 28 published browser probes (the full private corpus is larger): FontFace UAF line, data-gather, corpus runner
   phase14_cclosure_redirect/         # CClosure +0x20 redirect experiments
   phase14_final_push/               # 54a-56l: deep syscall survey, CClosure, KASLR exhaustive
   phase15_native_sysent/            # 57a+: native sysent survey, msync CVE probe
