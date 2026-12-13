@@ -1,6 +1,8 @@
 # Firmware 14.10 progress audit
 
-Audit date: **2026-12-12** (America/Toronto). Evidence snapshot: `02be4d1` (Packed-Winnerview chain + progress update).
+Audit date: **2026-12-13** (America/Toronto) - re-audit of the 2026-12-12 rubric. Evidence snapshot: `ed98c357` (canvas alias + reclaim/GC constraints + SKYDOY cross-check).
+
+> **Re-audit note (2026-12-13):** the eight milestones now total exactly 100 in `docs/progress.json` (the Dec-12 update had added the WebKit Packed-Winnerview milestone without rebalancing, leaving the renderer unable to run at 115). The 15 extra points were taken from the three zero-earned kernel gates - validated kernel vulnerability 15→10, demonstrated kernel R/W 25→20, repeatable complete kernel exploit 15→10. No earned point changed: the score is **48/100**, unchanged from the 2026-12-12 assessment.
 
 ## Assessment
 
@@ -25,10 +27,11 @@ Endpoint: a repeatable kernel exploit on **14.10** with demonstrated kernel read
 | Probe tooling and captured evidence | 10 | 10 | Runner source and dated output logs are present; counts measure artifacts, not successful exploits. |
 | Target characterization | 15 | 15 | Exhaustive survey (664 probes, 676 syscalls, 39 modules). Native code exec (thr_create ROP, fcall_with_rax, C11 threading). 13.60 Ghidra decompile validates thr_create panic as kernel candidate. |
 | Kernel attack surface mapping | 9 | 10 | 15+ CVEs assessed (all blocked/stubbed/patched on 14.10). 150+ dead ends mapped. All 34 open /dev nodes ioctl-swept end-to-end. Sony syscall range (532-676) exhausted. Child thread ROP (4-arg, TLS fix, concurrent threads) provides full exploitation infrastructure. UMTX orphaned waiter is the active kernel candidate but corruption not demonstrated. |
-| Validated 14.10 kernel vulnerability | 0 | 15 | No qualifying root-cause analysis and controlled 14.10 reproduction. UMTX orphaned waiter touches kernel state but corruption not demonstrated. |
-| Demonstrated 14.10 kernel read/write | 0 | 25 | No verified kernel read/write demonstration found. |
-| Repeatable complete kernel exploit | 0 | 15 | No end-to-end 14.10 kernel exploit with a repeatability record found. Hypervisor bypass is outside this denominator. |
-| **Total** | **44** | **100** | **Kernel-access gates remain unproven.** |
+| WebKit Packed-Winnerview exploit chain | 4 | 15 | MetadataTable overflow triggers and spray calibration working; native function dispatch via packed pivot partial; packed self-read (arbitrary R/W) not achieved. |
+| Validated 14.10 kernel vulnerability | 0 | 10 | No qualifying root-cause analysis and controlled 14.10 reproduction. UMTX orphaned waiter touches kernel state but corruption not demonstrated. |
+| Demonstrated 14.10 kernel read/write | 0 | 20 | No verified kernel read/write demonstration found. |
+| Repeatable complete kernel exploit | 0 | 10 | No end-to-end 14.10 kernel exploit with a repeatability record found. Hypervisor bypass is outside this denominator. |
+| **Total** | **48** | **100** | **Kernel-access gates remain unproven.** |
 
 ### Individual checks and source links
 

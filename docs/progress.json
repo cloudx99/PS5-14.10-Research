@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "audit_date": "2026-12-12",
+  "audit_date": "2026-12-13",
   "firmware": "14.10",
-  "evidence_revision": "2ca780c",
+  "evidence_revision": "ed98c357",
   "label": "Evidence-weighted milestone estimate",
   "endpoint": "Repeatable kernel exploit on firmware 14.10; hypervisor bypass excluded",
   "interpretation": "A subjective milestone rubric, not an objective fraction of unknown work, time remaining, probability of success, or vulnerability coverage.",
@@ -146,7 +146,7 @@
     {
       "id": "bug",
       "title": "Validated 14.10 kernel vulnerability",
-      "weight": 15,
+      "weight": 10,
       "earned": 0,
       "note": "No qualifying root-cause analysis and controlled 14.10 reproduction established. UMTX orphaned waiter touches kernel state but corruption is not yet demonstrated.",
       "evidence": [
@@ -156,12 +156,12 @@
       "checks": [
         {
           "label": "Kernel vulnerability root cause supported on 14.10",
-          "weight": 8,
+          "weight": 5,
           "earned": 0
         },
         {
           "label": "Controlled reproduction establishes kernel impact",
-          "weight": 7,
+          "weight": 5,
           "earned": 0
         }
       ]
@@ -169,7 +169,7 @@
     {
       "id": "primitive",
       "title": "Demonstrated 14.10 kernel read/write",
-      "weight": 25,
+      "weight": 20,
       "earned": 0,
       "note": "No verified kernel read/write demonstration found.",
       "evidence": [
@@ -179,17 +179,17 @@
       "checks": [
         {
           "label": "Verified arbitrary kernel read on 14.10",
-          "weight": 10,
+          "weight": 8,
           "earned": 0
         },
         {
           "label": "Verified controlled kernel write on 14.10",
-          "weight": 10,
+          "weight": 8,
           "earned": 0
         },
         {
           "label": "Independent evidence distinguishes kernel from userland effects",
-          "weight": 5,
+          "weight": 4,
           "earned": 0
         }
       ]
@@ -197,7 +197,7 @@
     {
       "id": "chain",
       "title": "Repeatable complete kernel exploit",
-      "weight": 15,
+      "weight": 10,
       "earned": 0,
       "note": "No end-to-end 14.10 kernel exploit with a repeatability record found. Hypervisor bypass is outside this denominator.",
       "evidence": [
@@ -207,25 +207,25 @@
       "checks": [
         {
           "label": "End-to-end kernel exploit from a fresh session",
-          "weight": 7,
+          "weight": 4,
           "earned": 0
         },
         {
           "label": "Reported multi-run success/failure denominator",
-          "weight": 4,
+          "weight": 3,
           "earned": 0
         },
         {
           "label": "Recovery and cleanup behavior recorded",
-          "weight": 4,
+          "weight": 3,
           "earned": 0
         }
       ]
     }
   ],
   "inventory": {
-    "lua_probe_files": 1127,
-    "text_result_files": 1224
+    "lua_probe_files": 1660,
+    "text_result_files": 1802
   },
   "retractions": [
     {
@@ -234,15 +234,15 @@
     }
   ],
   "evidence_hashes": {
-    "docs/FINDINGS.md": "389262cde4b8c4a76631f30df30b02177ed83c2c7d48201407847eba8bfeb413",
+    "docs/FINDINGS.md": "3facbfab79df353baffcba84824064dbd08e351b84bfeec3c4805c31ce4d7ec6",
     "docs/PROBE_INDEX.md": "0c68732055238382e3ec7580c24aeb6b1362b6ed15265e2b038d0e4d77055ca4",
-    "docs/STRATEGY.md": "c96f59d51f97f6b28173118bdb5925b3f341852d081e61c33943a2f6f504db8f",
-    "docs/ATTACK_SURFACE.md": "40343bab264f1329e8f1ff67d882d3c2383409b03d42cc86651badc699740b65",
+    "docs/STRATEGY.md": "5523b8ed1b4c01171b6beb48070ed362af1a957680b90c73c812684c16e4e993",
+    "docs/ATTACK_SURFACE.md": "046be6148c96bd4c2be8c4f792731475a1d387e8b4d16c3db61e4971ff6c3dbf",
     "results/45c_execution_reality_check_20261016_192713.txt": "5515271b9128072d6296e329c8d41006650dfefe6a4a5ae0bf5a2fe9ecbb5fb6",
     "results/51b_accessible_syscall_deep_20261016_214832.txt": "dc6291a5c5e40f3bc738b9c6af0a3b8f7c416b8c6add75b9d06711c9e6f95c8a",
     "results/51b_dynlib_cluster_fuzz_20261016_230416.txt": "7e5f6df2cc98582f5a50f2efa72b691fc62ee7caedbef03756bed74071501f2a",
     "results/51c_sony_survey_part2_20261016_215838.txt": "2148c479901f42b67e67807d674102f1a7eb9160990f843d8f88be1f515620bb",
     "results/phase1_identity_layout/01_identity_20261015_184244.txt": "79cf512aaf33329f87df871c2dfac2fc3265191b539cb94ffad24b412fb61c62",
-    "tools/send_probe.py": "16d0a0b64eae305f9927cea4aaade9c43a3bfe2b9eb6c88e723adc530f8ea781"
+    "tools/send_probe.py": "f7e1dc6deb2c28c399b6ffa63d0bf2bb1ed8e4466f8fc7eac7c266be036fcfa0"
   }
 }

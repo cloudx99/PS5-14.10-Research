@@ -167,20 +167,24 @@ A third browser-side primitive, separate from both chains above: alpha-getter re
 <!-- RESEARCH_PROGRESS:START -->
 ## Research progress
 
-**78/100 (~78%) on a subjective, evidence-weighted milestone rubric.** This is not a measured percentage of unknown exploit work, time remaining, or probability of success. **Kernel read/write on 14.10 is not demonstrated.** Hypervisor bypass is excluded from this score.
+[![14.10 evidence-weighted milestone estimate: 48/100](docs/images/research_progress.svg)](docs/PROGRESS_AUDIT.md)
 
-| Milestone | Points earned / weight | Notes |
-|---|---:|---|
-| 14.10 research environment | 10/10 | Lua loader + WebKit probe infrastructure + DNS hijack |
-| Probe tooling and captured evidence | 10/10 | 3,300+ probes, 3,400+ captures |
-| Target characterization | 15/15 | Full memory map, 20 TLS modules, GOT layout |
-| Kernel attack surface mapping | 9/10 | 676 syscalls measured, 34/76 dev nodes |
-| WebProcess exploit chain (FontFace) | 12/15 | FontFace UAF -> arb R/W -> JSType morph dispatch -> SROP in progress |
-| WebProcess exploit chain (Packed-WV) | 4/15 | MetadataTable overflow -> SPLIT_TARGET reached, all pre-checks pass, mk=0 blocker |
-| WebProcess -> kernel bridge | 7/25 | Syscall stub table mapped, sigreturn callable, SROP frame construction proven |
-| Repeatable complete kernel exploit | 0/15 | Blocked on SROP frame validation (FontFace) / mk=0 (Packed-WV) |
+**48/100 (~48%) on a subjective, evidence-weighted milestone rubric.** This is not a measured percentage of unknown exploit work, time remaining, or probability of success. **Kernel read/write on 14.10 is not demonstrated.** Hypervisor bypass is excluded from this score.
 
-Updated 2026-12-12. [Evidence and counting rules](docs/PROGRESS_AUDIT.md) · [Machine-readable rubric](docs/progress.json)
+| Milestone | Points earned / weight |
+|---|---:|
+| 14.10 research environment | 10/10 |
+| Probe tooling and captured evidence | 10/10 |
+| Target characterization | 15/15 |
+| Kernel attack surface mapping | 9/10 |
+| WebKit Packed-Winnerview exploit chain | 4/15 |
+| Validated 14.10 kernel vulnerability | 0/10 |
+| Demonstrated 14.10 kernel read/write | 0/20 |
+| Repeatable complete kernel exploit | 0/10 |
+
+Audited 2026-12-13. [Evidence and counting rules](docs/PROGRESS_AUDIT.md) · [Machine-readable rubric](docs/progress.json)
+
+**Correction:** Probe 45c retracts earlier `fn_addr`/ROP execution and W^X-bypass claims. Those are not credited by this meter; historical diagrams and older findings are not current proof. 13.60 artifacts do not establish 14.10 exploitability.
 <!-- RESEARCH_PROGRESS:END -->
 
 ---
