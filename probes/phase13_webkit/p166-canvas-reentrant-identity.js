@@ -2,6 +2,8 @@
 // Run as a standalone script in the PS5 guide browser or via fuzz.html.
 // This probe does not force GC or access a potentially freed context.
 // WebKit's fixed behavior is outer === inner for two nested 2D requests.
+// Cross-reference: this is the nested getContext('2d') identity control. The
+// proven same-type alias path is p175 (bitmaprenderer trigger B + channel map).
 (function () {
   var PREFIX = 'P166-CANVAS-';
   var retained = window.__p166CanvasContexts || [];

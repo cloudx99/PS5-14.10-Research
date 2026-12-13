@@ -1,5 +1,18 @@
 # Changelog
 
+## Phase 26 — Canvas2D same-type alias, reclaim constraints, GC status, SKYDOY cross-check (2026-12-13)
+
+- **Canvas2D same-type alias on 14.10** (probes V8462-V8468): alpha-getter re-entrancy during `getContext('bitmaprenderer')`, then a 20-context same-type spray with unique lineWidth markers - the stale victim context reads the spray's values. Bidirectional verification (write through victim -> read through spray, and the reverse). Alias index is dynamic per run (0, 5, 6, 15 observed across boots) and must be discovered at runtime.
+- **Channel map on 14.10:** 16/16 tested channels carry bidirectionally - lineWidth, globalAlpha, miterLimit, shadowBlur, lineDashOffset, shadowOffsetX, shadowOffsetY, fillStyle, strokeStyle, lineCap, lineJoin, globalCompositeOperation, font, textAlign, textBaseline, direction. lineDash (setLineDash) does not alias (14.22 measurement).
+- **Scope:** heap overlap between two CanvasRenderingContext2D wrappers. NOT kernel R/W, no sandbox escape, and it does not depend on the FontFace getter chain.
+- **OOM lesson:** stop at the first bidirectional proof; round loops after success OOM the WebProcess.
+- **Numeric channels cannot carry pointers** (14.22, SKYDOY V130): lineWidth/globalAlpha/transform getters preserve normal doubles but reject subnormal or pointer-shaped doubles (5e-324, 1e-310, 0x00000010008d8920). String channels (font, styles, ...) are the pointer-bearing ones.
+- **Cross-type reclaim constraints** (14.22 SKYDOY V136-V141; 14.10 pending): ArrayBuffers never take the freed 768-byte canvas chunk at any size - AB backing stores live in the Gigacage, not the object heap. String data is plain bmalloc; L704 strings are the matching reclaim class (5 strings did not take it; 300 crashed from pressure). Reading the victim while its chunk is free and unreclaimed crashes the tab; reading right after a successful reclaim is safe.
+- **14.10 reclaim diagnostics pending:** V8472 (`gc-fr`, FinalizationRegistry + WeakRef) is built but not yet run. Known bug fixed along the way: a `const` binding kept the WeakRef control object alive, invalidating earlier gc=0 results.
+- **Idle GC - partial evidence:** on 14.22 JSC runs a GC after ~13-16 s of idle with enough garbage (SKYDOY V143/V147). On the 14.10 page it has not been observed within 60 s (control alive), but that control was self-held by the binding bug, so the result is inconclusive until V8472 runs (FR counters). Allocation-pressure GC is proven reachable on the console: the ZigZagBoi1 p608k probe crashed inside a GC during a ~10 MB allocation burst.
+- **SKYDOY 14.22 cross-check:** 192 tests (V192 = latest cumulative suite), 17-channel canvas map, `tee()` OOB live but parked, XML span bug unreachable so far, FontFace reclaim does not reproduce on 14.22 (14.10-specific). Their gate map: the single blocker is an info leak; kernel R/W NOT PROVEN.
+- **Community (non-repo):** the Dossier is fully mirrored to Discord in 3 languages (EN/AR/DE), channels are read-only for members, and live reply agents poll the Live channels every minute (Code Mode pollers, no model cost idle).
+
 ## Phase 25 — Offline 13.60 handler decode + copyout reachability (2026-10-23)
 
 - Ghidra 12.2 headless project over `kernel_text.bin` (25,617 functions); new

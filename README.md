@@ -158,6 +158,10 @@ MetadataTable overflow -> heap spray (1700 string pairs + 1400 faces)
 
 See [docs/PACKED_WINNERVIEW_CHAIN_14_10.md](docs/PACKED_WINNERVIEW_CHAIN_14_10.md).
 
+### Entry Vector 4: WebKit Canvas2D same-type alias (userland primitive)
+
+A third browser-side primitive, separate from both chains above: alpha-getter re-entrancy during `getContext('bitmaprenderer')` plus a 20-context same-type spray with unique `lineWidth` markers leaves a stale victim context aliased to the spray. Verified bidirectionally (write through the victim, read through the spray, and the reverse) across 16/16 tested channels; the alias index is dynamic per run (0, 5, 6, 15 observed). This is heap overlap between two `CanvasRenderingContext2D` wrappers - **not kernel R/W, no sandbox escape**, and it does not depend on the FontFace getter chain. Numeric channels reject pointer-shaped doubles, so only string channels can carry a pointer. See [docs/WEBKIT_FINDINGS.md](docs/WEBKIT_FINDINGS.md).
+
 ---
 
 <!-- RESEARCH_PROGRESS:START -->
@@ -197,6 +201,7 @@ These are the tools we can use right now on 14.10:
 | **Syscall stub table** | 16-byte stride: `stub(N) = T389 + (N-6)*16`. Computed for close(6), nanosleep(240), sigreturn(417). | walk0 v230+ |
 | **Native function dispatch** | JSType morph: copy InternalFunction's JSCell header (StructureID+flags) onto TypedArray → LLInt sees JSType=27 → reads native fn from +0x10 → calls it. Dispatched close via morph. | walk0 v312 ✅ |
 | **Sigreturn callable** | Morph dispatch to sigreturn stub (T389+0x19B0). Enters kernel, crashes from garbage frame (not EINVAL). | walk0 v313 |
+| **Canvas2D same-type alias** | Alpha-getter re-entrancy during `getContext('bitmaprenderer')` + 20-context same-type spray; bidirectional read/write across 16/16 tested channels. Alias index dynamic per run (0, 5, 6, 15 observed). Heap overlap between two `CanvasRenderingContext2D` wrappers only - not kernel R/W, no sandbox escape. | V8462-V8468 |
 
 ### Lua loader (secondary)
 

@@ -1,6 +1,6 @@
-# Canvas reentrancy: the next discriminating 14.10 test
+# Canvas reentrancy: same-type alias on 14.10
 
-**Status:** probe prepared; no on-device result in this repository. The external claim of bidirectional aliased read/write has no published probe or raw beacon log as of this audit.
+**Status (2026-12-13):** the same-type alias is demonstrated on 14.10 by the current probe line (`arw.js` V8462-V8468). Trigger B re-enters through the `alpha` getter during `getContext('bitmaprenderer')`, a 20-context same-type spray with unique `lineWidth` markers follows, and the stale victim context reads the spray's values. Bidirectional verification passed both ways (write through the victim, read through the spray, and the reverse). The alias index is dynamic per run (observed `0`, `5`, `6`, `15` across boots) and must be discovered at runtime. Scope is heap overlap between two `CanvasRenderingContext2D` wrappers: not kernel R/W, no sandbox escape, and it does not depend on the FontFace getter chain. Stop at the first bidirectional proof - round loops after success OOM the WebProcess. The channel map and the reclaim/GC constraints are recorded in [WEBKIT_FINDINGS.md](WEBKIT_FINDINGS.md).
 
 ## Evidence reset
 
@@ -19,15 +19,15 @@ Run [`p166-canvas-reentrant-identity.js`](../probes/phase13_webkit/p166-canvas-r
 | Observed record | Interpretation |
 |---|---|
 | `CONTROL same=true`, `getter>0`, `inner=true`, `outer=true`, `same=true`, `currentOuter=true` | Fixed behavior for this path: the outer call reused the inner context. |
-| Same controls, but `same=false`, `currentOuter=true`, `currentInner=false` | Context replacement behavior: the exact invariant repaired upstream is violated. Repeat on a fresh page and collect the full beacons. This is the strongest currently cheap lead. |
+| Same controls, but `same=false`, `currentOuter=true`, `currentInner=false` | Context replacement behavior: the exact invariant repaired upstream is violated. Repeat on a fresh page and collect the full beacons. This was the strongest cheap lead at the time of the audit; the same-type alias is now demonstrated by V8462-V8468. |
 | Getter absent, null context, exception, or missing `DONE` | Inconclusive. Record the last beacon and visible browser state. A crash alone does not identify a UAF. |
 
-Do not call two wrappers drawing on the same canvas an arbitrary memory read/write primitive: sharing a canvas backing surface is normal. Even `same=false` establishes context replacement, not a controlled memory primitive or code execution. A separate repro with before/after bytes, controls, and preferably a native crash trace is needed for stronger claims.
+Do not call the alias an arbitrary memory read/write primitive: what V8462-V8468 demonstrate is a bidirectional same-type overlap between two `CanvasRenderingContext2D` wrappers, not access to unrelated memory, kernel R/W or a sandbox escape. The alias index changes per boot, and numeric channels reject pointer-shaped doubles (see [WEBKIT_FINDINGS.md](WEBKIT_FINDINGS.md)), so any claimed pointer read must go through a string channel and show a target independent of the spray.
 
 ## Acceptance criteria for the next stage
 
 1. Save the exact served p166 bytes, console firmware, beacon sequence, and repeat count. Compare with the upstream WebKit layout test's patched `outer`/`inner` identity expectation.
 2. If `same=false` is repeatable, add a separate, clearly crash-capable probe that releases only the inner wrapper and forces GC. A `START` without `DONE` must be paired with process crash evidence; timeout or navigation alone is not enough.
-3. Keep any claimed aliased read/write experiment separate. Show a target independent of the canvas pixel buffer, a known written pattern, the observed readback, and a negative control. Until then, describe this as a candidate UAF entry, not arbitrary read/write.
+3. Keep any claimed aliased read/write experiment separate. Show a target independent of the canvas pixel buffer, a known written pattern, the observed readback, and a negative control. The alias itself is now demonstrated (V8462-V8468); what remains unproven is any use of it beyond the two wrappers, so describe it as a same-type heap-overlap primitive, not arbitrary read/write.
 
 The parallel CSSFontFace lead, CVE-2026-43715, has getter reentrancy on a third console but no crash in the reported rounds ([issue #9](https://github.com/pastawithpesto/PS5-14.10-Jailbreak-Research/issues/9)). It remains lower priority than this single-call Canvas oracle.

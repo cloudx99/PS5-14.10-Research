@@ -43,6 +43,17 @@ The panic happens because `set_mcontext()` copies CS=0 from the zeroed ucontext 
 - [ ] ★ **Run probe 78c on console** — controlled RSP trap frame. Check GPU pages for kernel-written signal frame data.
 - [x] ~~**Analyze the panic path**~~ — ROOT CAUSE IDENTIFIED: CS=0 → kernel-mode fault → no pcb_onfault → trap_fatal → panic. See `docs/THR_CREATE_PANIC_PATH_13.60.md` and `docs/ANALYSIS_thr_create_panic_2026-10-19.md`.
 
+## ★★ PRIORITY 0.2 — CANVAS2D SAME-TYPE ALIAS (14.10 userland primitive, V8462-V8468)
+
+**STATUS: bidirectional alias proven on 14.10; reclaim/GC diagnostics pending.**
+The stale victim context and the 20-context spray read and write each other's
+values across 16/16 tested channels. Heap overlap between two
+`CanvasRenderingContext2D` wrappers only - not kernel R/W, no sandbox escape.
+
+- [ ] ★★★ **Run V8472 `gc-fr`** on 14.10 - FinalizationRegistry + WeakRef counters. This is what settles idle GC and reclaim timing after the `const` binding bug invalidated the earlier `gc=0` results.
+- [ ] ★★ **Discover the alias index at runtime** - it changes per boot (0, 5, 6, 15 observed), so probe runs must scan for it instead of hardcoding one index.
+- [ ] ★ **Stop rounds at the first bidirectional proof** - round loops after success OOM the WebProcess.
+
 ## ★★★ PRIORITY 0.3 — SYS 532 GPU COMMAND DISPATCH — 9 UNPRIVILEGED COMMANDS (2026-10-19)
 
 **CRITICAL DISCOVERY:** sys 532 is the PRIMARY Sony GPU/compute dispatch syscall (~70+ sub-operations, ~16KB handler). Decompiled analysis reveals **commands 0x18-0x1E, 0x20, and 0x2F BYPASS priv_check(td, 682)**. These ~9 GPU resource management commands are accessible to our unprivileged process. sys 532 has NEVER been tested.
@@ -565,6 +576,8 @@ The handler has NO credential check. The EACCES return from the sub-function is 
 
 - [ ] Run probe 57b/57d — deep tests, loader dispatch
 - [ ] Run probe 56l (`corrected_mib_probe`) / 50e (`ipv6_msfilter_reach`)
+- [ ] ★ Run V8472 `gc-fr` (FinalizationRegistry + WeakRef) on the 14.10 canvas page — reclaim and idle-GC diagnostics are pending; earlier gc=0 results were invalidated by a `const` binding that kept the WeakRef control object alive.
+- [ ] ★ Re-test cross-type reclaim on 14.10 with the 14.22 priors — L704 strings are the matching class, ArrayBuffers never take the chunk, and never read the victim while it is free.
 
 ## PRIORITY 7 — Documentation Housekeeping
 
@@ -576,4 +589,4 @@ The handler has NO credential check. The EACCES return from the sub-function is 
 
 ---
 
-*Last updated: 2026-10-19 — thr_create root cause IDENTIFIED: CS=0 → kernel-mode fault (PRs #30, #31)*
+*Last updated: 2026-12-13 — canvas same-type alias proven on 14.10 (V8462-V8468); reclaim/GC diagnostics pending V8472. Previous update 2026-10-19: thr_create root cause IDENTIFIED: CS=0 → kernel-mode fault (PRs #30, #31)*

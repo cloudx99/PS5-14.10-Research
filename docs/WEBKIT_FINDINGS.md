@@ -20,11 +20,21 @@ There is no demonstrated JSString header overwrite, StringImpl pointer change, o
 
 The p160 browser probe and an independent 14.10 console observed the `super`/Proxy scope receiver as `undefined`. The 54/54 stage-1 attempts in [the live test](WEBKIT_STAGE1_1410_LIVE_TEST_2026-10-19.md) failed at that pure-JavaScript check. The tested Relapse browser entry therefore does not work on these 14.10 consoles; changing offsets cannot repair that first step. The other p160 checks observed normal `Symbol.toString` and `structuredClone` behavior, without a usable type confusion.
 
-## Best next test: Canvas `getContext()` reentrancy
+## Canvas `getContext()` reentrancy: same-type alias on 14.10
 
 [CVE-2026-43720 / WebKit bug 313175](https://webkitgtk.org/security/WSA-2026-0004.html) has a precise [upstream fix and regression test](https://github.com/WebKit/WebKit/commit/040ef6e21ffac03b6d6098e0e12354bdb5469ad1): a settings getter re-enters `getContext()` while the outer call is converting its dictionary. On the fixed path, two nested 2D requests return the same context. The previously vulnerable path could replace and destroy the inner context while its JS wrapper remained.
 
-The external research repo claims an on-device Canvas result, but its public tree at this audit does not contain a probe or raw log for the claimed bidirectional aliased read/write. We therefore treat PS5 patch status and primitive quality as **unverified** here. The small, non-GC [p166 identity probe](../probes/phase13_webkit/p166-canvas-reentrant-identity.js) and its [interpretation guide](CANVAS_REENTRANCY_AUDIT_2026-10-19.md) are the next discriminating test. A repeatable `outer !== inner` with the control passing would establish context replacement behavior, not yet arbitrary memory access.
+**Result (2026-12-13, probe line `arw.js` V8462-V8468): the reentrancy produces a same-type alias.** Trigger B re-enters through the `alpha` getter during `getContext('bitmaprenderer')`, a 20-context same-type spray with unique `lineWidth` markers follows, and the stale victim context reads the spray's values. The alias was verified bidirectionally - write through the victim and read through the spray, then the reverse. The alias index is dynamic per run (observed `0`, `5`, `6`, `15` across boots) and must be discovered at runtime. This is heap overlap between two `CanvasRenderingContext2D` wrappers: not kernel R/W, no sandbox escape, and independent of the FontFace getter chain. Stop at the first bidirectional proof - round loops after success OOM the WebProcess. The earlier [p166 identity probe](../probes/phase13_webkit/p166-canvas-reentrant-identity.js) and its [interpretation guide](CANVAS_REENTRANCY_AUDIT_2026-10-19.md) remain the context-identity baseline.
+
+**Channel map (14.10, 16/16 tested channels carry bidirectionally):** `lineWidth`, `globalAlpha`, `miterLimit`, `shadowBlur`, `lineDashOffset`, `shadowOffsetX`, `shadowOffsetY`, `fillStyle`, `strokeStyle`, `lineCap`, `lineJoin`, `globalCompositeOperation`, `font`, `textAlign`, `textBaseline`, `direction`. `lineDash` (`setLineDash`) does not alias (14.22 measurement).
+
+**Numeric channels cannot carry pointers (14.22, SKYDOY V130).** The `lineWidth`, `globalAlpha` and `transform` getters preserve normal doubles but reject subnormal or pointer-shaped doubles (`5e-324`, `1e-310`, `0x00000010008d8920`). Do not retry pointer reads through numeric canvas channels; the string channels (`font`, styles) are the pointer-bearing ones.
+
+**Cross-type reclaim constraints (14.22 SKYDOY V136-V141; our 14.10 diagnostics pending).** ArrayBuffers never take the freed 768-byte canvas chunk at any size: AB backing stores live in the Gigacage, not the object heap. String data is plain bmalloc, and L704 strings are the matching reclaim class (five strings did not take it; 300 crashed from pressure). Reading the victim while its chunk is free and unreclaimed crashes the tab; reading right after a successful reclaim is safe. Our FinalizationRegistry + WeakRef probe (V8472 `gc-fr`) is built but not yet run - a `const` binding kept the WeakRef control object alive, invalidating earlier `gc=0` results, and that bug is fixed. (This is the JavaScript `WeakRef`/`FinalizationRegistry`, not the Packed-Winnerview `WeakPtr` shape marker.)
+
+**Idle GC.** On 14.22, JSC runs a GC after roughly 13-16 s of idle with enough garbage (SKYDOY V143/V147). On our 14.10 page it has not been observed within 60 s, but that control was self-held by the binding bug, so the result is inconclusive until V8472 runs. Allocation-pressure GC is proven reachable on the console: the ZigZagBoi1 p608k probe crashed inside a GC during a ~10 MB allocation burst.
+
+**SKYDOY cross-check (14.22 unit).** 192 tests (V192 is the latest cumulative suite), a 17-channel canvas map, `tee()` OOB live but parked, the XML span bug unreachable so far, and FontFace reclaim does not reproduce there (it is 14.10-specific). Their gate map has a single blocker, an info leak; kernel R/W is not proven on 14.22 either.
 
 ## Other lead: CSSFontFace
 
@@ -38,7 +48,7 @@ The [third-console report](https://github.com/pastawithpesto/PS5-14.10-Jailbreak
 | Relapse stage-1 scope leak | Failed on tested 14.10 consoles |
 | Metadata accumulator source bug | Identified upstream; large script compiled on device |
 | Controlled WebKit memory corruption | **Not demonstrated**; 81,400 result refuted |
-| Canvas reentrancy patch status on PS5 | **Needs p166 device result** |
+| Canvas reentrancy on PS5 | **Same-type alias demonstrated** (V8462-V8468): 16/16 tested channels carry bidirectionally; still userland heap overlap, not kernel R/W |
 | Browser arbitrary read/write or code execution | **Not demonstrated** |
 
 Original WebKit probe research: [pastawithpesto/PS5-14.10-Jailbreak-Research](https://github.com/pastawithpesto/PS5-14.10-Jailbreak-Research). This document records what the available source and device logs support after the October 19 correction.
