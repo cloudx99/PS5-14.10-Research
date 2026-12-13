@@ -173,17 +173,18 @@ A third browser-side primitive, separate from both chains above: alpha-getter re
 <!-- RESEARCH_PROGRESS:START -->
 ## Research progress
 
-[![14.10 evidence-weighted milestone estimate: 48/100](docs/images/research_progress.svg)](docs/PROGRESS_AUDIT.md)
+[![14.10 evidence-weighted milestone estimate: 50/100](docs/images/research_progress.svg)](docs/PROGRESS_AUDIT.md)
 
-**48/100 (~48%) on a subjective, evidence-weighted milestone rubric.** This is not a measured percentage of unknown exploit work, time remaining, or probability of success. **Kernel read/write on 14.10 is not demonstrated.** Hypervisor bypass is excluded from this score.
+**50/100 (~50%) on a subjective, evidence-weighted milestone rubric.** This is not a measured percentage of unknown exploit work, time remaining, or probability of success. **Kernel read/write on 14.10 is not demonstrated.** Hypervisor bypass is excluded from this score.
 
 | Milestone | Points earned / weight |
 |---|---:|
-| 14.10 research environment | 10/10 |
+| 14.10 research environment | 5/5 |
 | Probe tooling and captured evidence | 10/10 |
-| Target characterization | 15/15 |
+| Target characterization | 10/10 |
 | Kernel attack surface mapping | 9/10 |
-| WebKit Packed-Winnerview exploit chain | 4/15 |
+| WebKit Packed-Winnerview exploit chain | 4/10 |
+| WebKit FontFace UAF exploit chain (primary) | 12/15 |
 | Validated 14.10 kernel vulnerability | 0/10 |
 | Demonstrated 14.10 kernel read/write | 0/20 |
 | Repeatable complete kernel exploit | 0/10 |
@@ -686,4 +687,4 @@ Thanks to the community researchers who contributed probes, analysis, and correc
 
 ## License
 
-This work is licensed under [CC BY-NC 4.0](LICENSE), © 2026 Marwan Mohamed (@ZiggyVall): you may share and adapt it with attribution, but not for commercial use. It is provided for educational and authorized security research purposes only.
+This work is licensed under [CC BY-NC 4.0](LICENSE): you may share and adapt it with attribution, but not for commercial use. It is provided for educational and authorized security research purposes only.

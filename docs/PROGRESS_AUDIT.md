@@ -2,11 +2,11 @@
 
 Audit date: **2026-12-13** (America/Toronto) - re-audit of the 2026-12-12 rubric. Evidence snapshot: `ed98c357` (canvas alias + reclaim/GC constraints + SKYDOY cross-check).
 
-> **Re-audit note (2026-12-13):** the eight milestones now total exactly 100 in `docs/progress.json` (the Dec-12 update had added the WebKit Packed-Winnerview milestone without rebalancing, leaving the renderer unable to run at 115). The 15 extra points were taken from the three zero-earned kernel gates - validated kernel vulnerability 15→10, demonstrated kernel R/W 25→20, repeatable complete kernel exploit 15→10. No earned point changed: the score is **48/100**, unchanged from the 2026-12-12 assessment.
+> **Re-audit note (2026-12-13):** the eight milestones now total exactly 100 in `docs/progress.json` (the Dec-12 update had added the WebKit Packed-Winnerview milestone without rebalancing, leaving the renderer unable to run at 115). The 15 extra points were taken from the three zero-earned kernel gates - validated kernel vulnerability 15→10, demonstrated kernel R/W 25→20, repeatable complete kernel exploit 15→10. No earned point changed at that step. A second same-day review then added the WebKit FontFace UAF milestone (primary chain, 12/15) - funded by reducing environment 10→5, target characterization 15→10 and Packed-Winnerview 15→10 - so the estimate is now **50/100**. Kernel R/W remains NOT PROVEN.
 
 ## Assessment
 
-**48/100 (~48%) on the rubric below.** This is an editorial estimate of demonstrated milestones, not an objective measurement of how much exploit work exists. The weights are judgment calls. The record does not support publishing 60-70% completion of a full kernel exploit. The 1-point increase from the 2026-10-21 audit reflects the **active kernel-touching primitive** sub-check in attack surface mapping rising from 2/4 to 3/4: child thread ROP syscalls (4-arg, fake TCB fix, concurrent threads with socketpair IPC and kqueue timers), full ioctl overcopy sweep across all 34 /dev nodes, Sony syscall range (532-676) exhausted with real-args contracts, and 150+ dead ends documented. The exploitation infrastructure is mature; only demonstrated kernel memory corruption remains for 4/4.
+**50/100 (~50%) on the rubric below.** This is an editorial estimate of demonstrated milestones, not an objective measurement of how much exploit work exists. The weights are judgment calls. The record does not support publishing 60-70% completion of a full kernel exploit. The 1-point increase from the 2026-10-21 audit reflects the **active kernel-touching primitive** sub-check in attack surface mapping rising from 2/4 to 3/4: child thread ROP syscalls (4-arg, fake TCB fix, concurrent threads with socketpair IPC and kqueue timers), full ioctl overcopy sweep across all 34 /dev nodes, Sony syscall range (532-676) exhausted with real-args contracts, and 150+ dead ends documented. The exploitation infrastructure is mature; only demonstrated kernel memory corruption remains for 4/4.
 
 Endpoint: a repeatable kernel exploit on **14.10** with demonstrated kernel read/write. Hypervisor bypass, full jailbreak/payload compatibility, and results from other firmware are excluded. A kernel exploit need not follow any particular technique; the gates describe evidence, not an implementation plan.
 
@@ -23,15 +23,16 @@ Endpoint: a repeatable kernel exploit on **14.10** with demonstrated kernel read
 
 | Milestone | Earned | Weight | Assessment |
 |---|---:|---:|---|
-| 14.10 research environment | 10 | 10 | Firmware-tagged Lua execution and observable userland behavior are recorded. |
+| 14.10 research environment | 5 | 5 | Firmware-tagged Lua execution and observable userland behavior are recorded. |
 | Probe tooling and captured evidence | 10 | 10 | Runner source and dated output logs are present; counts measure artifacts, not successful exploits. |
-| Target characterization | 15 | 15 | Exhaustive survey (664 probes, 676 syscalls, 39 modules). Native code exec (thr_create ROP, fcall_with_rax, C11 threading). 13.60 Ghidra decompile validates thr_create panic as kernel candidate. |
+| Target characterization | 10 | 10 | Exhaustive survey (664 probes, 676 syscalls, 39 modules). Native code exec (thr_create ROP, fcall_with_rax, C11 threading). 13.60 Ghidra decompile validates thr_create panic as kernel candidate. |
 | Kernel attack surface mapping | 9 | 10 | 15+ CVEs assessed (all blocked/stubbed/patched on 14.10). 150+ dead ends mapped. All 34 open /dev nodes ioctl-swept end-to-end. Sony syscall range (532-676) exhausted. Child thread ROP (4-arg, TLS fix, concurrent threads) provides full exploitation infrastructure. UMTX orphaned waiter is the active kernel candidate but corruption not demonstrated. |
-| WebKit Packed-Winnerview exploit chain | 4 | 15 | MetadataTable overflow triggers and spray calibration working; native function dispatch via packed pivot partial; packed self-read (arbitrary R/W) not achieved. |
+| WebKit Packed-Winnerview exploit chain | 4 | 10 | MetadataTable overflow triggers and spray calibration working; native function dispatch via packed pivot partial; packed self-read (arbitrary R/W) not achieved. |
+| WebKit FontFace UAF exploit chain (primary) | 12 | 15 | Arbitrary WebProcess read/write, KASLR defeat, GOT/stub mapping and JSType-morph dispatch demonstrated on-device; SROP entry confirmed but register install UNPROVEN. Userland only - not kernel R/W. |
 | Validated 14.10 kernel vulnerability | 0 | 10 | No qualifying root-cause analysis and controlled 14.10 reproduction. UMTX orphaned waiter touches kernel state but corruption not demonstrated. |
 | Demonstrated 14.10 kernel read/write | 0 | 20 | No verified kernel read/write demonstration found. |
 | Repeatable complete kernel exploit | 0 | 10 | No end-to-end 14.10 kernel exploit with a repeatability record found. Hypervisor bypass is outside this denominator. |
-| **Total** | **48** | **100** | **Kernel-access gates remain unproven.** |
+| **Total** | **50** | **100** | **Kernel-access gates remain unproven.** |
 
 ### Individual checks and source links
 

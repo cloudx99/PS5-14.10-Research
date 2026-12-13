@@ -10,8 +10,8 @@
     {
       "id": "environment",
       "title": "14.10 research environment",
-      "weight": 10,
-      "earned": 10,
+      "weight": 5,
+      "earned": 5,
       "note": "Firmware-tagged Lua execution and observable userland behavior are recorded.",
       "evidence": [
         "results/phase1_identity_layout/01_identity_20261015_184244.txt"
@@ -19,13 +19,13 @@
       "checks": [
         {
           "label": "Firmware identified in a captured session",
-          "weight": 5,
-          "earned": 5
+          "weight": 3,
+          "earned": 3
         },
         {
           "label": "Lua/userland experiments produce observable output",
-          "weight": 5,
-          "earned": 5
+          "weight": 2,
+          "earned": 2
         }
       ]
     },
@@ -55,8 +55,8 @@
     {
       "id": "characterization",
       "title": "Target characterization",
-      "weight": 15,
-      "earned": 15,
+      "weight": 10,
+      "earned": 10,
       "note": "Exhaustive syscall survey (1127 probes), sysent boundary measured at 676 entries, 39 userland modules enumerated, CClosure redirect confirmed (56c/56f), thread ROP execution via thr_create(430) and thr_new(455), arbitrary userland calls via fcall_with_rax, C11 threading, child thread 4-arg ROP syscalls with fake TCB fix, UMTX PI mutex. 13.60 Ghidra decompile of set_mcontext validates thr_create panic root cause as kernel candidate.",
       "evidence": [
         "results/51b_accessible_syscall_deep_20261016_214832.txt",
@@ -67,18 +67,18 @@
       "checks": [
         {
           "label": "Baseline interface observations retained",
-          "weight": 5,
-          "earned": 5
+          "weight": 3,
+          "earned": 3
         },
         {
           "label": "Complete scoped survey with reconciled current summary",
-          "weight": 5,
-          "earned": 5
+          "weight": 3,
+          "earned": 3
         },
         {
           "label": "Native code execution primitive confirmed",
-          "weight": 3,
-          "earned": 3
+          "weight": 2,
+          "earned": 2
         },
         {
           "label": "Target-build analysis validates a kernel candidate",
@@ -119,7 +119,7 @@
     {
       "id": "webkit_packed_wv",
       "title": "WebKit Packed-Winnerview exploit chain",
-      "weight": 15,
+      "weight": 10,
       "earned": 4,
       "note": "Second WebKit exploit chain via MetadataTable overflow. SPLIT_TARGET reached consistently, all pre-checks pass on string branch. Blocked at mk=0 WeakPtr shape marker. OOM mitigated (face count 2000->1400). ZigZag comparison: same offsets, different spray.",
       "evidence": [
@@ -128,17 +128,50 @@
       "checks": [
         {
           "label": "MetadataTable overflow triggers and spray calibration working",
-          "weight": 5,
+          "weight": 3,
           "earned": 3
         },
         {
           "label": "Packed self-read (arbitrary R/W) achieved",
-          "weight": 5,
+          "weight": 4,
           "earned": 0
         },
         {
           "label": "Native function dispatch via ROP from packed pivot",
+          "weight": 3,
+          "earned": 1
+        }
+      ]
+    },
+    {
+      "id": "webkit_fontface",
+      "title": "WebKit FontFace UAF exploit chain (primary)",
+      "weight": 15,
+      "earned": 12,
+      "note": "Userland artifacts demonstrated on-device across boots; SROP register install UNPROVEN. Not kernel R/W.",
+      "evidence": [
+        "docs/WEBKIT_FINDINGS.md",
+        "docs/THREADING_ALIVE_14_10.md"
+      ],
+      "checks": [
+        {
+          "label": "WebProcess arbitrary read/write demonstrated on-device",
           "weight": 5,
+          "earned": 5
+        },
+        {
+          "label": "KASLR defeat and GOT/stub table mapping",
+          "weight": 3,
+          "earned": 3
+        },
+        {
+          "label": "Native function dispatch via JSType morph",
+          "weight": 3,
+          "earned": 3
+        },
+        {
+          "label": "SROP entry via morph dispatch (register install UNPROVEN)",
+          "weight": 4,
           "earned": 1
         }
       ]
