@@ -1,8 +1,27 @@
-# PS5 firmware 14.10 - kernel research
+<div align="center">
 
-Open community kernel exploit research on PlayStation 5 firmware **14.10**.
+# PS5 Firmware 14.10 - Kernel Research
 
-> **Truth gate:** kernel R/W, sandbox escape and a full 14.10 jailbreak are **NOT PROVEN**. Everything in this repository is userland-level research unless a document proves more, with its scope stated.
+**Open, evidence-graded kernel and WebKit exploit research on PlayStation 5 firmware 14.10.**
+
+WebKit userland exploitation, kernel attack-surface analysis, and a reproducible probe-and-evidence workflow.
+
+[![Firmware](https://img.shields.io/badge/firmware-14.10-00439C)](STATUS.md)
+[![Milestone](https://img.shields.io/badge/milestone-50%2F100-yellow)](docs/PROGRESS_AUDIT.md)
+[![WebKit chain](https://img.shields.io/badge/WebKit%20chain-userland%20R%2FW%20proven-brightgreen)](docs/WEBKIT_FINDINGS.md)
+[![Kernel R/W](https://img.shields.io/badge/kernel%20R%2FW-not%20proven-red)](STATUS.md)
+[![Offline tests](https://img.shields.io/badge/offline%20tests-passing-brightgreen)](tools/verify_offline.py)
+[![Dossier](https://img.shields.io/badge/dossier-EN%20%7C%20AR%20%7C%20DE-informational)](https://discord.gg/NhUwNErxpj)
+
+</div>
+
+---
+
+> [!TIP]
+> **New here?** Start with [STATUS.md](STATUS.md) for the current snapshot, then the [entry vectors](#entry-vectors) below. Every claim in this repository carries its scope - nothing here claims kernel read/write, sandbox escape or a jailbreak unless a document proves it with the limits stated.
+
+> [!IMPORTANT]
+> **Honest status.** Kernel R/W, sandbox escape and a full 14.10 jailbreak are **NOT PROVEN**. The FontFace chain has userland WebProcess R/W and native dispatch on device, with SROP entry confirmed but register install unproven. The Canvas2D alias is a userland heap overlap only. The Lua loader's kernel surface is exhausted with no kernel pointers found.
 
 As of 2026-12-13: 1,660 Lua probe scripts · 1,802 result captures · 207 documents under `docs/` · 43 probe phase directories · 235+ merged PRs · 150+ documented dead ends. The progress audit inventories 1,127 probe files and 1,224 result files.
 
