@@ -6,12 +6,12 @@
 
 WebKit userland exploitation, kernel attack-surface analysis, and a reproducible probe-and-evidence workflow.
 
-[![Firmware](https://img.shields.io/badge/firmware-14.10-00439C)](STATUS.md)
-[![Milestone](https://img.shields.io/badge/milestone-50%2F100-yellow)](docs/PROGRESS_AUDIT.md)
-[![WebKit chain](https://img.shields.io/badge/WebKit%20chain-userland%20R%2FW%20proven-brightgreen)](docs/WEBKIT_FINDINGS.md)
-[![Kernel R/W](https://img.shields.io/badge/kernel%20R%2FW-not%20proven-red)](STATUS.md)
-[![Offline tests](https://img.shields.io/badge/offline%20tests-passing-brightgreen)](tools/verify_offline.py)
-[![Dossier](https://img.shields.io/badge/dossier-EN%20%7C%20AR%20%7C%20DE-informational)](https://discord.gg/NhUwNErxpj)
+[![Firmware](https://img.shields.io/badge/firmware-14.10-00439C?style=for-the-badge)](STATUS.md)
+[![Milestone](https://img.shields.io/badge/milestone-50%2F100-yellow?style=for-the-badge)](docs/PROGRESS_AUDIT.md)
+[![WebKit chain](https://img.shields.io/badge/WebKit%20chain-userland%20R%2FW%20proven-brightgreen?style=for-the-badge)](docs/WEBKIT_FINDINGS.md)
+[![Kernel R/W](https://img.shields.io/badge/kernel%20R%2FW-not%20proven-red?style=for-the-badge)](STATUS.md)
+[![Offline tests](https://img.shields.io/badge/offline%20tests-passing-brightgreen?style=for-the-badge)](tools/verify_offline.py)
+[![Discord](https://img.shields.io/badge/Discord-join%20the%20server-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/NhUwNErxpj)
 
 </div>
 
