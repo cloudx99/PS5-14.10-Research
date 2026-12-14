@@ -20,9 +20,9 @@ cross-type reclaim and idle-GC diagnostics remain pending (V8472 built, not run)
 
 | Line | Result | Evidence |
 |---|---|---|
-| Canvas2D same-type alias (14.10) | A stale victim context reads the spray's values after alpha-getter re-entrancy during `getContext('bitmaprenderer')` and a 20-context same-type spray with unique lineWidth markers. Verified in both directions (victim → spray, spray → victim). | probes V8462-V8468 |
-| Channel map (14.10) | 16/16 tested channels carry bidirectionally: lineWidth, globalAlpha, miterLimit, shadowBlur, lineDashOffset, shadowOffsetX, shadowOffsetY, fillStyle, strokeStyle, lineCap, lineJoin, globalCompositeOperation, font, textAlign, textBaseline, direction. | probes V8462-V8468 |
-| Alias index is dynamic | Observed 0, 5, 6 and 15 across boots; it must be discovered at runtime. | probes V8462-V8468 |
+| Canvas2D same-type alias (14.10) | A stale victim context reads the spray's values after alpha-getter re-entrancy during `getContext('bitmaprenderer')` and a 20-context same-type spray with unique lineWidth markers. Verified in both directions (victim → spray, spray → victim). | probes V8462-V8468 (current line V8501) |
+| Channel map (14.10) | 16/16 tested channels carry bidirectionally: lineWidth, globalAlpha, miterLimit, shadowBlur, lineDashOffset, shadowOffsetX, shadowOffsetY, fillStyle, strokeStyle, lineCap, lineJoin, globalCompositeOperation, font, textAlign, textBaseline, direction. | probes V8462-V8468 (current line V8501) |
+| Alias index is dynamic | Observed 1, 4, 5, 6, 12 and 19 per run; it must be discovered at runtime. | probes V8462-V8468 (current line V8501) |
 | Idle GC (14.22) | JSC runs a GC after ~13-16 s of idle with enough garbage. | SKYDOY V143/V147 |
 | Allocation-pressure GC (14.10 console) | Reachable: the ZigZagBoi1 p608k probe crashed inside a GC during a ~10 MB allocation burst. | ZigZagBoi1 p608k |
 
@@ -66,7 +66,7 @@ cross-type reclaim and idle-GC diagnostics remain pending (V8472 built, not run)
   `globalAlpha`, `transform`): normal doubles pass, but subnormal or
   pointer-shaped doubles (5e-324, 1e-310, 0x00000010008d8920) are rejected.
   String channels (`font`, styles, ...) are the pointer-bearing ones.
-- `lineDash` (`setLineDash`) does not alias (14.22 measurement).
+- `lineDash` (`setLineDash`) does not alias (14.10 and 14.22 measurements - content not shared).
 - A `const` binding kept the WeakRef control object alive and invalidated earlier
   gc=0 results; that bug is fixed.
 
@@ -76,7 +76,7 @@ cross-type reclaim and idle-GC diagnostics remain pending (V8472 built, not run)
 2. Decide idle GC on 14.10 from those counters - the 60 s control result alone
    cannot decide it.
 3. Re-test cross-type reclaim on 14.10 using the 14.22 constraints as priors.
-4. Keep the alias index runtime-discovered; never hardcode 0/5/6/15.
+4. Keep the alias index runtime-discovered; never hardcode a previously observed index.
 
 ## Related status documents
 

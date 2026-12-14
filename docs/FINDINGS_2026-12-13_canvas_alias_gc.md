@@ -1,7 +1,7 @@
 # Canvas2D same-type alias, channel map, pointer-carry limits, reclaim constraints and GC status
 
 **Date:** 2026-12-13
-**Sources:** arw.js V8460-V8472 on the retail 14.10 unit; the SKYDOY test series on a 14.22 unit; the updated Dossier.
+**Sources:** arw.js V8460-V8472 (current line V8501) on the retail 14.10 unit; the SKYDOY test series on a 14.22 unit; the updated Dossier.
 **Status:** the Canvas2D same-type alias is PROVEN as a userland primitive on 14.10. Cross-type reclaim and idle-GC diagnostics on 14.10 are still pending and remain inconclusive.
 
 > **Truth gate:** kernel R/W, sandbox escape and full 14.10 jailbreak are NOT PROVEN anywhere. Every claim below keeps its scope label; a userland canvas alias is not kernel memory access.
@@ -20,7 +20,7 @@
 |---|-------|-------|-------|
 | 1 | Canvas2D same-type alias, bidirectional | **PROVEN** | 14.10, userland only |
 | 1 | 16/16 tested channels carry bidirectionally | **PROVEN** | 14.10, userland only |
-| 1 | `setLineDash` does not alias | **PARTIAL** | 14.22 measurement; no 14.10 result reported |
+| 1 | `setLineDash` does not alias | **PROVEN** | 14.10 and 14.22; content not shared |
 | 2 | Numeric channels reject pointer-shaped doubles | **PARTIAL** | 14.22 (SKYDOY V130); no 14.10 result reported |
 | 3 | ArrayBuffers never reclaim the canvas chunk | **PROVEN** | 14.22; 14.10 pending |
 | 3 | L704 strings are the matching reclaim class | **PARTIAL** | 14.22; reclaim not yet demonstrated |
@@ -39,7 +39,7 @@
 
 **Bidirectional verification.** The alias is confirmed in both directions: write through the victim and read through the spray, and the reverse. It is not a one-way read.
 
-**Dynamic index.** The alias index is dynamic per run - observed 0, 5, 6 and 15 across boots - so it must be discovered at runtime; no fixed index can be assumed.
+**Dynamic index.** The alias index is dynamic - observed 1, 4, 5, 6, 12 and 19 per run - so it must be discovered at runtime; no fixed index can be assumed.
 
 **Channel map (14.10).** 16/16 tested channels carry bidirectionally:
 
@@ -54,7 +54,7 @@
 | 7 | shadowOffsetY | 15 | direction |
 | 8 | fillStyle | 16 | strokeStyle |
 
-**lineDash.** `lineDash` (set via `setLineDash`) does NOT alias. Scope: 14.22 measurement; no 14.10 result is reported.
+**lineDash.** `lineDash` (set via `setLineDash`) does NOT alias. Scope: measured on 14.22 and on 14.10; the content is not shared on either.
 
 **Independence.** The alias does not depend on the FontFace getter chain.
 
