@@ -1,0 +1,66 @@
+rules:
+  - id: webkit-raw-ptr-member-refcounted
+    languages: [cpp]
+    message: >-
+      Raw pointer member vom ref-gezaehlten Typ - WebKit verlangt
+      Ref<>/CheckedRef<>/WeakPtr<> statt roher Pointer fuer RefCounted-Typen.
+    severity: WARNING
+    pattern-regex: '\b(CSSSegmentedFontFace|CSSFontFace|FontFace|FontRanges|StyleRule|CSSFontSelector|Font)\s*\*\s*m_\w+\s*;'
+
+  - id: webkit-lambda-this-capture
+    languages: [cpp]
+    message: >-
+      Lambda mit [this]-Capture - auf Lebenszeit pruefen, ob die Lambda das
+      Objekt ueberleben kann (dann ProtectedPtr/WeakPtr nutzen).
+    severity: WARNING
+    pattern-regex: '\[\s*(?:[^\]]*,\s*)?this\s*(?:,[^\]]*)?\]'
+
+  - id: webkit-raw-from-smartptr-get-into-member
+    languages: [cpp]
+    message: >-
+      Smart-Pointer-Inhalt (.get()) wird in ein Member geschrieben - der rohe
+      Zeiger ueberlebt den Smart Pointer. UAF-Kandidat.
+    severity: WARNING
+    pattern: $M = $E.get();
+
+  - id: webkit-raw-from-smartptr-get-into-container
+    languages: [cpp]
+    message: >-
+      .get() wird in einen Container gehaengt - rohe Zeiger ohne Refcount.
+      Wenn der Container laenger lebt als der Besitzer: UAF.
+    severity: WARNING
+    pattern-either:
+      - pattern: $V.append($E.get());
+      - pattern: $V.push_back($E.get());
+      - pattern: $V.add($E.get());
+      - pattern: $V.uncheckedAppend($E.get());
+
+  - id: webkit-manual-ref-deref
+    languages: [cpp]
+    message: >-
+      Manueller Refcount-Eingriff (ref()/deref()) - in modernem WebKit
+      verdaechtig, oft Teil eines Lifecycle-Bugs.
+    severity: WARNING
+    pattern-either:
+      - pattern: $P->ref();
+      - pattern: $P->deref();
+
+  - id: webkit-raw-delete
+    languages: [cpp]
+    message: >-
+      `delete` auf rohem Pointer - WebKit-Objekte werden ref-gezaehlt
+      (adoptRef/ReleaseRef), manuelles delete ist ein Lifecycle-Bug-Kandidat.
+    severity: WARNING
+    pattern: delete $P;
+
+  - id: webkit-refptr-deref-without-check
+    languages: [cpp]
+    message: >-
+      INFO (Rauschen, wenn Invarianten gelten): RefPtr-Member `$P` ohne
+      Null-Check dereferenziert.
+    severity: INFO
+    patterns:
+      - pattern: $P->$M(...)
+      - metavariable-regex:
+          metavariable: $P
+          regex: ^m_[a-zA-Z]+$
